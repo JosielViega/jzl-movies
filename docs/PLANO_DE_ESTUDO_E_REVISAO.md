@@ -51,7 +51,7 @@ Use anotações temporárias, issue ou caderno. Os artefatos recomendados adiant
 | Caminho | Função atual | Entra no runtime? | Prioridade de estudo |
 |---|---|---|---|
 | `app/` | Código PHP da aplicação e espaços de domínio | Sim, parcialmente | Alta |
-| `app/Controllers` | Início, formulário e saúde | Sim, HTTP | Alta |
+| `app/Controllers` | Início, formulário, saúde e protótipo visual | Sim, HTTP | Alta |
 | `app/Core` | HTTP, view, sessão, CSRF, banco, erros e logs | Sim | Alta |
 | `app/Helpers` | Funções globais `env()` e `e()` | Sim | Alta |
 | `app/Validation` | Validador por regras | Sim | Alta |
@@ -65,7 +65,7 @@ Use anotações temporárias, issue ou caderno. Os artefatos recomendados adiant
 | `public/` | Document root, front controller, assets e defesa de uploads | Sim | Alta |
 | `public/index.php` | Front controller | Sim | Alta |
 | `public/.htaccess` | Rewrite e proteção Apache | Sim no Apache | Alta para produção |
-| `public/assets` | CSS e JavaScript | Sim, estático | Baixa |
+| `public/assets` | CSS, JavaScript e ilustrações locais, incluindo o protótipo isolado | Sim, estático | Média |
 | `public/uploads/.htaccess` | Bloqueio de scripts | Sim no Apache | Média; defesa preparada |
 | `resources/` | Views, layout e páginas | Sim | Alta |
 | `database/migrations` | SQL versionado; hoje só instruções | CLI quando houver SQL | Média |
@@ -479,6 +479,15 @@ Não invente autenticação/autorização. Use “não aplicável” ou “não 
 - **Persistência:** não consulta banco; comprova liveness HTTP, não saúde MySQL.
 - **Saída:** JSON `{"status":"ok"}`, Content-Type JSON UTF-8 e 200.
 - **Lacuna:** sem teste específico; explicitar contrato antes de ampliá-lo.
+
+### `GET /prototipo`
+
+- **Ator/entrada:** navegador, GET sem parâmetros ou dados de negócio.
+- **Orquestração:** `PrototypeController::index()` prepara arrays fictícios e renderiza layout, página e componentes exclusivos.
+- **Persistência/integração:** nenhuma; imagens, CSS, JavaScript e dados são locais. O banco permanece lazy e não é acessado.
+- **Saída:** Home experimental responsiva com cards 16:9 e 2:3, navegação adaptativa e fallback de imagem.
+- **Estado no cliente:** marcação de episódio somente em memória; reload restaura o estado inicial.
+- **Cobertura:** `PrototypeControllerTest` verifica renderização, componentes, assets locais, delimitação demonstrativa e controles acessíveis; qualidade visual permanece manual.
 
 ### Fallback 404
 

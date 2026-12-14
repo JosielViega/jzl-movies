@@ -1,0 +1,75 @@
+# Fundação visual experimental — JZL-01
+
+Esta fundação aplica a direção **Cinematic Minimal** a uma Home isolada em `/prototipo`. Ela usa conteúdo fictício; a fundação visual refinada na JZL-01.1 foi homologada pelo usuário em 2026-12-14, com captura mobile. Não representa identidade definitiva nem funcionalidade de domínio.
+
+## Direção
+
+- Imagens como protagonistas, superfícies escuras e hierarquia tipográfica direta.
+- Branco como destaque de ação; verde reservado para progresso, sucesso e conclusão.
+- Pouco texto, ações rápidas, conteúdo prioritário e leitura mobile-first.
+- Sequel como referência visual principal; Netflix para descoberta; TV Time para acompanhamento.
+
+## Tokens
+
+| Papel | Valor |
+|---|---|
+| Fundo | `#0C0D10` |
+| Superfície | `#17181D` |
+| Superfície elevada | `#24262D` |
+| Texto principal | `#F5F5F7` |
+| Texto secundário | `#A1A1AA` |
+| Borda | `#34363D` |
+| Sucesso/assistido | `#34D399` |
+
+Os tokens estão centralizados em `public/assets/css/prototype.css`, prefixados com `--prototype-` para evitar interferência no layout original. Espaçamentos: 4, 8, 12, 16, 24, 32 e 48 px. Raios: 8, 12, 16 px e pill. Transição padrão: 180 ms.
+
+## Tipografia e proporções
+
+Tipografia `system-ui` com fallbacks nativos, sem fontes externas. Pôsteres usam 2:3; cards de episódio usam 16:9. Todas as imagens declaram dimensões e `aspect-ratio`, carregam com `loading="lazy"` e `decoding="async"`.
+
+## Componentes existentes
+
+- navegação lateral no desktop e inferior no mobile;
+- sprite local de ícones SVG;
+- cabeçalho de seção sem subtítulo decorativo;
+- card compacto de episódio com progresso e ação;
+- card de pôster com tipo, ano e fallback;
+- feedback temporário em região `aria-live`.
+
+Os destinos ainda inexistentes são elementos desabilitados e identificados como futuros. Início, Explorar e Minha Lista apontam somente para seções da demonstração.
+
+## Responsividade
+
+- **320–559 px:** margens de 16 px, cabeçalho compacto, navegação inferior, episódios em lista vertical e pôsteres em trilhas horizontais por toque. Entre 375 e 430 px, aproximadamente três pôsteres 2:3 permanecem visíveis; em 320 px, a trilha preserva legibilidade e indica continuidade.
+- **560–899 px:** espaçamento ampliado e cards com maior aproveitamento horizontal.
+- **900 px ou mais:** sidebar fixa, episódios em duas colunas e área principal independente; a partir de 1240 px, os episódios ocupam três colunas.
+
+As trilhas usam `overflow-x: auto`, `overscroll-behavior-inline: contain` e scroll-snap localizado. O documento bloqueia overflow horizontal global apenas no layout do protótipo.
+
+## Interação demonstrativa
+
+JavaScript puro habilita a ação somente depois de registrar sua interação, permite marcar um episódio como assistido, aumenta o progresso fictício, troca a ação para desfazer e anuncia o resultado. O estado existe somente na memória da página; não há `localStorage`, cookie, banco ou chamada de API. Recarregar restaura os dados do Controller.
+
+## Acessibilidade
+
+- alvos interativos com aproximadamente 44 px ou mais;
+- skip link, landmarks, títulos hierárquicos e nomes acessíveis;
+- foco visível para teclado;
+- `aria-pressed` na ação de acompanhamento, `role="progressbar"` com `aria-valuenow` sincronizado e `aria-live` no feedback;
+- destinos indisponíveis com `aria-disabled`;
+- `prefers-reduced-motion` reduz transições;
+- fallback textual quando uma imagem falha;
+- ausência conhecida de imagem representada por `null`, sem renderizar `<img>` ou solicitar URL inválida.
+
+## Origem e licença do reaproveitamento
+
+Foram consultados seletivamente `discovery-card.php`, `media-card.php`, `layouts/app.php` e trechos relacionados de `public/assets/css/app.css` do [Flickary](https://github.com/JosielViega/flickary), SHA `ad6abcd93710966014e5d9a25860ea3574ca9deb`, licença MIT.
+
+Foram adaptadas somente as ideias de fallback sob a imagem, escaping contextual, proporção 2:3, lazy loading, scroll-snap e navegação responsiva. Markup, classes, tokens, ilustrações e interação foram criados especificamente para o JZL Movies. Nenhuma classe de domínio, fonte, biblioteca ou folha CSS completa foi importada.
+
+## Limitações e pendências
+
+- conteúdo, progresso e navegação são demonstrativos;
+- a fundação e a paleta de trabalho estão homologadas para o protótipo; nome comercial e identidade de marca definitiva continuam pendentes;
+- não há catálogo, TMDB, persistência, busca, autenticação ou perfil;
+- a homologação do usuário abrange a fundação visual; ajustes de legibilidade/responsividade podem ser necessários conforme evoluam as telas. O Host não executou homologação local independente.
