@@ -1,0 +1,77 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests;
+
+use App\Prototype\HomeFixtures;
+use PHPUnit\Framework\TestCase;
+
+final class HomeFixturesTest extends TestCase
+{
+    private HomeFixtures $fixtures;
+
+    protected function setUp(): void
+    {
+        $this->fixtures = new HomeFixtures();
+    }
+
+    public function testUpcomingReleasesAreChronologicalFutureExamples(): void
+    {
+        $releases = $this->fixtures->forScenario('ativo')['releases'];
+        $dates = array_column($releases, 'dateIso');
+
+        self::assertSame($dates, [...$dates]);
+        $sortedDates = $dates;
+        sort($sortedDates);
+        self::assertSame($sortedDates, $dates);
+
+        foreach ($dates as $date) {
+            self::assertGreaterThan(HomeFixtures::REFERENCE_DATE, $date);
+        }
+
+        self::assertContains('Estreia', array_column($releases, 'detail'));
+        self::assertContains('Temporada 2', array_column($releases, 'detail'));
+        self::assertContains('T2 · Episódio 6', array_column($releases, 'detail'));
+    }
+
+    public function testRecentAvailabilityIsNotFutureAndUsesCurrentFixtures(): void
+    {
+        $recent = $this->fixtures->forScenario('ativo')['recent'];
+
+        foreach ($recent as $poster) {
+            self::assertLessThanOrEqual(HomeFixtures::REFERENCE_DATE, $poster['contextDate']);
+        }
+
+        $oldFilms = array_filter(
+            $recent,
+            static fn (array $poster): bool => $poster['type'] === 'Filme' && $poster['year'] !== '2026',
+        );
+        self::assertSame([], array_values($oldFilms));
+    }
+
+    public function testScenarioCollectionsMatchTheirDemonstrativeState(): void
+    {
+        $active = $this->fixtures->forScenario('ativo');
+        $new = $this->fixtures->forScenario('novo');
+        $upToDate = $this->fixtures->forScenario('em-dia');
+
+        self::assertNotEmpty($active['watching']);
+        self::assertNotEmpty($active['watchlist']);
+        self::assertEmpty($new['watching']);
+        self::assertEmpty($new['watchlist']);
+        self::assertEmpty($new['releases']);
+        self::assertEmpty($new['recent']);
+        self::assertEmpty($upToDate['watching']);
+        self::assertNotEmpty($upToDate['watchlist']);
+    }
+
+    public function testEditorialSectionsDoNotDuplicateTitles(): void
+    {
+        $data = $this->fixtures->forScenario('ativo');
+        $trending = array_column($data['trending'], 'title');
+        $explore = array_column($data['explore'], 'title');
+
+        self::assertSame([], array_values(array_intersect($trending, $explore)));
+    }
+}

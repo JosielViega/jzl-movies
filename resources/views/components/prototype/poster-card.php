@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-/** @var array{title:string,type:string,year:string,image:?string} $poster */
+/** @var array{title:string,type:string,year:string,image:?string,context?:string,contextDate?:string} $poster */
 $initial = mb_strtoupper(mb_substr($poster['title'], 0, 1));
 ?>
 <article class="prototype-poster-card">
@@ -16,5 +16,8 @@ $initial = mb_strtoupper(mb_substr($poster['title'], 0, 1));
     <div class="prototype-poster-card__copy">
         <h3><?= e($poster['title']) ?></h3>
         <p><?= e($poster['year']) ?> <span aria-hidden="true">·</span> Fictício</p>
+        <?php if (isset($poster['context'], $poster['contextDate'])): ?>
+            <time datetime="<?= e($poster['contextDate']) ?>"><?= e($poster['context']) ?></time>
+        <?php endif; ?>
     </div>
 </article>

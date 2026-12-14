@@ -17,7 +17,7 @@ $home = new HomeController(
     $app['config'],
 );
 $health = new HealthController();
-$prototype = new PrototypeController($app['view']);
+$prototype = new PrototypeController($app['request'], $app['view']);
 $router = $app['router'];
 
 $router->get('/', [$home, 'index']);

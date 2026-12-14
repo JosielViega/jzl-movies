@@ -480,14 +480,15 @@ Não invente autenticação/autorização. Use “não aplicável” ou “não 
 - **Saída:** JSON `{"status":"ok"}`, Content-Type JSON UTF-8 e 200.
 - **Lacuna:** sem teste específico; explicitar contrato antes de ampliá-lo.
 
-### `GET /prototipo`
+### `GET /prototipo?cenario={ativo|novo|em-dia}`
 
-- **Ator/entrada:** navegador, GET sem parâmetros ou dados de negócio.
-- **Orquestração:** `PrototypeController::index()` prepara arrays fictícios e renderiza layout, página e componentes exclusivos.
+- **Ator/entrada:** navegador; `cenario` é um parâmetro GET opcional e não confiável.
+- **Validação:** `PrototypeController` aceita por allowlist estrita somente `ativo`, `novo` e `em-dia`; ausência, array ou valor inválido usa `ativo` sem refletir a entrada.
+- **Orquestração:** `PrototypeController::index()` seleciona fixtures locais em `HomeFixtures` e renderiza layout, seções condicionais e componentes exclusivos.
 - **Persistência/integração:** nenhuma; imagens, CSS, JavaScript e dados são locais. O banco permanece lazy e não é acessado.
-- **Saída:** Home experimental responsiva com cards 16:9 e 2:3, navegação adaptativa e fallback de imagem.
+- **Saída:** Home experimental responsiva com hierarquia contextual, cards 16:9 e 2:3, agenda compacta, navegação adaptativa e fallback de imagem.
 - **Estado no cliente:** marcação de episódio somente em memória; reload restaura o estado inicial.
-- **Cobertura:** `PrototypeControllerTest` verifica renderização, componentes, assets locais, delimitação demonstrativa e controles acessíveis; qualidade visual permanece manual.
+- **Cobertura:** `PrototypeControllerTest` verifica cenários, allowlist, ordem, componentes, assets locais e controles acessíveis; `HomeFixturesTest` verifica datas, estados e separação editorial. Qualidade visual permanece manual.
 
 ### Fallback 404
 

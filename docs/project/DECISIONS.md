@@ -12,9 +12,9 @@ Preservar o fluxo em que o usuário decide e homologa, o ChatGPT Host planeja e 
 
 O produto não terá monetização. TMDB será a fonte principal do catálogo e a única fonte de avaliações. Sequel, Netflix, TV Time e Letterboxd orientam, respectivamente, visual, descoberta, acompanhamento e perfil/histórico, sem incorporar código de terceiros.
 
-## JZL-ADR-004 — Direção visual inicial
+## JZL-ADR-004 — Fundação visual do protótipo
 
-Adotar provisoriamente uma direção Cinematic Minimal, mobile-first, visual e minimalista. A identidade visual definitiva depende de homologação futura.
+Adotar a direção Cinematic Minimal, mobile-first, visual e minimalista como fundação homologada do protótipo após a JZL-01.1. A homologação cobre composição, paleta de trabalho, componentes e responsividade demonstrativa; não aprova nome comercial, identidade de marca definitiva nem regras de domínio.
 
 ## Decisões pendentes
 

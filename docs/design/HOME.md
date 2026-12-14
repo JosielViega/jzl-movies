@@ -1,0 +1,56 @@
+# Home contextual — JZL-02
+
+A Home experimental em `/prototipo` amplia a fundação Cinematic Minimal homologada sem introduzir domínio, persistência ou integração externa. Todo conteúdo continua fictício e existe apenas para demonstrar composição e estados de interface.
+
+## Hierarquia
+
+No cenário padrão `ativo`, as seções aparecem nesta ordem:
+
+1. Próximos episódios.
+2. Quero assistir.
+3. Próximos lançamentos.
+4. Disponíveis recentemente.
+5. Em alta.
+6. Explorar.
+
+Próximos episódios preserva os cards compactos 16:9. As seções de coleção e descoberta reutilizam o mesmo card 2:3 e a mesma view de seção. Próximos lançamentos usa um card específico, compacto e reutilizável, ordenado cronologicamente.
+
+## Cenários demonstrativos
+
+O parâmetro GET `cenario` aceita somente `ativo`, `novo` e `em-dia`. Ausência, arrays ou valores fora da allowlist resultam em `ativo`; o valor recebido não é refletido no HTML.
+
+- `ativo`: coleção preenchida, episódios pendentes, lançamentos pessoais e disponibilidades recentes.
+- `novo`: não renderiza coleção, episódios ou lançamentos pessoais; apresenta um convite curto e prioriza Em alta e Explorar.
+- `em-dia`: substitui a lista de episódios por uma indicação compacta de estado e preserva as seções pessoais com conteúdo.
+
+O seletor “Controle de demonstração” envia um formulário GET e funciona sem JavaScript, sessão ou armazenamento adicional.
+
+## Componentes e condicionais
+
+- `episode-card.php`: acompanhamento demonstrativo com progresso acessível, marcar e desfazer.
+- `poster-card.php`: pôster 2:3, fallback e contexto temporal opcional.
+- `poster-section.php`: composição compartilhada das prateleiras de pôsteres.
+- `release-card.php`: pôster pequeno, tipo, temporada/episódio quando aplicável e data destacada.
+- `section-header.php`: título e descrição concisa.
+
+As seções pessoais são omitidas no cenário novo; a omissão individual de seções vazias será refinada na JZL-03. A ausência conhecida de imagem permanece representada por `null`, sem requisição inválida; falhas reais de imagens continuam tratadas pelo JavaScript existente.
+
+## Referência temporal
+
+As fixtures usam explicitamente **18 de dezembro de 2026** (`2026-12-18`) como data fictícia de referência. Lançamentos futuros usam 20, 22 e 24 de dezembro e estão em ordem crescente. Disponibilidades recentes usam 16 e 14 de dezembro e não representam dados em tempo real.
+
+## Reaproveitamento
+
+O padrão de seção reutilizável, a renderização condicional e a densidade dos cards de agenda foram adaptados seletivamente das referências autorizadas do Flickary (`home-editorial-shelf.php` e `home.php`) no SHA `ad6abcd93710966014e5d9a25860ea3574ca9deb`, sob licença MIT. Nenhum domínio, autenticação, serviço TMDB ou infraestrutura de navegação foi importado.
+
+## Limitações e decisões futuras
+
+- não há calendário completo, regras definitivas de disponibilidade ou timezone de domínio;
+- Em alta e Explorar são seleções estáticas, não ranking ou recomendação;
+- coleção e estados assistidos não persistem;
+- autenticação, catálogo TMDB, busca, perfil e arquitetura de domínio permanecem fora desta etapa;
+- a fundação visual está homologada para o protótipo, mas nome, marca e regras funcionais continuam pendentes.
+
+## Homologação e refinamentos
+
+Home contextual aprovada pelo usuário em 2026-12-14, com capturas mobile dos três cenários. O Host confirmou a CI e revisou a implementação `9a0da5da5f23cbb7421640ca864bd36cd5c58d84`. A JZL-03 deverá tratar os refinamentos não bloqueantes: sobreposição no fallback, barras horizontais discretas, cor neutra para datas futuras, colunas de episódios conforme espaço útil, coerência do cenário em dia e omissão individual de seções vazias. A verificação visual independente do desktop pelo Host não foi realizada.

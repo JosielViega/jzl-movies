@@ -6,6 +6,10 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Added
 
+- JZL-02: Home contextual com cenários ativo, novo e em dia selecionáveis por parâmetro GET validado.
+- Seções de próximos lançamentos, disponíveis recentemente e Em alta, com fixtures locais e referência fictícia em 18 de dezembro de 2026.
+- Componentes reutilizáveis de seção de pôsteres e card compacto de lançamento.
+- Contrato determinístico JZL-02 e documentação específica da Home.
 - JZL-01: fundação visual Cinematic Minimal e Home experimental isolada em `/prototipo`.
 - Componentes reutilizáveis de navegação, cards, cabeçalho de seção e sprite SVG.
 - Ilustrações SVG locais e interação temporária de acompanhamento com desfazer.
@@ -17,6 +21,7 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Changed
 
+- Navegação de lançamentos habilitada quando o cenário possui conteúdo e card de pôster ampliado com contexto temporal opcional.
 - JZL-01.1: Home experimental compactada, com próximos episódios em primeiro plano, cards responsivos e menor espaçamento vertical.
 - Progresso acessível sincronizado com a interação, ação desabilitada sem JavaScript e ausência conhecida de imagem tratada sem requisição inválida.
 - Pacote Composer definido como `josielviega/jzl-movies`.
