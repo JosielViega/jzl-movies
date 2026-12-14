@@ -1,8 +1,8 @@
-# Plano de estudo e revisão do modeloPHP
+# Plano de estudo e revisão do JZL Movies
 
 > Objetivo: permitir que o desenvolvedor compreenda este projeto de ponta a ponta, consiga explicar suas decisões técnicas e revise criticamente o código, inclusive código produzido por IA.
 
-Este é o guia permanente para compreender, revisar e evoluir o `modeloPHP`. Ele descreve o projeto que existe hoje: toda afirmação sobre comportamento deve ser confirmável no código, nos testes ou na execução dos comandos indicados.
+Este é o guia permanente para compreender, revisar e evoluir o JZL Movies. Ele descreve a fundação que existe hoje e separa explicitamente essa base das funcionalidades de entretenimento ainda planejadas. Toda afirmação sobre comportamento deve ser confirmável no código, nos testes ou na execução dos comandos indicados.
 
 O guia é deliberadamente ativo. Em vez de apenas apresentar arquivos, ele propõe perguntas, exercícios, evidências e critérios de domínio. Deve ser atualizado sempre que uma mudança alterar arquitetura, fluxos, segurança, operação, testes ou implantação.
 
@@ -10,11 +10,11 @@ O guia é deliberadamente ativo. Em vez de apenas apresentar arquivos, ele prop�
 
 ## 1. Visão executiva
 
-O `modeloPHP` é um ponto de partida reutilizável para aplicações PHP 8.2 ou superior, sem framework web. Ele organiza uma aplicação HTTP com front controller, roteamento, controllers, views, sessão, proteção CSRF, validação, tratamento de erros, log e acesso PDO a MySQL. Também oferece ferramentas de linha de comando para configuração local, reserva de portas, migrations, validação e construção de um espelho de produção para HostGator.
+O JZL Movies deriva de um ponto de partida reutilizável para aplicações PHP 8.2 ou superior, sem framework web. A base organiza uma aplicação HTTP com front controller, roteamento, controllers, views, sessão, proteção CSRF, validação, tratamento de erros, log e acesso PDO a MySQL. Também oferece ferramentas de linha de comando para configuração local, reserva de portas, migrations, validação e construção de um espelho de produção para HostGator.
 
 O projeto usa Composer para dependências, autoload PSR-4 e automação. Em produção, depende de `vlucas/phpdotenv`; em desenvolvimento, usa PHPUnit. O fluxo HTTP entra por `public/index.php`, carrega `bootstrap/app.php`, registra `routes/web.php`, cria uma `Request`, despacha o `Router` e envia uma `Response`.
 
-Hoje o repositório demonstra infraestrutura e um fluxo de formulário, não um domínio completo. `app/Models`, `app/Repositories` e `app/Services` estão preparadas, mas não contêm classes de domínio. Também não há autenticação, autorização, usuários, pagamentos, integração externa ou upload implementados. A proteção Apache de `public/uploads` é uma defesa preparada, não uma funcionalidade de upload.
+Hoje o repositório demonstra infraestrutura e um fluxo de formulário, não um domínio completo. Não há autenticação, catálogo TMDB, coleção, acompanhamento, perfis, integração externa ou banco de domínio implementados. A proteção Apache de `public/uploads` é uma defesa preparada, não uma funcionalidade de upload. Ao estudar requisitos futuros, confira `docs/project/ROADMAP.md` e nunca trate intenção como implementação.
 
 ### Tempo de estudo sugerido
 
@@ -687,21 +687,21 @@ Teste contra regressão:
 
 Em diagnóstico, siga rota -> controller -> componentes -> testes -> execução -> documentação operacional.
 
-## Projetos derivados do modeloPHP
+## Evolução do produto derivado
 
-Ao usar **Use this template**, o novo repositório herdará este arquivo. Ele não deve ficar congelado descrevendo apenas o `modeloPHP`.
+Este repositório já é o produto derivado. A fundação do ModeloPHP permanece como contexto técnico; identidade, requisitos, roadmap, estado e decisões pertencem ao JZL Movies.
 
-Derive com requisito concreto: entidades/tabelas, migrations/seeds, repositories, services, autenticação/autorização, validações, integrações, upload/retenção, jobs/e-mail, observabilidade, health/readiness e runbooks do produto. Se o derivado adicionar Auth, login, tabela `users`, `UserRepository`, e-mail, Mercado Pago, upload ou administração, crie fases e fluxos específicos somente depois que esses elementos existirem.
+Evolua somente com requisito concreto e etapa autorizada: entidades/tabelas, migrations/seeds, repositories, services, autenticação/autorização, integração TMDB, uploads, observabilidade e runbooks devem ganhar fases e fluxos específicos apenas depois que esses elementos existirem.
 
-Antes de promover algo ao modelo base:
+Antes de incorporar uma solução própria ou open-source:
 
-1. aparece em vários projetos ou só neste domínio?
+1. atende a um requisito autorizado deste domínio?
 2. há contrato pequeno e testável?
 3. adiciona dependência/configuração a quem não usa?
 4. funciona nos ambientes declarados?
-5. há atualização segura para clones?
+5. há manutenção, licença e atualização seguras?
 
-Não crie `User`, `AuthService` ou `UserRepository` fictícios para preencher pastas. Exemplos futuros devem ser rotulados como exemplos.
+Não crie entidades, serviços ou repositories fictícios para preencher pastas. Exemplos futuros devem ser rotulados como exemplos.
 
 ## Protocolo de atualização do documento
 
@@ -758,8 +758,8 @@ Para entender como tarefas são planejadas, executadas e revisadas, consulte [DE
 
 Exercício: escolha uma alteração já publicada, compare o SHA-base com o SHA implementado, relacione arquivos, critérios, testes e CI, e registre o que ainda depende de homologação. Não use automação de desktop; siga um roteiro manual quando necessário. Confira [ROADMAP.md](project/ROADMAP.md) antes de estudar ferramentas planejadas: não as trate como implementadas.
 
-## Laboratório de derivação validado
+## Histórico da derivação
 
-Depois de dominar o template, percorra [PROJECT_DERIVATION.md](PROJECT_DERIVATION.md) e tente explicar por que identidade, Git, ambiente, porta, banco, contrato, documentação e mirror precisam de limites independentes. Use [HD-06_SIMULATION.md](HD-06_SIMULATION.md) para comparar sua evidência com a TaskDemo.
+O guia [PROJECT_DERIVATION.md](PROJECT_DERIVATION.md) explica por que identidade, Git, ambiente, porta, banco, contrato, documentação e mirror precisam de limites independentes. [HD-06_SIMULATION.md](HD-06_SIMULATION.md) e os contratos `HD-*` são referências históricas inativas do template, não estado nem tarefas do JZL Movies.
 
-O exercício de domínio é derivar um produto mínimo em fixture descartável, criar baseline e branch de tarefa, implementar um fluxo Controller → Repository → View com migration, provar falhas seguras de escopo/documentação/deploy e recuperar o mirror apenas por rebuild explícito. A conclusão exige separar PASS objetivo, revisão do Host, CI do repositório e homologação de produção.
+O próximo exercício real deve seguir o roadmap próprio e um contrato `JZL-*` preparado pelo Host. A conclusão de cada etapa exige separar PASS objetivo, revisão do Host, CI do repositório e eventual homologação do usuário ou de produção.

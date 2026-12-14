@@ -26,7 +26,7 @@ final class HomeController
     public function index(): Response
     {
         return Response::html($this->view->render('pages/home', [
-            'title' => 'Home',
+            'title' => 'Início',
             'appName' => $this->appConfig['name'],
             'csrfField' => $this->csrf->field(),
             'flashes' => $this->session->consumeFlash(),
@@ -37,9 +37,9 @@ final class HomeController
     {
         if (!$this->csrf->verify($this->request->input('_token'))) {
             return Response::html($this->view->render('pages/error', [
-                'title' => 'Invalid request',
-                'heading' => 'Invalid or expired form',
-                'message' => 'Reload the page and try again.',
+                'title' => 'Requisição inválida',
+                'heading' => 'Formulário inválido ou expirado',
+                'message' => 'Recarregue a página e tente novamente.',
             ]), 419);
         }
 
@@ -52,7 +52,7 @@ final class HomeController
             return Response::redirect('/');
         }
 
-        $this->session->flash('success', 'The demonstration form was processed safely.');
+        $this->session->flash('success', 'O formulário demonstrativo foi processado com segurança.');
 
         return Response::redirect('/');
     }

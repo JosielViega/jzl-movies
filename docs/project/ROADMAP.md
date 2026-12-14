@@ -1,19 +1,18 @@
-# Roadmap — evolução Host-Driven
+# Roadmap preliminar — JZL Movies
 
-| Etapa | Escopo | Estado inicial |
+| Etapa | Escopo | Estado |
 |---|---|---|
-| HD-01 | Governança, contexto mínimo, esforço, documentação viva, tarefas/relatórios, testes, Definition of Done e mapa | APPROVED |
-| HD-02 | Deploy Coverage Guard: inventário, classificação, auditoria e bloqueio de omissões | APPROVED |
-| HD-03 | Integridade do mirror: verificação independente, inventário/hash, falhas seguras e testes de regressão | APPROVED |
-| HD-04A/04A.1 | Validações direcionadas: check:quick, check:changed, cobertura do lint, escala da auditoria e robustez de arquivos/subprocessos | APPROVED |
-| HD-04B | Documentação e estado técnico: docs:check, project:status | APPROVED |
-| HD-04C | Critérios automatizáveis de tarefa: task:check, sem alegar validação semântica | APPROVED |
-| HD-05 | CI Windows/Linux, gates de deploy e política de execução econômica | APPROVED |
-| HD-05.1 | Confinamento canônico das origens em descoberta, hash e cópia | APPROVED |
-| HD-06 | Simulação de projeto derivado, atualização do plano de estudo, revisão e publicação | APPROVED |
+| JZL-00 | Derivação, identidade técnica, ambiente local e validação do baseline | IMPLEMENTADA; AGUARDA REVISÃO |
+| JZL-01 | Fundação visual e Design System | PRELIMINAR |
+| JZL-02 | Home mobile | PRELIMINAR |
+| JZL-03 | Navegação e componentes reutilizáveis | PRELIMINAR |
+| JZL-04 | Detalhes de conteúdos | PRELIMINAR |
+| JZL-05 | Minha Lista e acompanhamento | PRELIMINAR |
+| JZL-06 | Explorar e lançamentos | PRELIMINAR |
+| JZL-07 | Perfil e histórico | PRELIMINAR |
+| JZL-08 | Homologação do protótipo | PRELIMINAR |
+| JZL-09+ | Desenvolvimento funcional incremental | PRELIMINAR |
 
-HD-02/03 são prioridade crítica. HD-04 não substitui composer check nem os gates completos exigidos. Novas instruções por módulo só são criadas quando justificadas. Medir economia por amostras, sem telemetria obrigatória.
+Somente JZL-00 está autorizada. As etapas futuras ainda exigem delimitação de escopo, critérios e contrato pelo Host. Este roadmap registra intenção, não funcionalidade implementada.
 
-A implementação de cada etapa deve ser especificada pelo Host contra o SHA atual e revisada antes da próxima. Em projetos derivados, substituir este roadmap por etapas do produto, mantendo pendências do template relevantes de forma explícita.
-
-Todas as etapas HD-01 a HD-06 foram aprovadas e mescladas. O template está pronto para derivação; não há nova etapa de expansão planejada. Consulte [o guia de derivação](../PROJECT_DERIVATION.md) para iniciar um produto independente.
+As etapas `HD-01` a `HD-06` pertencem ao histórico do ModeloPHP e não constituem etapas, aprovações ou estado do JZL Movies.

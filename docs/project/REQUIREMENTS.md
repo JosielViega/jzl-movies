@@ -1,17 +1,34 @@
-# Requisitos do ModeloPHP
+# Requisitos do JZL Movies
 
-## Base existente
-- PHP 8.2+, Composer, PDO MySQL; estrutura simples sem framework obrigatório.
-- Entrada pública, rotas explícitas, validação, sessões, CSRF, escaping, erros e logs.
-- Setup local com preservação de .env e reserva persistente de portas; nunca matar processos.
-- Mirror de produção com allowlist e vendor sem dependências de desenvolvimento; nenhum upload ou exclusão remota automática.
-- Testes, CI e plano de estudo com base no código real.
+## Fundação implementada
 
-## Evolução aprovada para implementação
-- Host planeja, recomenda esforço/sessão e revisa incrementalmente pelo GitHub; Codex usa contexto delimitado.
-- Documentação viva, tarefas e relatórios compactos, critérios verificáveis e aprovação separada da execução.
-- Automação visual somente no navegador quando necessária; homologação nativa/desktop manual pelo usuário.
-- Deploy deve falhar diante de arquivos relevantes sem classificação, arquivos de produção ausentes ou proibidos. Manter allowlist e proteger dados persistentes.
-- Verificações determinísticas e compactas para reduzir investigação repetitiva; regressão proporcional ao risco sem desativar gates de segurança.
+- PHP 8.2+, Composer, PDO MySQL, HTML, CSS e JavaScript sem framework obrigatório.
+- Roteamento, controllers, views, validação, sessões, CSRF, escaping, erros e logs.
+- Setup local com `.env` ignorado e reserva persistente de porta.
+- Testes PHPUnit, auditoria de deploy e mirror HostGator com verificação de integridade.
+- Página e formulário demonstrativos, sem persistência de negócio.
 
-As próximas fases técnicas estão em ROADMAP.md; requisitos planejados não são prova de implementação.
+## Requisitos pretendidos do produto
+
+- Home, busca e descoberta.
+- Minha Lista para filmes, séries e animes.
+- Marcação de filmes e episódios assistidos.
+- Progresso automático e indicação do próximo episódio.
+- Lançamentos pessoais, histórico e estatísticas de tempo assistido.
+- Perfil pessoal e público, possibilidade de seguir pessoas e cartões para compartilhamento externo.
+- TMDB como fonte principal do catálogo e única fonte de avaliações.
+- Experiência gratuita, mobile-first, visual, cinematográfica e minimalista.
+- Compatibilidade operacional com hospedagem compartilhada HostGator.
+
+Esses requisitos ainda dependem de detalhamento, contrato e implementação nas etapas futuras do roadmap.
+
+## Fora do escopo inicial
+
+- Monetização de qualquer tipo.
+- Avaliações pessoais, reviews e comentários.
+- Feed social, chat, gamificação e sistemas sociais complexos.
+- Infraestrutura especulativa.
+
+## Restrições de JZL-00
+
+Não implementar autenticação, integração TMDB, banco/migrations de domínio, PWA, Design System, Home definitiva ou dependências adicionais. JZL-01 e as etapas seguintes não estão prontas para execução.

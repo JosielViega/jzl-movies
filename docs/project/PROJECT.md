@@ -1,7 +1,24 @@
-# Projeto — ModeloPHP
+# Projeto — JZL Movies
 
-Starter reutilizável de aplicações PHP tradicionais, com Composer, PDO/MySQL, HTML/CSS/JS, servidor local, testes PHPUnit e mirror HostGator. O template não é uma aplicação de negócio e não possui autenticação completa, pagamentos ou tabelas de domínio.
+JZL Movies será um companheiro pessoal de entretenimento para descobrir, organizar, acompanhar e registrar filmes, séries e animes.
 
-Objetivo adicional: permitir desenvolvimento Host-Driven com o ChatGPT como diretor e o Codex como executor, preservando segurança, simplicidade, documentação estudável e portabilidade.
+## Princípio central
 
-Projetos derivados devem substituir esta identidade, objetivos, escopo e requisitos de negócio por dados reais. Não herdar decisões de produto fictícias nem confundir histórico do template com o projeto novo. Criar repositório independente via GitHub Template quando disponível; verificar origin antes de publicar.
+> Encontrar. Adicionar. Assistir. Marcar.
+
+## Direção do produto
+
+- Totalmente gratuito, sem monetização.
+- Experiência mobile-first, visual, cinematográfica e minimalista.
+- Direção estética inicial Cinematic Minimal, ainda sujeita a homologação visual.
+- Sequel como referência visual principal; Netflix para descoberta; TV Time para acompanhamento; Letterboxd para perfil e histórico.
+- TMDB como fonte principal do catálogo e única fonte de avaliações.
+- Reaproveitamento prioritário de soluções próprias e open-source compatíveis, sempre após revisão do Host.
+
+## Base técnica
+
+PHP, MySQL, Composer, HTML, CSS e JavaScript, com compatibilidade com hospedagem compartilhada HostGator. A fundação atual deriva do ModeloPHP e preserva seus mecanismos de segurança, testes, governança Host-Driven e deploy fail-closed.
+
+## Limite do baseline
+
+Nesta etapa existe apenas a fundação técnica e uma página demonstrativa. As capacidades descritas como produto pretendido não devem ser interpretadas como implementadas. Nome comercial definitivo e identidade visual ainda não foram escolhidos.

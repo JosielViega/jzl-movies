@@ -1,19 +1,27 @@
-# Decisões de arquitetura
+# Decisões do JZL Movies
 
-## HD-ADR-001 — Host-Driven sem orquestrador próprio
-Decisão aprovada pelo usuário: ChatGPT clássico dirige e revisa pelo GitHub; Codex implementa e testa; usuário homologa. Usar Markdown, GitHub e PHP/Composer, sem serviço de agentes ou banco de tarefas. Motivo: reduzir trabalho duplicado e consumo do Codex.
+## JZL-ADR-001 — Base técnica provisória
 
-## HD-ADR-002 — Contexto delimitado e esforço manual
-Host recomenda menor esforço adequado, modelo disponível, velocidade e sessão antes de cada prompt. Executor consulta apenas arquivos relevantes e escalona bloqueios. Motivo: reduzir varreduras e ciclos improdutivos sem sacrificar segurança.
+Usar PHP, MySQL, Composer, HTML, CSS e JavaScript sobre a fundação derivada do ModeloPHP, preservando compatibilidade com hospedagem compartilhada HostGator, licença MIT, segurança, testes e deploy fail-closed.
 
-## HD-ADR-003 — Testes sem controle de desktop
-Automação visual restrita ao navegador quando necessária. Testes de código e builds permitidos. Interface nativa, dispositivos e homologação real pelo usuário com passos reproduzíveis.
+## JZL-ADR-002 — Governança Host-Driven
 
-## HD-ADR-004 — Deploy fail-closed
-Preservar allowlist e acrescentar classificação obrigatória, verificação de completude e integridade. Não resolver omissões copiando todos os arquivos. Implementada em HD-02/03 e validada na derivação HD-06 com classificação exata de script, falhas de integridade somente leitura e rebuild explícito.
+Preservar o fluxo em que o usuário decide e homologa, o ChatGPT Host planeja e revisa, e o Codex executa tarefas delimitadas. Os contratos `HD-*` são históricos e inativos; o primeiro contrato próprio será preparado após o baseline.
 
-## HD-ADR-005 — Documentação por responsabilidade
-Estado, mapa, requisitos, decisões e políticas separados; leitura sob demanda. Host pode realizar alterações puramente documentais quando autorizado. Evitar duplicação e arquivos de instrução gigantes. A estrutura foi exercitada na simulação de projeto derivado HD-06; a utilidade em projetos reais continua sujeita a avaliação.
+## JZL-ADR-003 — Produto gratuito e fontes de referência
 
-## HD-ADR-006 — Derivação com identidade e estado próprios
-Projetos derivados criam Git independente, trocam identidade e documentos de produto antes do baseline e isolam ambiente, porta, banco e artefatos. Contratos, branches, SHAs, roadmap e aprovações do template não são herdados como estado do produto. Decisão exercitada na HD-06.
+O produto não terá monetização. TMDB será a fonte principal do catálogo e a única fonte de avaliações. Sequel, Netflix, TV Time e Letterboxd orientam, respectivamente, visual, descoberta, acompanhamento e perfil/histórico, sem incorporar código de terceiros.
+
+## JZL-ADR-004 — Direção visual inicial
+
+Adotar provisoriamente uma direção Cinematic Minimal, mobile-first, visual e minimalista. A identidade visual definitiva depende de homologação futura.
+
+## Decisões pendentes
+
+- Nome comercial definitivo.
+- Identidade visual definitiva.
+- Estados detalhados da coleção.
+- Delimitação final do MVP.
+- Arquitetura de domínio.
+
+As pendências não devem ser resolvidas implicitamente durante tarefas técnicas.

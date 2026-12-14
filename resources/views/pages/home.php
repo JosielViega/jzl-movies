@@ -7,9 +7,9 @@ declare(strict_types=1);
 /** @var array $flashes */
 ?>
 <section class="hero">
-    <p class="eyebrow">Reusable PHP starter</p>
+    <p class="eyebrow">Seu entretenimento em um só lugar</p>
     <h1><?= e($appName) ?></h1>
-    <p>A small foundation with routing, controllers, views, PDO, validation, sessions, CSRF, logs, migrations, tests, and CI.</p>
+    <p>Uma base simples para descobrir, organizar e acompanhar filmes, séries e animes.</p>
 </section>
 
 <?php foreach ($flashes as $type => $messages): ?>
@@ -19,12 +19,12 @@ declare(strict_types=1);
 <?php endforeach; ?>
 
 <section class="card">
-    <h2>Protected POST example</h2>
-    <p>This disposable example demonstrates Request → validation → CSRF → flash → HTTP redirect. It stores no business data.</p>
+    <h2>Exemplo de envio protegido</h2>
+    <p>Este exemplo demonstra requisição, validação, CSRF, mensagem de retorno e redirecionamento HTTP. Nenhum dado de negócio é armazenado.</p>
     <form action="/example" method="post">
         <?= $csrfField ?>
-        <label for="message">Short message</label>
+        <label for="message">Mensagem curta</label>
         <input id="message" name="message" type="text" minlength="2" maxlength="120" required>
-        <button type="submit">Submit example</button>
+        <button type="submit">Enviar exemplo</button>
     </form>
 </section>
