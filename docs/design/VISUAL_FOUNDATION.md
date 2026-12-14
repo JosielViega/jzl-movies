@@ -36,15 +36,15 @@ Tipografia `system-ui` com fallbacks nativos, sem fontes externas. Pôsteres usa
 - card de pôster com tipo, ano e fallback;
 - feedback temporário em região `aria-live`.
 
-Os destinos ainda inexistentes são elementos desabilitados e identificados como futuros. Início, Explorar e Minha Lista apontam somente para seções da demonstração.
+Os cinco destinos são páginas reais do protótipo, renderizadas no servidor. A definição compartilhada alimenta sidebar e navegação inferior, com `aria-current="page"` calculado no servidor e cenário validado preservado nos links.
 
 ## Responsividade
 
 - **320–559 px:** margens de 16 px, cabeçalho compacto, navegação inferior, episódios em lista vertical e pôsteres em trilhas horizontais por toque. Entre 375 e 430 px, aproximadamente três pôsteres 2:3 permanecem visíveis; em 320 px, a trilha preserva legibilidade e indica continuidade.
 - **560–899 px:** espaçamento ampliado e cards com maior aproveitamento horizontal.
-- **900 px ou mais:** sidebar fixa, episódios em duas colunas e área principal independente; a partir de 1240 px, os episódios ocupam três colunas.
+- **900 px ou mais:** sidebar fixa, área principal independente e Grid de episódios que cria colunas somente quando cada card mantém largura útil para títulos legíveis.
 
-As trilhas usam `overflow-x: auto`, `overscroll-behavior-inline: contain` e scroll-snap localizado. O documento bloqueia overflow horizontal global apenas no layout do protótipo.
+As trilhas usam `overflow-x: auto`, `overscroll-behavior-inline: contain`, scroll-snap localizado e barras discretas que preservam a indicação de continuidade. O documento bloqueia overflow horizontal global apenas no layout do protótipo.
 
 ## Interação demonstrativa
 
@@ -56,10 +56,12 @@ JavaScript puro habilita a ação somente depois de registrar sua interação, p
 - skip link, landmarks, títulos hierárquicos e nomes acessíveis;
 - foco visível para teclado;
 - `aria-pressed` na ação de acompanhamento, `role="progressbar"` com `aria-valuenow` sincronizado e `aria-live` no feedback;
-- destinos indisponíveis com `aria-disabled`;
+- destino atual identificado por `aria-current="page"` em cada navegação;
 - `prefers-reduced-motion` reduz transições;
 - fallback textual quando uma imagem falha;
 - ausência conhecida de imagem representada por `null`, sem renderizar `<img>` ou solicitar URL inválida.
+
+Na JZL-03, o aviso do fallback foi separado da etiqueta de tipo nos pôsteres estreitos. Datas futuras usam cor neutra; verde permanece reservado para progresso, sucesso e conclusão.
 
 ## Origem e licença do reaproveitamento
 
@@ -71,7 +73,7 @@ Na JZL-02, as referências autorizadas `home-editorial-shelf.php` e `pages/home.
 
 ## Limitações e pendências
 
-- conteúdo, progresso e navegação são demonstrativos;
+- conteúdo, progresso e identidade de perfil são demonstrativos; a navegação entre páginas é real, mas não representa domínio funcional;
 - a fundação e a paleta de trabalho estão homologadas para o protótipo; nome comercial e identidade de marca definitiva continuam pendentes;
 - não há catálogo, TMDB, persistência, busca, autenticação ou perfil;
 - a homologação do usuário abrange a fundação visual; ajustes de legibilidade/responsividade podem ser necessários conforme evoluam as telas. O Host não executou homologação local independente.

@@ -1,0 +1,14 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var string $navigationVariant */
+/** @var list<array{label:string,icon:string,href:string,active:bool}> $navigationItems */
+$itemClass = $navigationVariant === 'bottom' ? 'prototype-bottom-nav__item' : 'prototype-nav__item';
+?>
+<?php foreach ($navigationItems as $item): ?>
+    <a class="<?= e($itemClass) ?><?= $item['active'] ? ' is-active' : '' ?>" href="<?= e($item['href']) ?>"<?= $item['active'] ? ' aria-current="page"' : '' ?>>
+        <svg aria-hidden="true"><use href="#prototype-icon-<?= e($item['icon']) ?>"/></svg>
+        <span><?= e($item['label']) ?></span>
+    </a>
+<?php endforeach; ?>

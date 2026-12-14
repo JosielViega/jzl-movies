@@ -64,6 +64,8 @@ final class HomeFixturesTest extends TestCase
         self::assertEmpty($new['recent']);
         self::assertEmpty($upToDate['watching']);
         self::assertNotEmpty($upToDate['watchlist']);
+        self::assertNotEmpty($upToDate['releases']);
+        self::assertEmpty($upToDate['recent']);
     }
 
     public function testEditorialSectionsDoNotDuplicateTitles(): void

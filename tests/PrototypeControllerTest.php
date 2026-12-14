@@ -41,14 +41,14 @@ final class PrototypeControllerTest extends TestCase
         $body = $this->render('novo');
 
         self::assertStringContainsString('Comece pelas histórias que chamam sua atenção.', $body);
-        self::assertStringContainsString('href="#explorar">Explorar títulos</a>', $body);
-        self::assertStringNotContainsString('Próximos episódios', $body);
-        self::assertStringNotContainsString('Quero assistir', $body);
-        self::assertStringNotContainsString('Próximos lançamentos', $body);
-        self::assertStringNotContainsString('Disponíveis recentemente', $body);
+        self::assertStringContainsString('href="/prototipo/explorar?cenario=novo">Explorar títulos</a>', $body);
+        self::assertStringNotContainsString('id="proximos-episodios-heading"', $body);
+        self::assertStringNotContainsString('id="quero-assistir-heading"', $body);
+        self::assertStringNotContainsString('id="lancamentos-heading"', $body);
+        self::assertStringNotContainsString('id="recentes-heading"', $body);
         self::assertStringNotContainsString('data-watch-toggle', $body);
-        self::assertStringNotContainsString('href="#quero-assistir"', $body);
-        self::assertStringNotContainsString('href="#lancamentos"', $body);
+        self::assertStringContainsString('href="/prototipo/minha-lista?cenario=novo"', $body);
+        self::assertStringContainsString('href="/prototipo/lancamentos?cenario=novo"', $body);
         self::assertTrue(
             strpos($body, '<h2 id="em-alta-heading">Em alta</h2>')
             < strpos($body, '<h2 id="explorar-heading">Explorar</h2>'),
@@ -62,6 +62,7 @@ final class PrototypeControllerTest extends TestCase
         self::assertStringContainsString('Episódios em dia', $body);
         self::assertStringContainsString('Quero assistir', $body);
         self::assertStringContainsString('Próximos lançamentos', $body);
+        self::assertStringNotContainsString('id="recentes-heading"', $body);
         self::assertStringNotContainsString('data-watch-toggle', $body);
         self::assertStringNotContainsString('prototype-episode-card', $body);
     }

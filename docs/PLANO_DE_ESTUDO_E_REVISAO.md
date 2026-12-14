@@ -480,15 +480,15 @@ Não invente autenticação/autorização. Use “não aplicável” ou “não 
 - **Saída:** JSON `{"status":"ok"}`, Content-Type JSON UTF-8 e 200.
 - **Lacuna:** sem teste específico; explicitar contrato antes de ampliá-lo.
 
-### `GET /prototipo?cenario={ativo|novo|em-dia}`
+### `GET /prototipo{, /explorar, /minha-lista, /lancamentos, /perfil}?cenario={ativo|novo|em-dia}`
 
 - **Ator/entrada:** navegador; `cenario` é um parâmetro GET opcional e não confiável.
 - **Validação:** `PrototypeController` aceita por allowlist estrita somente `ativo`, `novo` e `em-dia`; ausência, array ou valor inválido usa `ativo` sem refletir a entrada.
-- **Orquestração:** `PrototypeController::index()` seleciona fixtures locais em `HomeFixtures` e renderiza layout, seções condicionais e componentes exclusivos.
+- **Orquestração:** cinco métodos explícitos de `PrototypeController` selecionam uma página conhecida, compartilham fixtures locais de `HomeFixtures` e renderizam layout, navegação e componentes reutilizáveis. Não há resolução de view a partir da URL.
 - **Persistência/integração:** nenhuma; imagens, CSS, JavaScript e dados são locais. O banco permanece lazy e não é acessado.
-- **Saída:** Home experimental responsiva com hierarquia contextual, cards 16:9 e 2:3, agenda compacta, navegação adaptativa e fallback de imagem.
+- **Saída:** experiência multipágina responsiva com Home contextual, descoberta, coleção, agenda, perfil demonstrativo, navegação adaptativa e fallback de imagem.
 - **Estado no cliente:** marcação de episódio somente em memória; reload restaura o estado inicial.
-- **Cobertura:** `PrototypeControllerTest` verifica cenários, allowlist, ordem, componentes, assets locais e controles acessíveis; `HomeFixturesTest` verifica datas, estados e separação editorial. Qualidade visual permanece manual.
+- **Cobertura:** `PrototypeControllerTest` verifica a Home e seus cenários; `PrototypeNavigationTest` percorre rotas, destino ativo, preservação do cenário, estados vazios, assets e 404; `HomeFixturesTest` verifica datas, estados e separação editorial. Qualidade visual permanece manual.
 
 ### Fallback 404
 
