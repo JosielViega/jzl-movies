@@ -43,4 +43,4 @@ O fallback de pôster separa o aviso de imagem indisponível da etiqueta de tipo
 
 ## Limitações
 
-As páginas validam navegação e composição, não funcionalidades finais. Busca, filtros, detalhes, calendário completo, notificações, autenticação, edição de perfil, histórico, estatísticas e recursos sociais permanecem fora da JZL-03. A homologação visual mobile e desktop continua manual.
+As páginas validam navegação e composição, não funcionalidades finais. Busca, filtros, detalhes, calendário completo, notificações, autenticação, edição de perfil, histórico, estatísticas e recursos sociais permanecem fora da JZL-03. O usuário informou execução e aprovação do roteiro manual mobile/desktop em 2026-12-14. O Host confirmou a CI e revisou o código do SHA `561aaa1b7ecde4879f1ef5bd20129f00bf4d845b`, sem executar testes locais independentes.
