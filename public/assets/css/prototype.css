@@ -269,6 +269,75 @@
     font-size: .72rem;
 }
 
+.prototype-empty-state,
+.prototype-status-card {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--prototype-space-4);
+    padding: var(--prototype-space-4);
+    border: 1px solid var(--prototype-border);
+    border-radius: var(--prototype-radius-lg);
+    background: var(--prototype-surface);
+}
+
+.prototype-empty-state p,
+.prototype-empty-state h2,
+.prototype-status-card h2,
+.prototype-status-card p {
+    margin: 0;
+}
+
+.prototype-empty-state p {
+    margin-bottom: var(--prototype-space-1);
+    color: var(--prototype-text-secondary);
+    font-size: .66rem;
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+.prototype-empty-state h2,
+.prototype-status-card h2 {
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    line-height: 1.25;
+}
+
+.prototype-empty-state > a {
+    display: inline-flex;
+    min-height: 44px;
+    flex: 0 0 auto;
+    align-items: center;
+    padding: var(--prototype-space-2) var(--prototype-space-4);
+    border-radius: var(--prototype-radius-md);
+    background: var(--prototype-text);
+    color: var(--prototype-background);
+    font-size: .74rem;
+    font-weight: 800;
+}
+
+.prototype-status-card {
+    justify-content: flex-start;
+}
+
+.prototype-status-card > span {
+    display: grid;
+    width: 44px;
+    min-width: 44px;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: rgb(52 211 153 / 12%);
+    color: var(--prototype-success);
+    font-weight: 900;
+}
+
+.prototype-status-card p {
+    margin-top: var(--prototype-space-1);
+    color: var(--prototype-text-secondary);
+    font-size: .74rem;
+}
+
 .prototype-horizontal-track {
     display: grid;
     max-width: 100%;
@@ -289,6 +358,12 @@
 }
 
 .prototype-episode-list {
+    display: grid;
+    min-width: 0;
+    gap: var(--prototype-space-3);
+}
+
+.prototype-release-list {
     display: grid;
     min-width: 0;
     gap: var(--prototype-space-3);
@@ -335,7 +410,8 @@
 }
 
 .prototype-episode-card__image img,
-.prototype-poster-card__art img {
+.prototype-poster-card__art img,
+.prototype-release-card__art img {
     position: absolute;
     z-index: 1;
     inset: 0;
@@ -547,6 +623,134 @@
     margin: 0;
 }
 
+.prototype-poster-card__copy time {
+    color: var(--prototype-success);
+    font-size: .64rem;
+    font-weight: 750;
+}
+
+.prototype-release-card {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: 72px minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--prototype-border);
+    border-radius: var(--prototype-radius-md);
+    background: var(--prototype-surface);
+    transition: border-color var(--prototype-transition), transform var(--prototype-transition);
+}
+
+.prototype-release-card__art {
+    position: relative;
+    display: grid;
+    width: 72px;
+    aspect-ratio: 2 / 3;
+    place-items: center;
+    overflow: hidden;
+    background: var(--prototype-surface-raised);
+}
+
+.prototype-release-card__art .prototype-image-fallback {
+    font-size: 2rem;
+}
+
+.prototype-release-card__art.is-missing::before {
+    display: none;
+}
+
+.prototype-release-card__copy {
+    display: grid;
+    min-width: 0;
+    align-content: center;
+    gap: var(--prototype-space-1);
+    padding: var(--prototype-space-3);
+}
+
+.prototype-release-card__copy p,
+.prototype-release-card__copy h3 {
+    margin: 0;
+}
+
+.prototype-release-card__copy p {
+    overflow: hidden;
+    color: var(--prototype-text-secondary);
+    font-size: .65rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.prototype-release-card__copy h3 {
+    overflow: hidden;
+    font-size: .9rem;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.prototype-release-card__copy time {
+    width: fit-content;
+    margin-top: var(--prototype-space-1);
+    padding: 3px 8px;
+    border-radius: var(--prototype-radius-pill);
+    background: rgb(52 211 153 / 12%);
+    color: var(--prototype-success);
+    font-size: .66rem;
+    font-weight: 850;
+}
+
+.prototype-demo-footer {
+    display: grid;
+    gap: var(--prototype-space-4);
+}
+
+.prototype-scenario-control {
+    display: grid;
+    max-width: 440px;
+    gap: var(--prototype-space-2);
+    padding: var(--prototype-space-4);
+    border: 1px solid var(--prototype-border);
+    border-radius: var(--prototype-radius-md);
+    background: var(--prototype-surface);
+}
+
+.prototype-scenario-control > label {
+    color: var(--prototype-text-secondary);
+    font-size: .66rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.prototype-scenario-control > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--prototype-space-2);
+}
+
+.prototype-scenario-control select,
+.prototype-scenario-control button {
+    min-height: 44px;
+    border: 1px solid var(--prototype-border);
+    border-radius: var(--prototype-radius-sm);
+    font: inherit;
+}
+
+.prototype-scenario-control select {
+    min-width: 0;
+    padding: 0 var(--prototype-space-3);
+    background: var(--prototype-surface-raised);
+    color: var(--prototype-text);
+}
+
+.prototype-scenario-control button {
+    padding: 0 var(--prototype-space-4);
+    background: var(--prototype-text);
+    color: var(--prototype-background);
+    font-size: .74rem;
+    font-weight: 850;
+    cursor: pointer;
+}
+
 .prototype-poster-card__copy h3 {
     min-height: 2.35em;
     overflow: hidden;
@@ -601,13 +805,15 @@
 
 @media (hover: hover) {
     .prototype-episode-card:hover,
-    .prototype-poster-card:hover {
+    .prototype-poster-card:hover,
+    .prototype-release-card:hover {
         border-color: #52545d;
         transform: translateY(-3px);
     }
 
     .prototype-episode-card:hover img,
-    .prototype-poster-card:hover img {
+    .prototype-poster-card:hover img,
+    .prototype-release-card:hover img {
         transform: scale(1.025);
     }
 
@@ -636,6 +842,10 @@
 
     .prototype-episode-card {
         grid-template-columns: 132px minmax(0, 1fr);
+    }
+
+    .prototype-release-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .prototype-horizontal-track--posters {
@@ -728,6 +938,10 @@
 
     .prototype-episode-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .prototype-release-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .prototype-horizontal-track--posters {

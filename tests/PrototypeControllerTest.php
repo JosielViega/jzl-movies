@@ -5,57 +5,112 @@ declare(strict_types=1);
 namespace Tests;
 
 use App\Controllers\PrototypeController;
+use App\Core\Request;
 use App\Core\View;
 use PHPUnit\Framework\TestCase;
 
 final class PrototypeControllerTest extends TestCase
 {
-    private PrototypeController $controller;
-
-    protected function setUp(): void
+    public function testActiveScenarioIsDefaultAndRendersSectionsInExpectedOrder(): void
     {
-        $this->controller = new PrototypeController(new View(dirname(__DIR__) . '/resources/views'));
+        $body = $this->render();
+        $headings = [
+            '<h2 id="proximos-episodios-heading">Próximos episódios</h2>',
+            '<h2 id="quero-assistir-heading">Quero assistir</h2>',
+            '<h2 id="lancamentos-heading">Próximos lançamentos</h2>',
+            '<h2 id="recentes-heading">Disponíveis recentemente</h2>',
+            '<h2 id="em-alta-heading">Em alta</h2>',
+            '<h2 id="explorar-heading">Explorar</h2>',
+        ];
+
+        self::assertSame(200, $this->response()->status());
+        self::assertStringContainsString('<option value="ativo" selected>', $body);
+        self::assertStringContainsString('data-watch-toggle', $body);
+
+        $previousPosition = -1;
+        foreach ($headings as $heading) {
+            $position = strpos($body, $heading);
+            self::assertNotFalse($position, sprintf('Seção ausente: %s', $heading));
+            self::assertGreaterThan($previousPosition, $position, sprintf('Ordem incorreta: %s', $heading));
+            $previousPosition = $position;
+        }
     }
 
-    public function testRendersExperimentalHomeWithExpectedComponents(): void
+    public function testNewUserScenarioOmitsPersonalSectionsAndPrioritizesDiscovery(): void
     {
-        $response = $this->controller->index();
+        $body = $this->render('novo');
 
-        self::assertSame(200, $response->status());
-        self::assertStringContainsString('JZL Movies', $response->body());
-        self::assertStringContainsString('Próximos episódios', $response->body());
-        self::assertStringNotContainsString('Encontrar. Adicionar.', $response->body());
-        self::assertStringContainsString('Quero assistir', $response->body());
-        self::assertStringContainsString('Explorar', $response->body());
-        self::assertStringContainsString('data-watch-toggle', $response->body());
-        self::assertStringContainsString('prototype-bottom-nav', $response->body());
+        self::assertStringContainsString('Comece pelas histórias que chamam sua atenção.', $body);
+        self::assertStringContainsString('href="#explorar">Explorar títulos</a>', $body);
+        self::assertStringNotContainsString('Próximos episódios', $body);
+        self::assertStringNotContainsString('Quero assistir', $body);
+        self::assertStringNotContainsString('Próximos lançamentos', $body);
+        self::assertStringNotContainsString('Disponíveis recentemente', $body);
+        self::assertStringNotContainsString('data-watch-toggle', $body);
+        self::assertStringNotContainsString('href="#quero-assistir"', $body);
+        self::assertStringNotContainsString('href="#lancamentos"', $body);
+        self::assertTrue(
+            strpos($body, '<h2 id="em-alta-heading">Em alta</h2>')
+            < strpos($body, '<h2 id="explorar-heading">Explorar</h2>'),
+        );
     }
 
-    public function testUsesOnlyLocalAssetsAndMarksDemonstrativeContent(): void
+    public function testUpToDateScenarioShowsCompactStatusWithoutPendingEpisodes(): void
     {
-        $body = $this->controller->index()->body();
+        $body = $this->render('em-dia');
+
+        self::assertStringContainsString('Episódios em dia', $body);
+        self::assertStringContainsString('Quero assistir', $body);
+        self::assertStringContainsString('Próximos lançamentos', $body);
+        self::assertStringNotContainsString('data-watch-toggle', $body);
+        self::assertStringNotContainsString('prototype-episode-card', $body);
+    }
+
+    public function testInvalidScalarAndArrayScenarioFallBackToActiveWithoutReflection(): void
+    {
+        $invalidScalar = $this->render('<script>alert(1)</script>');
+        $invalidArray = $this->render(['novo']);
+
+        foreach ([$invalidScalar, $invalidArray] as $body) {
+            self::assertStringContainsString('<option value="ativo" selected>', $body);
+            self::assertStringContainsString('Próximos episódios', $body);
+        }
+
+        self::assertStringNotContainsString('&lt;script&gt;', $invalidScalar);
+        self::assertStringNotContainsString('alert(1)', $invalidScalar);
+    }
+
+    public function testPreservesAccessibleActionsFallbacksAndLocalOnlyAssets(): void
+    {
+        $body = $this->render('ativo');
 
         self::assertStringNotContainsString('https://', $body);
         self::assertStringNotContainsString('http://', $body);
         self::assertStringContainsString('/assets/css/prototype.css', $body);
         self::assertStringContainsString('/assets/js/prototype.js', $body);
-        self::assertStringContainsString('Dados fictícios', $body);
-        self::assertStringContainsString('sem persistência', $body);
+        self::assertStringContainsString('role="progressbar"', $body);
+        self::assertStringContainsString('data-watch-toggle aria-pressed="false" disabled', $body);
+        self::assertStringContainsString('prototype-release-card__art is-missing', $body);
+        self::assertStringContainsString('prototype-poster-card__art is-missing', $body);
+        self::assertStringNotContainsString('src=""', $body);
+        self::assertStringContainsString('aria-live="polite"', $body);
+        self::assertStringContainsString('Controle de demonstração', $body);
+        self::assertStringContainsString('18 de dezembro de 2026', $body);
     }
 
-    public function testIncludesEscapedImageFallbackAndAccessibleControls(): void
+    private function response(mixed $scenario = null, bool $includeScenario = false): \App\Core\Response
     {
-        $body = $this->controller->index()->body();
+        $query = $includeScenario ? ['cenario' => $scenario] : [];
+        $controller = new PrototypeController(
+            new Request(queryParams: $query),
+            new View(dirname(__DIR__) . '/resources/views'),
+        );
 
-        self::assertStringContainsString('prototype-image-fallback', $body);
-        self::assertStringNotContainsString('imagem-ausente.svg', $body);
-        self::assertStringContainsString('prototype-poster-card__art is-missing', $body);
-        self::assertSame(9, substr_count($body, 'data-prototype-image'));
-        self::assertStringContainsString('aria-live="polite"', $body);
-        self::assertStringContainsString('type="button"', $body);
-        self::assertStringContainsString('role="progressbar"', $body);
-        self::assertStringContainsString('aria-valuenow="68"', $body);
-        self::assertStringContainsString('data-watch-toggle aria-pressed="false" disabled', $body);
-        self::assertStringContainsString('aria-disabled="true"', $body);
+        return $controller->index();
+    }
+
+    private function render(mixed $scenario = null): string
+    {
+        return $this->response($scenario, func_num_args() > 0)->body();
     }
 }

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "task_id": "JZL-02",
+  "branch": "feat/jzl-02-home",
+  "base_commit": "f4db03f2469bd2ce2a0af817fc557fb8a7688e38",
+  "allowed_paths": [
+    "app/Controllers/PrototypeController.php",
+    "app/Prototype/HomeFixtures.php",
+    "routes/web.php",
+    "resources/views/pages/prototype.php",
+    "resources/views/components/prototype/",
+    "public/assets/css/prototype.css",
+    "public/assets/js/prototype.js",
+    "tests/PrototypeControllerTest.php",
+    "tests/HomeFixturesTest.php",
+    "docs/design/VISUAL_FOUNDATION.md",
+    "docs/design/HOME.md",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md",
+    "docs/project/CODEBASE_MAP.md",
+    "docs/project/DECISIONS.md",
+    "docs/PLANO_DE_ESTUDO_E_REVISAO.md",
+    "docs/workflow/tasks/JZL-02.json",
+    "CHANGELOG.md"
+  ],
+  "required_changes": [
+    "app/Controllers/PrototypeController.php",
+    "resources/views/pages/prototype.php",
+    "tests/PrototypeControllerTest.php",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md"
+  ],
+  "required_files": [
+    "docs/workflow/tasks/JZL-02.json",
+    "docs/design/HOME.md",
+    "resources/views/components/prototype/release-card.php"
+  ],
+  "required_production_files": [
+    "app/Controllers/PrototypeController.php",
+    "resources/views/pages/prototype.php",
+    "resources/views/components/prototype/release-card.php",
+    "public/assets/css/prototype.css"
+  ],
+  "checks": {
+    "documentation": true,
+    "deploy_audit": true,
+    "deploy_verify": true
+  }
+}

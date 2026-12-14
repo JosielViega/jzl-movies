@@ -67,6 +67,8 @@ Foram consultados seletivamente `discovery-card.php`, `media-card.php`, `layouts
 
 Foram adaptadas somente as ideias de fallback sob a imagem, escaping contextual, proporção 2:3, lazy loading, scroll-snap e navegação responsiva. Markup, classes, tokens, ilustrações e interação foram criados especificamente para o JZL Movies. Nenhuma classe de domínio, fonte, biblioteca ou folha CSS completa foi importada.
 
+Na JZL-02, as referências autorizadas `home-editorial-shelf.php` e `pages/home.php` do mesmo SHA orientaram seletivamente a extração da seção reutilizável de pôsteres, a renderização condicional dos cenários e a densidade do card de agenda. O reaproveitamento continuou restrito a padrões de apresentação, sem importar domínio ou infraestrutura.
+
 ## Limitações e pendências
 
 - conteúdo, progresso e navegação são demonstrativos;
