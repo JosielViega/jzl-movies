@@ -30,7 +30,7 @@ final class HomeFixtures
                 'watching' => [],
                 'watchlist' => $this->watchlist(),
                 'releases' => $this->releases(),
-                'recent' => $this->recent(),
+                'recent' => [],
             ],
             default => [
                 ...$editorial,

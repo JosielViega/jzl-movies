@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "task_id": "JZL-03",
+  "branch": "feat/jzl-03-navigation",
+  "base_commit": "8d3f18253c24bda2e4dc2cfcd92c749a2f818f9a",
+  "allowed_paths": [
+    "app/Controllers/PrototypeController.php",
+    "app/Prototype/HomeFixtures.php",
+    "routes/web.php",
+    "resources/views/layouts/prototype.php",
+    "resources/views/pages/prototype.php",
+    "resources/views/pages/prototype/",
+    "resources/views/components/prototype/",
+    "public/assets/css/prototype.css",
+    "public/assets/js/prototype.js",
+    "tests/PrototypeControllerTest.php",
+    "tests/PrototypeNavigationTest.php",
+    "tests/HomeFixturesTest.php",
+    "docs/design/VISUAL_FOUNDATION.md",
+    "docs/design/HOME.md",
+    "docs/design/NAVIGATION.md",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md",
+    "docs/project/CODEBASE_MAP.md",
+    "docs/project/DECISIONS.md",
+    "docs/PLANO_DE_ESTUDO_E_REVISAO.md",
+    "docs/workflow/tasks/JZL-03.json",
+    "CHANGELOG.md"
+  ],
+  "required_changes": [
+    "routes/web.php",
+    "app/Controllers/PrototypeController.php",
+    "resources/views/layouts/prototype.php",
+    "resources/views/components/prototype/navigation.php",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md"
+  ],
+  "required_files": [
+    "docs/workflow/tasks/JZL-03.json",
+    "docs/design/NAVIGATION.md",
+    "tests/PrototypeNavigationTest.php",
+    "resources/views/pages/prototype/explore.php",
+    "resources/views/pages/prototype/library.php",
+    "resources/views/pages/prototype/releases.php",
+    "resources/views/pages/prototype/profile.php"
+  ],
+  "required_production_files": [
+    "app/Controllers/PrototypeController.php",
+    "resources/views/layouts/prototype.php",
+    "resources/views/pages/prototype/explore.php",
+    "resources/views/pages/prototype/library.php",
+    "resources/views/pages/prototype/releases.php",
+    "resources/views/pages/prototype/profile.php"
+  ],
+  "checks": {
+    "documentation": true,
+    "deploy_audit": true,
+    "deploy_verify": true
+  }
+}

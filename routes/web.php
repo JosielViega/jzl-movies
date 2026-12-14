@@ -24,6 +24,10 @@ $router->get('/', [$home, 'index']);
 $router->post('/example', [$home, 'submitExample']);
 $router->get('/health', [$health, 'index']);
 $router->get('/prototipo', [$prototype, 'index']);
+$router->get('/prototipo/explorar', [$prototype, 'explore']);
+$router->get('/prototipo/minha-lista', [$prototype, 'library']);
+$router->get('/prototipo/lancamentos', [$prototype, 'releases']);
+$router->get('/prototipo/perfil', [$prototype, 'profile']);
 $router->fallback(static function (Request $request) use ($app): Response {
     return Response::html($app['view']->render('pages/404', [
         'title' => 'Page not found',

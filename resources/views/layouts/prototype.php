@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 /** @var string $content */
 /** @var string $title */
+/** @var string $pageHeading */
 ?>
 <!doctype html>
 <html lang="pt-BR">
@@ -22,7 +23,11 @@ declare(strict_types=1);
     <div class="prototype-app">
         <?php require __DIR__ . '/../components/prototype/navigation.php'; ?>
         <main class="prototype-main" id="conteudo-prototipo" tabindex="-1">
-            <?= $content ?>
+            <div class="prototype-page">
+                <?php require __DIR__ . '/../components/prototype/header.php'; ?>
+                <?= $content ?>
+                <?php require __DIR__ . '/../components/prototype/demo-footer.php'; ?>
+            </div>
         </main>
     </div>
 </body>

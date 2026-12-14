@@ -16,6 +16,10 @@ O produto não terá monetização. TMDB será a fonte principal do catálogo e 
 
 Adotar a direção Cinematic Minimal, mobile-first, visual e minimalista como fundação homologada do protótipo após a JZL-01.1. A homologação cobre composição, paleta de trabalho, componentes e responsividade demonstrativa; não aprova nome comercial, identidade de marca definitiva nem regras de domínio.
 
+## JZL-ADR-005 — Navegação multipágina do protótipo
+
+Usar rotas GET explícitas, renderização PHP no servidor e links nativos para as cinco páginas demonstrativas. O cenário validado via query string acompanha os links e o seletor, sem sessão adicional, SPA, AJAX ou persistência. Esta decisão valida a composição compartilhada e não define arquitetura de domínio futura.
+
 ## Decisões pendentes
 
 - Nome comercial definitivo.

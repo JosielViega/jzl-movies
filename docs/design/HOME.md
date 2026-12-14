@@ -21,9 +21,9 @@ O parâmetro GET `cenario` aceita somente `ativo`, `novo` e `em-dia`. Ausência,
 
 - `ativo`: coleção preenchida, episódios pendentes, lançamentos pessoais e disponibilidades recentes.
 - `novo`: não renderiza coleção, episódios ou lançamentos pessoais; apresenta um convite curto e prioriza Em alta e Explorar.
-- `em-dia`: substitui a lista de episódios por uma indicação compacta de estado e preserva as seções pessoais com conteúdo.
+- `em-dia`: substitui a lista de episódios por uma indicação compacta de estado, preserva a coleção e os lançamentos futuros e omite disponibilidades recentes para não sugerir episódios pendentes.
 
-O seletor “Controle de demonstração” envia um formulário GET e funciona sem JavaScript, sessão ou armazenamento adicional.
+O seletor “Controle de demonstração” envia um formulário GET para a página atual e funciona sem JavaScript, sessão ou armazenamento adicional. Links internos preservam o cenário validado; o convite do usuário novo direciona para `/prototipo/explorar`.
 
 ## Componentes e condicionais
 
@@ -33,7 +33,7 @@ O seletor “Controle de demonstração” envia um formulário GET e funciona s
 - `release-card.php`: pôster pequeno, tipo, temporada/episódio quando aplicável e data destacada.
 - `section-header.php`: título e descrição concisa.
 
-As seções pessoais são omitidas no cenário novo; a omissão individual de seções vazias será refinada na JZL-03. A ausência conhecida de imagem permanece representada por `null`, sem requisição inválida; falhas reais de imagens continuam tratadas pelo JavaScript existente.
+Seções vazias são omitidas individualmente na Home. A ausência conhecida de imagem permanece representada por `null`, sem requisição inválida; falhas reais de imagens continuam tratadas pelo JavaScript existente.
 
 ## Referência temporal
 
@@ -53,4 +53,4 @@ O padrão de seção reutilizável, a renderização condicional e a densidade d
 
 ## Homologação e refinamentos
 
-Home contextual aprovada pelo usuário em 2026-12-14, com capturas mobile dos três cenários. O Host confirmou a CI e revisou a implementação `9a0da5da5f23cbb7421640ca864bd36cd5c58d84`. A JZL-03 deverá tratar os refinamentos não bloqueantes: sobreposição no fallback, barras horizontais discretas, cor neutra para datas futuras, colunas de episódios conforme espaço útil, coerência do cenário em dia e omissão individual de seções vazias. A verificação visual independente do desktop pelo Host não foi realizada.
+Home contextual aprovada pelo usuário em 2026-12-14, com capturas mobile dos três cenários. O Host confirmou a CI e revisou a implementação `9a0da5da5f23cbb7421640ca864bd36cd5c58d84`. A JZL-03 implementa os refinamentos não bloqueantes registrados nessa revisão; a nova navegação e seus ajustes visuais ainda dependem de homologação manual mobile e desktop.

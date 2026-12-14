@@ -1,0 +1,46 @@
+# Navegação compartilhada — JZL-03
+
+A JZL-03 transforma o protótipo homologado em uma experiência multipágina tradicional. As páginas continuam locais, fictícias e sem domínio, autenticação, persistência ou integração externa.
+
+## Rotas
+
+| Destino | Rota | Conteúdo inicial |
+|---|---|---|
+| Início | `/prototipo` | Home contextual homologada |
+| Explorar | `/prototipo/explorar` | Em alta e seleção editorial |
+| Minha Lista | `/prototipo/minha-lista` | Episódios e coleção demonstrativa |
+| Lançamentos | `/prototipo/lancamentos` | Agenda futura e disponibilidades recentes |
+| Perfil | `/prototipo/perfil` | Identidade demonstrativa e escopo futuro |
+
+As cinco rotas são GET explícitos no Router existente. Não há rota genérica, SPA, AJAX ou interceptação de links; histórico, voltar, avançar, teclado e acesso direto permanecem nativos do navegador.
+
+## Layout e destinos ativos
+
+`layouts/prototype.php` reúne cabeçalho, identificação provisória JZL Movies, navegação lateral, navegação inferior, conteúdo, seletor de cenário, nota de dados fictícios e feedback acessível. Uma única definição de destinos no `PrototypeController` alimenta ambas as navegações.
+
+O Controller determina a página ativa. Cada navegação aplica `aria-current="page"` somente ao link correspondente; o logotipo sempre aponta para Início. Todos os destinos permanecem links reais nos três cenários.
+
+## Preservação dos cenários
+
+Os únicos cenários aceitos continuam sendo `ativo`, `novo` e `em-dia`. Cada link interno recebe o cenário já validado, e o formulário GET envia a nova opção para a rota atual. Ausência, arrays e valores arbitrários voltam com segurança para `ativo` e nunca são refletidos no HTML.
+
+Não há sessão adicional, cookie, `localStorage` ou persistência. A marcação demonstrativa de episódio continua existindo somente durante a vida da página.
+
+## Componentes e estados vazios
+
+- `brand.php`, `header.php`, `navigation.php` e `navigation-items.php` compartilham identidade e destinos.
+- `demo-footer.php` compartilha cenário, referência fictícia, limite de persistência e região de feedback.
+- `episode-card.php`, `poster-section.php`, `poster-card.php` e `release-card.php` são reutilizados entre Home e páginas independentes.
+- Seções vazias são omitidas individualmente na Home.
+- Páginas independentes apresentam estado útil e link para Explorar quando sua coleção pertinente está vazia.
+- O cenário em dia preserva a coleção, não exibe episódios pendentes e não sugere pendências em disponibilidades recentes.
+
+## Responsividade e refinamentos
+
+No mobile, a navegação inferior permanece fixa e as prateleiras mantêm rolagem horizontal por toque, mouse e teclado, com barras discretas. No desktop, a sidebar permanece fixa e os cards de episódio usam Grid com largura mínima útil, adaptando a quantidade de colunas à área restante após a sidebar.
+
+O fallback de pôster separa o aviso de imagem indisponível da etiqueta de tipo. Datas futuras usam tom neutro; verde permanece reservado para progresso, conclusão e estados positivos.
+
+## Limitações
+
+As páginas validam navegação e composição, não funcionalidades finais. Busca, filtros, detalhes, calendário completo, notificações, autenticação, edição de perfil, histórico, estatísticas e recursos sociais permanecem fora da JZL-03. A homologação visual mobile e desktop continua manual.
