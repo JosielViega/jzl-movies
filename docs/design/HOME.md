@@ -33,7 +33,7 @@ O seletor “Controle de demonstração” envia um formulário GET e funciona s
 - `release-card.php`: pôster pequeno, tipo, temporada/episódio quando aplicável e data destacada.
 - `section-header.php`: título e descrição concisa.
 
-Seções pessoais vazias são omitidas. A ausência conhecida de imagem permanece representada por `null`, sem requisição inválida; falhas reais de imagens continuam tratadas pelo JavaScript existente.
+As seções pessoais são omitidas no cenário novo; a omissão individual de seções vazias será refinada na JZL-03. A ausência conhecida de imagem permanece representada por `null`, sem requisição inválida; falhas reais de imagens continuam tratadas pelo JavaScript existente.
 
 ## Referência temporal
 
@@ -50,3 +50,7 @@ O padrão de seção reutilizável, a renderização condicional e a densidade d
 - coleção e estados assistidos não persistem;
 - autenticação, catálogo TMDB, busca, perfil e arquitetura de domínio permanecem fora desta etapa;
 - a fundação visual está homologada para o protótipo, mas nome, marca e regras funcionais continuam pendentes.
+
+## Homologação e refinamentos
+
+Home contextual aprovada pelo usuário em 2026-12-14, com capturas mobile dos três cenários. O Host confirmou a CI e revisou a implementação `9a0da5da5f23cbb7421640ca864bd36cd5c58d84`. A JZL-03 deverá tratar os refinamentos não bloqueantes: sobreposição no fallback, barras horizontais discretas, cor neutra para datas futuras, colunas de episódios conforme espaço útil, coerência do cenário em dia e omissão individual de seções vazias. A verificação visual independente do desktop pelo Host não foi realizada.
