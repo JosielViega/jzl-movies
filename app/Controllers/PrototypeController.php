@@ -8,6 +8,7 @@ use App\Core\Request;
 use App\Core\Response;
 use App\Core\View;
 use App\Prototype\HomeFixtures;
+use App\Prototype\MediaDetailsFixtures;
 
 final class PrototypeController
 {
@@ -57,13 +58,16 @@ final class PrototypeController
     ];
 
     private readonly HomeFixtures $fixtures;
+    private readonly MediaDetailsFixtures $mediaFixtures;
 
     public function __construct(
         private readonly Request $request,
         private readonly View $view,
         ?HomeFixtures $fixtures = null,
+        ?MediaDetailsFixtures $mediaFixtures = null,
     ) {
         $this->fixtures = $fixtures ?? new HomeFixtures();
+        $this->mediaFixtures = $mediaFixtures ?? new MediaDetailsFixtures();
     }
 
     public function index(): Response
@@ -91,6 +95,43 @@ final class PrototypeController
         return $this->renderPage('profile');
     }
 
+    public function media(string $id): Response
+    {
+        $scenario = $this->resolveScenario($this->request->query('cenario'));
+        $media = $this->mediaFixtures->forId($id, $scenario);
+
+        if ($media === null) {
+            return Response::html($this->view->render('pages/404', [
+                'title' => 'Título não encontrado',
+                'path' => $this->request->path(),
+            ]), 404);
+        }
+
+        $pageLinks = [];
+        foreach (self::PAGES as $key => $destination) {
+            $pageLinks[$key] = $this->scenarioUrl($destination['path'], $scenario);
+        }
+
+        return Response::html($this->view->render('pages/prototype/media-detail', [
+            'title' => $media['title'] . ' — JZL Movies',
+            'pageHeading' => 'Detalhes',
+            'contentOwnsHeading' => true,
+            'activePage' => null,
+            'currentPath' => '/prototipo/titulo/' . $id,
+            'pageLinks' => $pageLinks,
+            'navigationItems' => $this->navigationItems(null, $scenario),
+            'scenario' => $scenario,
+            'scenarioLabels' => [
+                'ativo' => 'Usuário ativo',
+                'novo' => 'Usuário novo',
+                'em-dia' => 'Usuário em dia',
+            ],
+            'referenceDate' => MediaDetailsFixtures::REFERENCE_DATE,
+            'referenceDateLabel' => HomeFixtures::REFERENCE_DATE_LABEL,
+            'media' => $media,
+        ], 'layouts/prototype'));
+    }
+
     private function renderPage(string $pageKey): Response
     {
         $scenario = $this->resolveScenario($this->request->query('cenario'));
@@ -116,12 +157,12 @@ final class PrototypeController
             ],
             'referenceDate' => HomeFixtures::REFERENCE_DATE,
             'referenceDateLabel' => HomeFixtures::REFERENCE_DATE_LABEL,
-            ...$this->fixtures->forScenario($scenario),
+            ...$this->withDetailLinks($this->fixtures->forScenario($scenario), $scenario),
         ], 'layouts/prototype'));
     }
 
     /** @return list<array{label:string,icon:string,href:string,active:bool}> */
-    private function navigationItems(string $activePage, string $scenario): array
+    private function navigationItems(?string $activePage, string $scenario): array
     {
         $items = [];
 
@@ -140,6 +181,19 @@ final class PrototypeController
     private function scenarioUrl(string $path, string $scenario): string
     {
         return $path . '?cenario=' . rawurlencode($scenario);
+    }
+
+    /** @param array<string, mixed> $data @return array<string, mixed> */
+    private function withDetailLinks(array $data, string $scenario): array
+    {
+        foreach (['watching', 'watchlist', 'releases', 'recent', 'trending', 'explore'] as $collection) {
+            foreach ($data[$collection] as &$item) {
+                $item['href'] = $this->scenarioUrl('/prototipo/titulo/' . $item['id'], $scenario);
+            }
+            unset($item);
+        }
+
+        return $data;
     }
 
     private function resolveScenario(mixed $candidate): string

@@ -165,9 +165,14 @@
     font-weight: 650;
 }
 
-.prototype-topbar__meta h1 {
+.prototype-topbar__meta h1,
+.prototype-topbar__meta p {
     margin: 0;
     font: inherit;
+}
+
+.prototype-topbar__meta p {
+    margin: 0;
 }
 
 .prototype-status-dot {
@@ -871,6 +876,315 @@
     transform: translateY(0);
 }
 
+.media-detail {
+    display: grid;
+    gap: var(--prototype-space-8);
+}
+
+.media-detail__back {
+    width: fit-content;
+    color: var(--prototype-text-secondary);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.media-detail__hero {
+    position: relative;
+    min-height: 520px;
+    overflow: hidden;
+    border: 1px solid var(--prototype-border);
+    border-radius: var(--prototype-radius-lg);
+    background: var(--prototype-surface);
+}
+
+.media-detail__backdrop {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #20222a, #111217);
+}
+
+.media-detail__backdrop::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(12 13 16 / 96%) 0%, rgb(12 13 16 / 68%) 54%, rgb(12 13 16 / 38%) 100%), linear-gradient(0deg, rgb(12 13 16 / 95%), transparent 62%);
+    content: "";
+}
+
+.media-detail__backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.media-detail__identity {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-items: end;
+    gap: var(--prototype-space-6);
+    min-height: 520px;
+    padding: var(--prototype-space-6);
+}
+
+.media-detail__poster {
+    position: relative;
+    display: none;
+    overflow: hidden;
+    aspect-ratio: 2 / 3;
+    border: 1px solid var(--prototype-border);
+    border-radius: var(--prototype-radius-md);
+    background: var(--prototype-surface-raised);
+}
+
+.media-detail__poster .prototype-image-fallback,
+.media-detail__backdrop .prototype-image-fallback {
+    pointer-events: none;
+}
+
+.media-detail__poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.media-detail__intro {
+    max-width: 760px;
+}
+
+.media-detail__eyebrow,
+.media-detail__synopsis > p:first-child,
+.media-seasons__heading > div > p {
+    margin: 0 0 var(--prototype-space-2);
+    color: var(--prototype-success);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.media-detail__intro h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 9vw, 5.8rem);
+    line-height: .95;
+    letter-spacing: -.06em;
+}
+
+.media-detail__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--prototype-space-2) var(--prototype-space-4);
+    margin: var(--prototype-space-4) 0 0;
+    color: var(--prototype-text-secondary);
+    font-size: .78rem;
+}
+
+.media-detail__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--prototype-space-3);
+    margin-top: var(--prototype-space-6);
+}
+
+.media-detail__actions button,
+.media-season-tabs button,
+.media-episode-card__action button {
+    min-height: 44px;
+    padding: var(--prototype-space-3) var(--prototype-space-4);
+    border: 1px solid var(--prototype-border);
+    border-radius: var(--prototype-radius-pill);
+    background: var(--prototype-surface-raised);
+    color: var(--prototype-text);
+    cursor: pointer;
+    font-size: .72rem;
+    font-weight: 800;
+}
+
+.media-detail__actions button[aria-pressed="true"],
+.media-season-tabs button[aria-selected="true"],
+.media-episode-card__action button[aria-pressed="true"] {
+    border-color: var(--prototype-success);
+    color: var(--prototype-success);
+}
+
+.media-detail__actions button:disabled,
+.media-season-tabs button:disabled,
+.media-episode-card__action button:disabled {
+    cursor: not-allowed;
+    opacity: .62;
+}
+
+.media-detail__synopsis,
+.media-seasons {
+    padding: var(--prototype-space-6);
+    border: 1px solid var(--prototype-border);
+    border-radius: var(--prototype-radius-lg);
+    background: var(--prototype-surface);
+}
+
+.media-detail__synopsis h2,
+.media-seasons__heading h2,
+.media-season-panel__heading h3 {
+    margin: 0;
+    letter-spacing: -.03em;
+}
+
+.media-detail__synopsis > p:last-child {
+    max-width: 72ch;
+    margin: var(--prototype-space-4) 0 0;
+    color: var(--prototype-text-secondary);
+}
+
+.media-seasons {
+    display: grid;
+    gap: var(--prototype-space-6);
+}
+
+.media-seasons__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--prototype-space-4);
+}
+
+.media-season-progress {
+    display: grid;
+    min-width: min(100%, 240px);
+    gap: var(--prototype-space-2);
+    color: var(--prototype-text-secondary);
+    font-size: .7rem;
+}
+
+.media-season-progress > span {
+    overflow: hidden;
+    height: 5px;
+    border-radius: var(--prototype-radius-pill);
+    background: var(--prototype-border);
+}
+
+.media-season-progress i {
+    display: block;
+    width: var(--media-progress);
+    height: 100%;
+    background: var(--prototype-success);
+    transition: width var(--prototype-transition);
+}
+
+.media-seasons__next {
+    margin: 0;
+    color: var(--prototype-text-secondary);
+    font-size: .76rem;
+}
+
+.media-season-tabs {
+    display: flex;
+    gap: var(--prototype-space-2);
+    overflow-x: auto;
+    padding: 3px;
+}
+
+.media-season-panel {
+    display: grid;
+    gap: var(--prototype-space-4);
+    padding-block: var(--prototype-space-4);
+}
+
+.media-season-panel + .media-season-panel {
+    border-top: 1px solid var(--prototype-border);
+}
+
+.prototype-js .media-season-panel[hidden] {
+    display: none;
+}
+
+.media-season-panel__heading p {
+    margin: var(--prototype-space-1) 0 0;
+    color: var(--prototype-text-secondary);
+    font-size: .72rem;
+}
+
+.media-episode-list {
+    display: grid;
+    gap: var(--prototype-space-3);
+}
+
+.media-episode-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: var(--prototype-space-4);
+    padding: var(--prototype-space-4);
+    border: 1px solid var(--prototype-border);
+    border-radius: var(--prototype-radius-md);
+    background: var(--prototype-background);
+}
+
+.media-episode-card.is-next {
+    border-color: var(--prototype-success);
+}
+
+.media-episode-card.is-watched {
+    opacity: .72;
+}
+
+.media-episode-card__number {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--prototype-surface-raised);
+    color: var(--prototype-text-secondary);
+    font-size: .72rem;
+    font-weight: 900;
+}
+
+.media-episode-card__copy > p:first-child {
+    margin: 0 0 var(--prototype-space-1);
+    color: var(--prototype-success);
+    font-size: .65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.media-episode-card__copy h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.media-episode-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--prototype-space-3);
+    margin: var(--prototype-space-2) 0 0;
+    color: var(--prototype-text-secondary);
+    font-size: .7rem;
+}
+
+.media-episode-card__detail {
+    display: inline-block;
+    margin-top: var(--prototype-space-3);
+    color: var(--prototype-text-secondary);
+    font-size: .7rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.media-episode-card__action {
+    grid-column: 2;
+}
+
+.media-episode-card__action > span {
+    color: var(--prototype-text-secondary);
+    font-size: .7rem;
+}
+
+.prototype-poster-card__copy h3 a:hover,
+.prototype-release-card__copy h3 a:hover,
+.prototype-episode-card__copy h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 @media (hover: hover) {
     .prototype-episode-card:hover,
     .prototype-poster-card:hover,
@@ -895,6 +1209,23 @@
 }
 
 @media (min-width: 560px) {
+    .media-detail__identity {
+        grid-template-columns: 160px minmax(0, 1fr);
+    }
+
+    .media-detail__poster {
+        display: block;
+    }
+
+    .media-episode-card {
+        grid-template-columns: 48px minmax(0, 1fr) auto;
+        align-items: center;
+    }
+
+    .media-episode-card__action {
+        grid-column: auto;
+    }
+
     .prototype-page {
         padding-inline: var(--prototype-space-6);
     }
@@ -928,6 +1259,11 @@
 }
 
 @media (min-width: 900px) {
+    .media-detail__identity {
+        grid-template-columns: 210px minmax(0, 1fr);
+        padding: var(--prototype-space-12);
+    }
+
     .prototype-app {
         display: grid;
         grid-template-columns: 248px minmax(0, 1fr);

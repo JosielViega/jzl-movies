@@ -80,10 +80,10 @@ final class HomeFixtures
     private function watchlist(): array
     {
         return [
-            ['title' => 'Maré de Vidro', 'type' => 'Filme', 'year' => '2026', 'image' => '/assets/images/prototype/mare-de-vidro.svg'],
-            ['title' => 'Sinal de Inverno', 'type' => 'Série', 'year' => '2025', 'image' => '/assets/images/prototype/sinal-de-inverno.svg'],
-            ['title' => 'Kintsugi 7', 'type' => 'Anime', 'year' => '2026', 'image' => '/assets/images/prototype/kintsugi-sete.svg'],
-            ['title' => 'Depois do Sol', 'type' => 'Filme', 'year' => '2024', 'image' => '/assets/images/prototype/depois-do-sol.svg'],
+            ['id' => 'mare-de-vidro', 'title' => 'Maré de Vidro', 'type' => 'Filme', 'year' => '2026', 'image' => '/assets/images/prototype/mare-de-vidro.svg'],
+            ['id' => 'sinal-de-inverno', 'title' => 'Sinal de Inverno', 'type' => 'Série', 'year' => '2025', 'image' => '/assets/images/prototype/sinal-de-inverno.svg'],
+            ['id' => 'kintsugi-sete', 'title' => 'Kintsugi 7', 'type' => 'Anime', 'year' => '2026', 'image' => '/assets/images/prototype/kintsugi-sete.svg'],
+            ['id' => 'depois-do-sol', 'title' => 'Depois do Sol', 'type' => 'Filme', 'year' => '2024', 'image' => '/assets/images/prototype/depois-do-sol.svg'],
         ];
     }
 
@@ -92,6 +92,7 @@ final class HomeFixtures
     {
         return [
             [
+                'id' => 'mare-de-vidro',
                 'title' => 'Maré de Vidro',
                 'type' => 'Filme',
                 'detail' => 'Estreia',
@@ -100,6 +101,7 @@ final class HomeFixtures
                 'image' => '/assets/images/prototype/mare-de-vidro.svg',
             ],
             [
+                'id' => 'sinal-de-inverno',
                 'title' => 'Sinal de Inverno',
                 'type' => 'Série',
                 'detail' => 'Temporada 2',
@@ -108,6 +110,7 @@ final class HomeFixtures
                 'image' => '/assets/images/prototype/sinal-de-inverno.svg',
             ],
             [
+                'id' => 'orbita-nove',
                 'title' => 'Órbita Nove',
                 'type' => 'Série',
                 'detail' => 'T2 · Episódio 6',
@@ -123,6 +126,7 @@ final class HomeFixtures
     {
         return [
             [
+                'id' => 'kintsugi-sete',
                 'title' => 'Kintsugi 7',
                 'type' => 'Anime',
                 'year' => '2026',
@@ -131,6 +135,7 @@ final class HomeFixtures
                 'contextDate' => '2026-12-16',
             ],
             [
+                'id' => 'sinal-de-inverno',
                 'title' => 'Sinal de Inverno',
                 'type' => 'Série',
                 'year' => '2025',
@@ -145,9 +150,9 @@ final class HomeFixtures
     private function trending(): array
     {
         return [
-            ['title' => 'Atlas Vermelho', 'type' => 'Série', 'year' => '2026', 'image' => '/assets/images/prototype/atlas-vermelho-backdrop.svg'],
-            ['title' => 'Jardim Neon', 'type' => 'Série', 'year' => '2026', 'image' => '/assets/images/prototype/jardim-neon-backdrop.svg'],
-            ['title' => 'Depois do Sol', 'type' => 'Filme', 'year' => '2024', 'image' => '/assets/images/prototype/depois-do-sol.svg'],
+            ['id' => 'atlas-vermelho', 'title' => 'Atlas Vermelho', 'type' => 'Série', 'year' => '2026', 'image' => '/assets/images/prototype/atlas-vermelho-backdrop.svg'],
+            ['id' => 'jardim-neon', 'title' => 'Jardim Neon', 'type' => 'Série', 'year' => '2026', 'image' => '/assets/images/prototype/jardim-neon-backdrop.svg'],
+            ['id' => 'depois-do-sol', 'title' => 'Depois do Sol', 'type' => 'Filme', 'year' => '2024', 'image' => '/assets/images/prototype/depois-do-sol.svg'],
         ];
     }
 
@@ -155,9 +160,9 @@ final class HomeFixtures
     private function explore(): array
     {
         return [
-            ['title' => 'Cidade Suspensa', 'type' => 'Série', 'year' => '2026', 'image' => '/assets/images/prototype/cidade-suspensa.svg'],
-            ['title' => 'Pulsar Azul', 'type' => 'Anime', 'year' => '2025', 'image' => '/assets/images/prototype/pulsar-azul.svg'],
-            ['title' => 'Arquivo Fantasma', 'type' => 'Filme', 'year' => '2026', 'image' => null],
+            ['id' => 'cidade-suspensa', 'title' => 'Cidade Suspensa', 'type' => 'Série', 'year' => '2026', 'image' => '/assets/images/prototype/cidade-suspensa.svg'],
+            ['id' => 'pulsar-azul', 'title' => 'Pulsar Azul', 'type' => 'Anime', 'year' => '2025', 'image' => '/assets/images/prototype/pulsar-azul.svg'],
+            ['id' => 'arquivo-fantasma', 'title' => 'Arquivo Fantasma', 'type' => 'Filme', 'year' => '2026', 'image' => null],
         ];
     }
 }
