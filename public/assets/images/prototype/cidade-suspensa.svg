@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720" role="img" aria-labelledby="title">
+  <title id="title">Cidade vertical abstrata de Cidade Suspensa</title>
+  <rect width="480" height="720" fill="#10141d"/>
+  <circle cx="364" cy="118" r="62" fill="#c4b5fd"/>
+  <g fill="#293142" stroke="#737b8d" stroke-width="2"><path d="M40 500h84V160H40z"/><path d="M142 500h110V92H142z"/><path d="M272 500h72V218h-72z"/><path d="M362 500h78V138h-78z"/></g>
+  <g fill="#f5f5f7"><path d="M62 190h12v12H62zm0 42h12v12H62zm112-96h12v12h-12zm38 0h12v12h-12zm-38 48h12v12h-12zm38 0h12v12h-12zm82 68h12v12h-12zm90-76h12v12h-12zm26 0h12v12h-12z" opacity=".72"/></g>
+  <path d="M0 500h480v220H0Z" fill="#080a0f"/>
+  <text x="38" y="604" fill="#f5f5f7" font-family="system-ui,sans-serif" font-size="32" font-weight="700">CIDADE</text>
+  <text x="38" y="650" fill="#a78bfa" font-family="system-ui,sans-serif" font-size="36" font-weight="800">SUSPENSA</text>
+</svg>

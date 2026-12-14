@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720" role="img" aria-labelledby="title">
+  <title id="title">Composição dourada de Kintsugi 7</title>
+  <defs><radialGradient id="g"><stop stop-color="#712f55"/><stop offset="1" stop-color="#160d1b"/></radialGradient></defs>
+  <rect width="480" height="720" fill="url(#g)"/>
+  <circle cx="240" cy="275" r="154" fill="#28172c" stroke="#f4c85b" stroke-width="4"/>
+  <path d="M238 121 210 238l48 42-62 149M240 276l104-67M258 280l61 129" fill="none" stroke="#f4c85b" stroke-width="7"/>
+  <circle cx="240" cy="275" r="28" fill="#f4c85b"/>
+  <text x="46" y="616" fill="#fff8df" font-family="system-ui,sans-serif" font-size="40" font-weight="700">KINTSUGI</text>
+  <text x="46" y="674" fill="#f4c85b" font-family="system-ui,sans-serif" font-size="54" font-weight="800">07</text>
+</svg>

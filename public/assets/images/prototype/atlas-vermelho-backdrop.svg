@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title">
+  <title id="title">Mapa geométrico de Atlas Vermelho</title>
+  <rect width="960" height="540" fill="#1b0c10"/>
+  <g fill="none" stroke="#fb7185" stroke-opacity=".35" stroke-width="2"><path d="M0 92h960M0 184h960M0 276h960M0 368h960M0 460h960M128 0v540M256 0v540M384 0v540M512 0v540M640 0v540M768 0v540M896 0v540"/></g>
+  <path d="m94 408 148-226 122 98 172-174 118 110 220-82" fill="none" stroke="#f5f5f7" stroke-width="12"/>
+  <circle cx="242" cy="182" r="28" fill="#fb7185"/><circle cx="536" cy="106" r="28" fill="#fb7185"/><circle cx="874" cy="134" r="28" fill="#fb7185"/>
+  <path d="M0 454h960v86H0Z" fill="#0c0d10" fill-opacity=".82"/>
+</svg>

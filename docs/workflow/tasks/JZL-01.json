@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "task_id": "JZL-01",
+  "branch": "feat/jzl-01-visual-foundation",
+  "base_commit": "5332309619f458954722e977776b42504c9d5d0b",
+  "allowed_paths": [
+    "app/Controllers/PrototypeController.php",
+    "routes/web.php",
+    "resources/views/layouts/prototype.php",
+    "resources/views/pages/prototype.php",
+    "resources/views/components/prototype/",
+    "public/assets/css/prototype.css",
+    "public/assets/js/prototype.js",
+    "public/assets/images/prototype/",
+    "tests/PrototypeControllerTest.php",
+    "docs/design/VISUAL_FOUNDATION.md",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md",
+    "docs/project/CODEBASE_MAP.md",
+    "docs/PLANO_DE_ESTUDO_E_REVISAO.md",
+    "docs/workflow/tasks/JZL-01.json",
+    "CHANGELOG.md"
+  ],
+  "required_changes": [
+    "routes/web.php",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md",
+    "docs/project/CODEBASE_MAP.md"
+  ],
+  "required_files": [
+    "docs/workflow/tasks/JZL-01.json",
+    "docs/design/VISUAL_FOUNDATION.md",
+    "tests/PrototypeControllerTest.php"
+  ],
+  "required_production_files": [
+    "app/Controllers/PrototypeController.php",
+    "resources/views/layouts/prototype.php",
+    "resources/views/pages/prototype.php",
+    "public/assets/css/prototype.css",
+    "public/assets/js/prototype.js"
+  ],
+  "checks": {
+    "documentation": true,
+    "deploy_audit": true,
+    "deploy_verify": true
+  }
+}

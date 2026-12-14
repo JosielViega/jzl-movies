@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720" role="img" aria-labelledby="title">
+  <title id="title">Horizonte abstrato de Depois do Sol</title>
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fb7185"/><stop offset=".55" stop-color="#f59e0b"/><stop offset="1" stop-color="#20162a"/></linearGradient></defs>
+  <rect width="480" height="720" fill="url(#sky)"/>
+  <circle cx="240" cy="292" r="104" fill="#fff1cb"/>
+  <path d="M0 390 112 308l92 76 88-120 188 144v312H0Z" fill="#17181d"/>
+  <path d="M0 468h480" stroke="#f5f5f7" stroke-opacity=".34" stroke-width="2"/>
+  <text x="40" y="604" fill="#f5f5f7" font-family="system-ui,sans-serif" font-size="34" font-weight="650">DEPOIS</text>
+  <text x="40" y="654" fill="#f5f5f7" font-family="system-ui,sans-serif" font-size="46" font-weight="800">DO SOL</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720" role="img" aria-labelledby="title">
+  <title id="title">Composição abstrata azul de Maré de Vidro</title>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071a2d"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+  <rect width="480" height="720" fill="url(#bg)"/>
+  <circle cx="350" cy="165" r="96" fill="#dff8ff" fill-opacity=".86"/>
+  <path d="M0 450c85-52 152-54 226-8s150 44 254-24v302H0Z" fill="#0b2338"/>
+  <path d="M0 500c92-55 177-48 257 8s145 55 223 2" fill="none" stroke="#f5f5f7" stroke-opacity=".6" stroke-width="5"/>
+  <text x="42" y="638" fill="#f5f5f7" font-family="system-ui,sans-serif" font-size="38" font-weight="700">MARÉ</text>
+  <text x="42" y="680" fill="#f5f5f7" fill-opacity=".75" font-family="system-ui,sans-serif" font-size="24" letter-spacing="8">DE VIDRO</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title">
+  <title id="title">Jardim luminoso de Jardim Neon</title>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#122526"/><stop offset="1" stop-color="#07100d"/></linearGradient></defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <circle cx="476" cy="186" r="106" fill="#f0fdf4" fill-opacity=".7"/>
+  <g fill="none" stroke-linecap="round"><path d="M96 540c28-176 102-236 154-300M224 540c0-152 44-232 124-350M704 540c-8-160-72-250-150-330M840 540c-38-164-88-232-156-284" stroke="#34d399" stroke-width="13"/><path d="M242 312c-68-54-118-42-146 22m256-46c76-58 130-46 160 16m38 56c70-62 132-54 174-6m-30-80c52-58 108-64 148-22" stroke="#a7f3d0" stroke-width="9"/></g>
+  <path d="M0 466c160-62 302-34 450 14s318 48 510-22v82H0Z" fill="#09130f"/>
+</svg>

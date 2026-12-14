@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title">
+  <title id="title">Planeta e estação de Órbita Nove</title>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07101d"/><stop offset="1" stop-color="#24334f"/></linearGradient></defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <circle cx="720" cy="196" r="156" fill="#6b7da5"/><circle cx="684" cy="156" r="128" fill="#9ca8c0" fill-opacity=".45"/>
+  <path d="M0 414 260 278l184 112 148-88 368 156v82H0Z" fill="#0c0d10"/>
+  <path d="M82 188h292l84 36-84 36H82l-44-36Z" fill="#d4d4d8" fill-opacity=".82"/><path d="M202 188v72" stroke="#0c0d10" stroke-width="16"/>
+</svg>

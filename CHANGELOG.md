@@ -6,6 +6,11 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Added
 
+- JZL-01: fundação visual Cinematic Minimal e Home experimental isolada em `/prototipo`.
+- Componentes reutilizáveis de navegação, cards, cabeçalho de seção e sprite SVG.
+- Ilustrações SVG locais e interação temporária de acompanhamento com desfazer.
+- Contrato determinístico e documentação da fundação visual experimental.
+
 - Baseline inicial do JZL Movies derivado do ModeloPHP.
 - Identidade técnica provisória, visão do produto, requisitos, roadmap e estado próprios.
 - Interface demonstrativa inicial em português do Brasil.
