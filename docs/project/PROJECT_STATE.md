@@ -7,7 +7,7 @@ current_stage=JZL-01
 status=AUTOMATED_TESTS_PASSED
 base_branch=main
 work_branch=feat/jzl-01-visual-foundation
-last_reviewed_implementation_sha=f778bd97a946e9c0bb0b98fcae60804e592db44c
+last_reviewed_implementation_sha=f73d1576ebd4e3447f5917194347939383dd1d80
 manual_validation=PENDING
 <!-- project-state:end -->
 
@@ -17,6 +17,7 @@ manual_validation=PENDING
 - Usuário aprovou a JZL-00 e o avanço à JZL-01 em 2026-12-14. Não houve homologação visual nesta etapa de baseline.
 - A fundação técnica existe; funcionalidades de catálogo, acompanhamento e domínio ainda não foram implementadas. Banco e migrations de domínio continuam pendentes.
 - JZL-01: fundação visual experimental, sujeita a Context Pack próprio e homologação pelo usuário. Nome público, paleta definitiva, estados da coleção, MVP e arquitetura de domínio seguem em aberto.
-- JZL-01 implementada na branch `feat/jzl-01-visual-foundation`: protótipo isolado em `/prototipo`, sem banco, API externa ou persistência. A identidade visual permanece experimental; revisão do Host e homologação manual estão pendentes.
-- Evidência local JZL-01: 162 testes, 809 assertions e 3 skips de plataforma; smoke HTTP/CSRF aprovado; JavaScript válido; contrato determinístico aprovado; mirror verificado com 145 arquivos sem divergências. QA de navegador executado em 1440 px e 320 px, sem overflow global ou recursos externos.
+- JZL-01 implementada na branch `feat/jzl-01-visual-foundation`: protótipo isolado em `/prototipo`, sem banco, API externa ou persistência. O Host revisou o SHA `f73d1576ebd4e3447f5917194347939383dd1d80` e confirmou a CI Windows/Linux; a homologação visual pelo usuário permanece pendente.
+- JZL-01.1 refina a Home experimental sem ampliar seu domínio: remove o banner institucional, prioriza próximos episódios, compacta os cards, sincroniza o progresso acessível, mantém a ação indisponível sem JavaScript e evita requisição para imagem sabidamente ausente.
+- Evidência local JZL-01.1: 162 testes, 815 assertions e 3 skips de plataforma; smoke HTTP 200; sintaxe JavaScript válida; contrato e auditorias direcionadas aprovados; mirror com 145 arquivos verificado sem divergências. QA no navegador confirmou marcação e desfazer com progresso visual/acessível sincronizado, fallback sem `<img>`, ausência de overflow global e console sem erros no viewport desktop; a homologação visual multiviewport continua reservada ao usuário.
 - Contratos e evidências HD-* permanecem referências históricas inativas do ModeloPHP, não estado operacional do produto.

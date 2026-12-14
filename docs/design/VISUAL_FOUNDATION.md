@@ -6,7 +6,7 @@ Esta fundação aplica a direção **Cinematic Minimal** a uma Home isolada em `
 
 - Imagens como protagonistas, superfícies escuras e hierarquia tipográfica direta.
 - Branco como destaque de ação; verde reservado para progresso, sucesso e conclusão.
-- Pouco texto, ações rápidas e leitura mobile-first.
+- Pouco texto, ações rápidas, conteúdo prioritário e leitura mobile-first.
 - Sequel como referência visual principal; Netflix para descoberta; TV Time para acompanhamento.
 
 ## Tokens
@@ -31,8 +31,8 @@ Tipografia `system-ui` com fallbacks nativos, sem fontes externas. Pôsteres usa
 
 - navegação lateral no desktop e inferior no mobile;
 - sprite local de ícones SVG;
-- cabeçalho de seção;
-- card de episódio com progresso e ação;
+- cabeçalho de seção sem subtítulo decorativo;
+- card compacto de episódio com progresso e ação;
 - card de pôster com tipo, ano e fallback;
 - feedback temporário em região `aria-live`.
 
@@ -40,25 +40,26 @@ Os destinos ainda inexistentes são elementos desabilitados e identificados como
 
 ## Responsividade
 
-- **320–559 px:** margens de 16 px, cabeçalho compacto, navegação inferior e trilhas horizontais por toque.
+- **320–559 px:** margens de 16 px, cabeçalho compacto, navegação inferior, episódios em lista vertical e pôsteres em trilhas horizontais por toque. Entre 375 e 430 px, aproximadamente três pôsteres 2:3 permanecem visíveis; em 320 px, a trilha preserva legibilidade e indica continuidade.
 - **560–899 px:** espaçamento ampliado e cards com maior aproveitamento horizontal.
-- **900 px ou mais:** sidebar fixa, área principal independente e composição mais ampla; a interface mobile não é apenas esticada.
+- **900 px ou mais:** sidebar fixa, episódios em duas colunas e área principal independente; a partir de 1240 px, os episódios ocupam três colunas.
 
 As trilhas usam `overflow-x: auto`, `overscroll-behavior-inline: contain` e scroll-snap localizado. O documento bloqueia overflow horizontal global apenas no layout do protótipo.
 
 ## Interação demonstrativa
 
-JavaScript puro permite marcar um episódio como assistido, aumenta o progresso fictício, troca a ação para desfazer e anuncia o resultado. O estado existe somente na memória da página; não há `localStorage`, cookie, banco ou chamada de API. Recarregar restaura os dados do Controller.
+JavaScript puro habilita a ação somente depois de registrar sua interação, permite marcar um episódio como assistido, aumenta o progresso fictício, troca a ação para desfazer e anuncia o resultado. O estado existe somente na memória da página; não há `localStorage`, cookie, banco ou chamada de API. Recarregar restaura os dados do Controller.
 
 ## Acessibilidade
 
 - alvos interativos com aproximadamente 44 px ou mais;
 - skip link, landmarks, títulos hierárquicos e nomes acessíveis;
 - foco visível para teclado;
-- `aria-pressed` na ação de acompanhamento e `aria-live` no feedback;
+- `aria-pressed` na ação de acompanhamento, `role="progressbar"` com `aria-valuenow` sincronizado e `aria-live` no feedback;
 - destinos indisponíveis com `aria-disabled`;
 - `prefers-reduced-motion` reduz transições;
-- fallback textual quando uma imagem falha.
+- fallback textual quando uma imagem falha;
+- ausência conhecida de imagem representada por `null`, sem renderizar `<img>` ou solicitar URL inválida.
 
 ## Origem e licença do reaproveitamento
 

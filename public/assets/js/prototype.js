@@ -44,6 +44,7 @@ document.querySelectorAll('[data-watch-toggle]').forEach((button) => {
         const progress = nextWatched ? card.dataset.nextProgress : card.dataset.initialProgress;
         const progressBar = card.querySelector('[data-progress-bar]');
         const progressLabel = card.querySelector('[data-progress-label]');
+        const progressControl = card.querySelector('[data-progress]');
         const actionLabel = button.querySelector('[data-action-label]');
         const iconUse = button.querySelector('use');
         const title = card.querySelector('h3')?.textContent?.trim() || 'Episódio';
@@ -59,6 +60,10 @@ document.querySelectorAll('[data-watch-toggle]').forEach((button) => {
             progressLabel.textContent = `${progress}%`;
         }
 
+        if (progressControl) {
+            progressControl.setAttribute('aria-valuenow', progress);
+        }
+
         if (actionLabel) {
             actionLabel.textContent = nextWatched ? 'Desfazer marcação' : 'Marcar episódio assistido';
         }
@@ -71,4 +76,6 @@ document.querySelectorAll('[data-watch-toggle]').forEach((button) => {
             ? `${title}: episódio marcado como assistido. Alteração apenas demonstrativa.`
             : `${title}: marcação desfeita.`);
     });
+
+    button.disabled = false;
 });

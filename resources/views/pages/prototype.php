@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /** @var array<int,array{id:string,title:string,episode:string,next:string,progress:int,nextProgress:int,image:string}> $watching */
-/** @var array<int,array{title:string,type:string,year:string,image:string}> $watchlist */
-/** @var array<int,array{title:string,type:string,year:string,image:string}> $explore */
+/** @var array<int,array{title:string,type:string,year:string,image:?string}> $watchlist */
+/** @var array<int,array{title:string,type:string,year:string,image:?string}> $explore */
 ?>
 <div class="prototype-page" id="inicio">
     <header class="prototype-topbar">
@@ -14,25 +14,18 @@ declare(strict_types=1);
         </a>
         <div class="prototype-topbar__meta">
             <span class="prototype-status-dot" aria-hidden="true"></span>
-            <span>Home experimental</span>
+            <h1>Home experimental</h1>
         </div>
     </header>
 
-    <section class="prototype-hero" aria-labelledby="prototype-hero-title">
-        <p class="prototype-kicker">Seu próximo capítulo começa aqui</p>
-        <h1 id="prototype-hero-title">Encontrar. Adicionar.<br><span>Assistir. Marcar.</span></h1>
-        <p>Uma primeira exploração visual para acompanhar histórias sem perder o ritmo.</p>
-        <span class="prototype-demo-label">Protótipo local · conteúdo fictício · sem persistência</span>
-    </section>
-
-    <section class="prototype-section" aria-labelledby="continuar-heading">
+    <section class="prototype-section prototype-section--episodes" aria-labelledby="proximos-episodios-heading">
         <?php
-        $eyebrow = 'Retome de onde parou';
-        $heading = 'Continuar assistindo';
-        $description = '3 histórias em andamento';
+        $headingId = 'proximos-episodios-heading';
+        $heading = 'Próximos episódios';
+        $description = '3 séries em andamento';
         require __DIR__ . '/../components/prototype/section-header.php';
         ?>
-        <div class="prototype-horizontal-track prototype-horizontal-track--episodes" tabindex="0" aria-label="Títulos em andamento">
+        <div class="prototype-episode-list" aria-label="Próximos episódios">
             <?php foreach ($watching as $episode): ?>
                 <?php require __DIR__ . '/../components/prototype/episode-card.php'; ?>
             <?php endforeach; ?>
@@ -41,7 +34,7 @@ declare(strict_types=1);
 
     <section class="prototype-section" id="quero-assistir" aria-labelledby="quero-assistir-heading">
         <?php
-        $eyebrow = 'Sua seleção';
+        $headingId = 'quero-assistir-heading';
         $heading = 'Quero assistir';
         $description = 'Lista demonstrativa';
         require __DIR__ . '/../components/prototype/section-header.php';
@@ -55,7 +48,7 @@ declare(strict_types=1);
 
     <section class="prototype-section" id="explorar" aria-labelledby="explorar-heading">
         <?php
-        $eyebrow = 'Descobertas para hoje';
+        $headingId = 'explorar-heading';
         $heading = 'Explorar';
         $description = 'Seleção editorial fictícia';
         require __DIR__ . '/../components/prototype/section-header.php';

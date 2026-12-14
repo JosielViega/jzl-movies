@@ -55,7 +55,7 @@ final class PrototypeController
             'explore' => [
                 ['title' => 'Cidade Suspensa', 'type' => 'Série', 'year' => '2026', 'image' => '/assets/images/prototype/cidade-suspensa.svg'],
                 ['title' => 'Pulsar Azul', 'type' => 'Anime', 'year' => '2025', 'image' => '/assets/images/prototype/pulsar-azul.svg'],
-                ['title' => 'Arquivo Fantasma', 'type' => 'Filme', 'year' => '2026', 'image' => '/assets/images/prototype/imagem-ausente.svg'],
+                ['title' => 'Arquivo Fantasma', 'type' => 'Filme', 'year' => '2026', 'image' => null],
             ],
         ], 'layouts/prototype'));
     }

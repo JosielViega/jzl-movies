@@ -16,11 +16,11 @@ declare(strict_types=1);
             <h3><?= e($episode['title']) ?></h3>
             <span>Próximo: <?= e($episode['next']) ?></span>
         </div>
-        <div class="prototype-progress" aria-label="Progresso demonstrativo: <?= e((string) $episode['progress']) ?> por cento">
+        <div class="prototype-progress" role="progressbar" aria-label="Progresso demonstrativo de <?= e($episode['title']) ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= e((string) $episode['progress']) ?>" data-progress>
             <span class="prototype-progress__track"><span data-progress-bar style="--prototype-progress: <?= e((string) $episode['progress']) ?>%"></span></span>
             <strong data-progress-label><?= e((string) $episode['progress']) ?>%</strong>
         </div>
-        <button class="prototype-watch-action" type="button" data-watch-toggle aria-pressed="false">
+        <button class="prototype-watch-action" type="button" data-watch-toggle aria-pressed="false" disabled>
             <svg aria-hidden="true"><use href="#prototype-icon-check"/></svg>
             <span data-action-label>Marcar episódio assistido</span>
         </button>
