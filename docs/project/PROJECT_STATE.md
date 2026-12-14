@@ -4,17 +4,16 @@
 
 <!-- project-state:start -->
 current_stage=JZL-00
-status=AUTOMATED_TESTS_PASSED
+status=APPROVED
 base_branch=main
+last_reviewed_implementation_sha=f778bd97a946e9c0bb0b98fcae60804e592db44c
 manual_validation=NOT_APPLICABLE
 <!-- project-state:end -->
 
-- Repositório derivado oficial em `JosielViega/jzl-movies`, com baseline inicial no SHA `1f21a6899557a2901730e1dda2bd7326c836bb83`.
-- JZL-00 estabeleceu identidade própria, ambiente local, documentação e evidência dos gates da fundação; aguarda revisão do Host.
-- A fundação técnica existe; funcionalidades de catálogo, acompanhamento e domínio ainda não foram implementadas.
-- Banco de dados local e migrations de negócio permanecem pendentes para uma etapa futura com arquitetura de domínio definida.
-- As etapas, aprovações, branches e SHAs `HD-*` são histórico do template e não estado deste produto. Os contratos preservados em `docs/workflow/tasks/` são exemplos históricos inativos.
-- Nenhuma etapa futura está autorizada; JZL-01 depende de novo Context Pack do Host.
-- Validação local: Composer válido, testes HTTP/CSRF aprovados, 159 testes PHPUnit com 791 assertions e 3 skips de plataforma, deploy coverage 31/0/0 e mirror verificado com 126 arquivos sem divergências.
-
-O Host ainda deverá revisar o commit de JZL-00. O Executor não declara aprovação.
+- JZL-00 concluída: derivação, identidade técnica provisória, documentação e ambiente local próprios. O Host revisou o delta de 18 arquivos desde `1f21a6899557a2901730e1dda2bd7326c836bb83`, sem desvios de escopo ou alterações de versões de dependências.
+- CI push [49290487197](https://github.com/JosielViega/jzl-movies/actions/runs/49290487197) no SHA revisado: Windows e Linux aprovados em PHP 8.2. Windows: 159 testes, 791 assertions, 3 skips de plataforma; Linux: 159 testes, 798 assertions, zero skips. Mirror: 126 arquivos, verificação independente aprovada nos dois ambientes.
+- Evidência local reportada pelo Executor: PHP 8.5.6, porta reservada 8015, HTTP/CSRF aprovados e mirror verificado. O Host não reexecutou os testes locais.
+- Usuário aprovou a JZL-00 e o avanço à JZL-01 em 2026-12-14. Não houve homologação visual nesta etapa de baseline.
+- A fundação técnica existe; funcionalidades de catálogo, acompanhamento e domínio ainda não foram implementadas. Banco e migrations de domínio continuam pendentes.
+- JZL-01: fundação visual experimental, sujeita a Context Pack próprio e homologação pelo usuário. Nome público, paleta definitiva, estados da coleção, MVP e arquitetura de domínio seguem em aberto.
+- Contratos e evidências HD-* permanecem referências históricas inativas do ModeloPHP, não estado operacional do produto.

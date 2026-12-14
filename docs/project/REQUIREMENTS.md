@@ -31,4 +31,4 @@ Esses requisitos ainda dependem de detalhamento, contrato e implementação nas 
 
 ## Restrições de JZL-00
 
-Não implementar autenticação, integração TMDB, banco/migrations de domínio, PWA, Design System, Home definitiva ou dependências adicionais. JZL-01 e as etapas seguintes não estão prontas para execução.
+Não implementar autenticação, integração TMDB, banco/migrations de domínio, PWA, Design System, Home definitiva ou dependências adicionais. As restrições acima registram o escopo histórico da JZL-00; cada etapa seguinte exige autorização e escopo próprios.

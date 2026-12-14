@@ -8,7 +8,7 @@ O baseline usa PHP 8.2+, MySQL, Composer, HTML, CSS e JavaScript, com uma arquit
 
 ## Estado atual
 
-- Etapa ativa: JZL-00, derivação e estabelecimento do baseline.
+- JZL-00 aprovada; JZL-01 (fundação visual) planejada para execução delimitada.
 - Implementado: roteamento HTTP, controllers, views, sessão, CSRF, validação, tratamento de erros, logs, suporte PDO, testes e mirror HostGator herdados da base técnica.
 - Não implementado: catálogo, TMDB, autenticação, coleção, acompanhamento, perfis, recursos sociais e banco de domínio.
 
