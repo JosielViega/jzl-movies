@@ -1,6 +1,6 @@
 # Fundação visual experimental — JZL-01
 
-Esta fundação aplica a direção **Cinematic Minimal** a uma Home isolada em `/prototipo`. Ela é experimental, usa conteúdo fictício e ainda depende de homologação visual do usuário. Não representa identidade definitiva nem funcionalidade de domínio.
+Esta fundação aplica a direção **Cinematic Minimal** a uma Home isolada em `/prototipo`. Ela usa conteúdo fictício; a fundação visual refinada na JZL-01.1 foi homologada pelo usuário em 2026-12-14, com captura mobile. Não representa identidade definitiva nem funcionalidade de domínio.
 
 ## Direção
 
@@ -70,6 +70,6 @@ Foram adaptadas somente as ideias de fallback sob a imagem, escaping contextual,
 ## Limitações e pendências
 
 - conteúdo, progresso e navegação são demonstrativos;
-- identidade visual, nome comercial e paleta ainda não estão aprovados;
+- a fundação e a paleta de trabalho estão homologadas para o protótipo; nome comercial e identidade de marca definitiva continuam pendentes;
 - não há catálogo, TMDB, persistência, busca, autenticação ou perfil;
-- qualidade estética, legibilidade e comportamento responsivo aguardam homologação manual.
+- a homologação do usuário abrange a fundação visual; ajustes de legibilidade/responsividade podem ser necessários conforme evoluam as telas. O Host não executou homologação local independente.

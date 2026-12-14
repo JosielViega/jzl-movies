@@ -14,12 +14,12 @@ O produto não terá monetização. TMDB será a fonte principal do catálogo e 
 
 ## JZL-ADR-004 — Direção visual inicial
 
-Adotar provisoriamente uma direção Cinematic Minimal, mobile-first, visual e minimalista. A identidade visual definitiva depende de homologação futura.
+Adotar a fundação Cinematic Minimal, mobile-first, visual e minimalista, homologada pelo usuário na JZL-01.1 em 2026-12-14: fundo neutro escuro, destaque branco, verde para sucesso/progresso, tipografia nativa, navegação inferior mobile/lateral desktop, Home sem banner institucional, episódios compactos em primeiro plano e pôsteres 2:3. Preservar os componentes aprovados nas próximas etapas. Nome, logotipo e identidade de marca definitivos ainda estão em aberto.
 
 ## Decisões pendentes
 
 - Nome comercial definitivo.
-- Identidade visual definitiva.
+- Identidade de marca definitiva (nome, logotipo e eventuais ajustes de paleta).
 - Estados detalhados da coleção.
 - Delimitação final do MVP.
 - Arquitetura de domínio.
