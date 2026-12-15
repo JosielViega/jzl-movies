@@ -26,6 +26,8 @@ final class PrototypeControllerTest extends TestCase
         self::assertSame(200, $this->response()->status());
         self::assertStringContainsString('<option value="ativo" selected>', $body);
         self::assertStringContainsString('data-watch-toggle', $body);
+        self::assertStringContainsString('Ver mais 2 em Assistindo', $body);
+        self::assertStringContainsString('categoria=assistindo&amp;tipo=todos&amp;ordem=atividade', $body);
 
         $previousPosition = -1;
         foreach ($headings as $heading) {

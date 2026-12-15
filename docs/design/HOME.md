@@ -15,6 +15,8 @@ No cenário padrão `ativo`, as seções aparecem nesta ordem:
 
 Próximos episódios preserva os cards compactos 16:9. Seu progresso, próximo episódio, temporada e título são derivados da mesma síntese dos episódios disponíveis usada nos detalhes, evitando percentuais paralelos. As seções de coleção e descoberta reutilizam o mesmo card 2:3 e a mesma view de seção. Próximos lançamentos usa um card específico, compacto e reutilizável, ordenado cronologicamente.
 
+Na JZL-05, `Assistindo` e `Quero assistir` passam a ser derivados da projeção compartilhada de `LibraryFixtures`. A Home mostra no máximo três itens em acompanhamento e oferece um link para o excedente diretamente na categoria Assistindo da Minha Lista.
+
 ## Cenários demonstrativos
 
 O parâmetro GET `cenario` aceita somente `ativo`, `novo` e `em-dia`. Ausência, arrays ou valores fora da allowlist resultam em `ativo`; o valor recebido não é refletido no HTML.

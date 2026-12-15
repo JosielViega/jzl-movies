@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "task_id": "JZL-05",
+  "branch": "feat/jzl-05-library",
+  "base_commit": "d96cb3eb91b41ca7c6adc95ef77a8c5e00699f46",
+  "allowed_paths": [
+    "app/Controllers/PrototypeController.php",
+    "app/Prototype/HomeFixtures.php",
+    "app/Prototype/MediaDetailsFixtures.php",
+    "app/Prototype/LibraryFixtures.php",
+    "resources/views/layouts/prototype.php",
+    "resources/views/pages/prototype.php",
+    "resources/views/pages/prototype/library.php",
+    "resources/views/pages/prototype/media-detail.php",
+    "resources/views/components/prototype/",
+    "public/assets/css/prototype.css",
+    "public/assets/js/prototype.js",
+    "tests/HomeFixturesTest.php",
+    "tests/MediaDetailsFixturesTest.php",
+    "tests/PrototypeControllerTest.php",
+    "tests/PrototypeNavigationTest.php",
+    "tests/PrototypeMediaDetailsTest.php",
+    "tests/LibraryFixturesTest.php",
+    "tests/PrototypeLibraryTest.php",
+    "docs/design/LIBRARY.md",
+    "docs/design/HOME.md",
+    "docs/design/MEDIA_DETAILS.md",
+    "docs/design/NAVIGATION.md",
+    "docs/design/VISUAL_FOUNDATION.md",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md",
+    "docs/project/CODEBASE_MAP.md",
+    "docs/project/DECISIONS.md",
+    "docs/PLANO_DE_ESTUDO_E_REVISAO.md",
+    "docs/workflow/tasks/JZL-05.json",
+    "CHANGELOG.md"
+  ],
+  "required_changes": [
+    "app/Controllers/PrototypeController.php",
+    "app/Prototype/HomeFixtures.php",
+    "app/Prototype/MediaDetailsFixtures.php",
+    "resources/views/pages/prototype/library.php",
+    "resources/views/components/prototype/poster-card.php",
+    "public/assets/css/prototype.css",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md"
+  ],
+  "required_files": [
+    "docs/workflow/tasks/JZL-05.json",
+    "docs/design/LIBRARY.md",
+    "app/Prototype/LibraryFixtures.php",
+    "tests/LibraryFixturesTest.php",
+    "tests/PrototypeLibraryTest.php"
+  ],
+  "required_production_files": [
+    "app/Prototype/LibraryFixtures.php",
+    "app/Controllers/PrototypeController.php",
+    "resources/views/pages/prototype/library.php",
+    "resources/views/components/prototype/poster-card.php",
+    "public/assets/css/prototype.css"
+  ],
+  "checks": {
+    "documentation": true,
+    "deploy_audit": true,
+    "deploy_verify": true
+  }
+}

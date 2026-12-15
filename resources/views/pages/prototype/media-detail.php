@@ -3,24 +3,34 @@
 declare(strict_types=1);
 
 /** @var array<string,mixed> $media */
+/** @var array<string,mixed> $libraryState */
 /** @var array<string,string> $pageLinks */
 $initial = mb_strtoupper(mb_substr($media['title'], 0, 1));
 $isMovie = $media['type'] === 'Filme';
 $progress = $media['progress'];
 $nextEpisodeId = $progress['nextId'];
+$categoryLabel = match ($libraryState['category']) {
+    'quero-assistir' => 'Quero assistir',
+    'assistindo' => 'Assistindo',
+    'assistidos' => 'Assistidos',
+    default => 'Fora da Minha Lista',
+};
+$categoryDetail = in_array($libraryState['category'], ['assistindo', 'assistidos'], true)
+    ? $categoryLabel . ' · ' . $libraryState['statusLabel']
+    : $categoryLabel;
 ?>
-<article class="media-detail" data-media-detail data-media-type="<?= e(mb_strtolower($media['type'])) ?>" data-release-state="<?= e($media['releaseState']) ?>">
+<article class="media-detail" data-media-detail data-media-type="<?= e(mb_strtolower($media['type'])) ?>" data-release-state="<?= e($media['releaseState']) ?>" data-in-collection="<?= $media['inCollection'] ? 'true' : 'false' ?>" data-movie-watched="<?= $media['watched'] ? 'true' : 'false' ?>" data-story-state="<?= e((string) $media['storyState']) ?>">
     <a class="media-detail__back" href="<?= e($pageLinks['explore']) ?>">← Voltar para Explorar</a>
 
     <header class="media-detail__hero">
-        <div class="media-detail__backdrop<?= $media['backdrop'] === null ? ' is-missing' : '' ?>" data-image-frame>
+        <div class="media-detail__backdrop<?= $media['backdrop'] === null ? ' is-missing' : ' has-image' ?>" data-image-frame>
             <span class="prototype-image-fallback" aria-hidden="true"><?= e($initial) ?></span>
             <?php if ($media['backdrop'] !== null): ?>
                 <img src="<?= e($media['backdrop']) ?>" alt="" decoding="async" width="1440" height="810" data-prototype-image>
             <?php endif; ?>
         </div>
         <div class="media-detail__identity">
-            <div class="media-detail__poster<?= $media['image'] === null ? ' is-missing' : '' ?>" data-image-frame role="img" aria-label="<?= $media['image'] === null ? 'Imagem indisponível de ' : 'Pôster ilustrado de ' ?><?= e($media['title']) ?>">
+            <div class="media-detail__poster<?= $media['image'] === null ? ' is-missing' : ' has-image' ?>" data-image-frame role="img" aria-label="<?= $media['image'] === null ? 'Imagem indisponível de ' : 'Pôster ilustrado de ' ?><?= e($media['title']) ?>">
                 <span class="prototype-image-fallback" aria-hidden="true"><?= e($initial) ?></span>
                 <?php if ($media['image'] !== null): ?>
                     <img src="<?= e($media['image']) ?>" alt="" decoding="async" width="480" height="720" data-prototype-image>
@@ -48,6 +58,7 @@ $nextEpisodeId = $progress['nextId'];
                         <?php endif; ?>
                     <?php endif; ?>
                 </div>
+                <p class="media-detail__category">Categoria demonstrativa: <strong data-library-category-label><?= e($categoryDetail) ?></strong></p>
             </div>
         </div>
     </header>
@@ -75,7 +86,8 @@ $nextEpisodeId = $progress['nextId'];
                     <section class="media-season-panel" id="season-panel-<?= e((string) $season['number']) ?>" role="tabpanel" aria-labelledby="season-tab-<?= e((string) $season['number']) ?>" data-season-panel="<?= e((string) $season['number']) ?>">
                         <div class="media-season-panel__heading">
                             <h3><?= e($season['label']) ?></h3>
-                            <p><?= e((string) count($season['episodes'])) ?> episódios<?= $season['note'] !== null ? ' · ' . e($season['note']) : '' ?></p>
+                            <?php $episodeCount = count($season['episodes']); ?>
+                            <p><?= e((string) $episodeCount) ?> <?= $episodeCount === 1 ? 'episódio' : 'episódios' ?><?= $season['note'] !== null ? ' · ' . e($season['note']) : '' ?></p>
                         </div>
                         <div class="media-episode-list">
                             <?php foreach ($season['episodes'] as $episode): ?>

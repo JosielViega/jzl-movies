@@ -7,9 +7,13 @@ declare(strict_types=1);
 /** @var array<string,string> $scenarioLabels */
 /** @var string $referenceDate */
 /** @var string $referenceDateLabel */
+/** @var array<string,string> $footerQuery */
 ?>
 <footer class="prototype-demo-footer">
     <form class="prototype-scenario-control" method="get" action="<?= e($currentPath) ?>">
+        <?php foreach (($footerQuery ?? []) as $name => $value): ?>
+            <input type="hidden" name="<?= e($name) ?>" value="<?= e($value) ?>">
+        <?php endforeach; ?>
         <label for="prototype-scenario">Controle de demonstração</label>
         <div>
             <select id="prototype-scenario" name="cenario">

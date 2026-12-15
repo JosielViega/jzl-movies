@@ -26,6 +26,8 @@ Os únicos cenários aceitos continuam sendo `ativo`, `novo` e `em-dia`. Cada li
 
 Não há sessão adicional, cookie, `localStorage` ou persistência. A marcação demonstrativa de episódio continua existindo somente durante a vida da página.
 
+Na Minha Lista, `categoria`, `tipo` e `ordem` são parâmetros GET independentes com allowlists estritas. Categorias, filtros, ordenação, seletor de cenário e links para detalhes preservam somente valores já validados. O seletor de cenário também preserva os filtros válidos da biblioteca; entrada inválida ou em formato de array retorna aos padrões sem reflexão.
+
 ## Componentes e estados vazios
 
 - `brand.php`, `header.php`, `navigation.php` e `navigation-items.php` compartilham identidade e destinos.

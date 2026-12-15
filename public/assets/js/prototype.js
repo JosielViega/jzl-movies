@@ -83,16 +83,63 @@ document.querySelectorAll('[data-watch-toggle]').forEach((button) => {
 document.querySelectorAll('[data-media-detail]').forEach((detail) => {
     const collectionButton = detail.querySelector('[data-collection-toggle]');
     const movieWatchButton = detail.querySelector('[data-movie-watch-toggle]');
+    const categoryLabel = detail.querySelector('[data-library-category-label]');
+
+    const setCollection = (inCollection) => {
+        detail.dataset.inCollection = String(inCollection);
+        if (!collectionButton) {
+            return;
+        }
+        collectionButton.setAttribute('aria-pressed', String(inCollection));
+        const label = collectionButton.querySelector('[data-collection-label]');
+        if (label) {
+            label.textContent = inCollection ? 'Remover da Minha Lista' : 'Adicionar à Minha Lista';
+        }
+    };
+
+    const updateLibraryCategory = () => {
+        if (!categoryLabel) {
+            return;
+        }
+        if (detail.dataset.inCollection !== 'true') {
+            categoryLabel.textContent = 'Fora da Minha Lista';
+            return;
+        }
+        if (detail.dataset.mediaType === 'filme') {
+            categoryLabel.textContent = detail.dataset.movieWatched === 'true' ? 'Assistidos · Assistido' : 'Quero assistir';
+            return;
+        }
+
+        const cards = [...detail.querySelectorAll('[data-detail-episode]')];
+        const eligible = cards.filter((card) => card.dataset.availability === 'available');
+        const watched = eligible.filter((card) => card.dataset.watched === 'true');
+        const hasUnavailable = cards.some((card) => ['future', 'unknown'].includes(card.dataset.availability));
+        const isCompleted = detail.dataset.storyState === 'ended'
+            && eligible.length > 0
+            && watched.length === eligible.length
+            && !hasUnavailable;
+
+        if (isCompleted) {
+            categoryLabel.textContent = 'Assistidos · Concluído';
+        } else if (detail.dataset.storyState === 'ended' && cards.length > 0) {
+            const pending = eligible.length - watched.length;
+            categoryLabel.textContent = `Assistindo · ${pending} ${pending === 1 ? 'episódio pendente' : 'episódios pendentes'}`;
+        } else if (watched.length === 0) {
+            categoryLabel.textContent = 'Quero assistir';
+        } else if (eligible.length > 0 && watched.length === eligible.length) {
+            categoryLabel.textContent = 'Assistindo · Em dia';
+        } else {
+            const pending = eligible.length - watched.length;
+            categoryLabel.textContent = `Assistindo · ${pending} ${pending === 1 ? 'episódio pendente' : 'episódios pendentes'}`;
+        }
+    };
 
     if (collectionButton) {
         collectionButton.disabled = false;
         collectionButton.onclick = () => {
             const nextValue = collectionButton.getAttribute('aria-pressed') !== 'true';
-            collectionButton.setAttribute('aria-pressed', String(nextValue));
-            const label = collectionButton.querySelector('[data-collection-label]');
-            if (label) {
-                label.textContent = nextValue ? 'Remover da Minha Lista' : 'Adicionar à Minha Lista';
-            }
+            setCollection(nextValue);
+            updateLibraryCategory();
             announce(nextValue ? 'Título adicionado à Minha Lista nesta demonstração.' : 'Título removido da Minha Lista nesta demonstração.');
         };
     }
@@ -101,11 +148,16 @@ document.querySelectorAll('[data-media-detail]').forEach((detail) => {
         movieWatchButton.disabled = false;
         movieWatchButton.onclick = () => {
             const nextValue = movieWatchButton.getAttribute('aria-pressed') !== 'true';
+            if (nextValue) {
+                setCollection(true);
+            }
+            detail.dataset.movieWatched = String(nextValue);
             movieWatchButton.setAttribute('aria-pressed', String(nextValue));
             const label = movieWatchButton.querySelector('[data-movie-watch-label]');
             if (label) {
                 label.textContent = nextValue ? 'Desmarcar assistido' : 'Marcar como assistido';
             }
+            updateLibraryCategory();
             announce(nextValue ? 'Filme marcado como assistido nesta demonstração.' : 'Marcação de filme desfeita.');
         };
     }
@@ -198,6 +250,9 @@ document.querySelectorAll('[data-media-detail]').forEach((detail) => {
                 return;
             }
             const nextValue = card.dataset.watched !== 'true';
+            if (nextValue) {
+                setCollection(true);
+            }
             card.dataset.watched = String(nextValue);
             button.setAttribute('aria-pressed', String(nextValue));
             const label = button.querySelector('[data-episode-action-label]');
@@ -205,9 +260,11 @@ document.querySelectorAll('[data-media-detail]').forEach((detail) => {
                 label.textContent = nextValue ? 'Desmarcar assistido' : 'Marcar assistido';
             }
             updateEpisodeSummary();
+            updateLibraryCategory();
             announce(nextValue ? 'Episódio marcado como assistido nesta demonstração.' : 'Marcação de episódio desfeita.');
         });
     });
 
     updateEpisodeSummary();
+    updateLibraryCategory();
 });

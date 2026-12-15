@@ -96,7 +96,7 @@ final class MediaDetailsFixtures
     /** @return array<string, array<string, mixed>> */
     private function catalogue(): array
     {
-        return [
+        $catalogue = [
             'orbita-nove' => $this->episodic(
                 'orbita-nove', 'Órbita Nove', 'Série', '2026',
                 ['Ficção científica', 'Drama'], '/assets/images/prototype/orbita-nove-backdrop.svg',
@@ -171,6 +171,17 @@ final class MediaDetailsFixtures
                 'Dois irmãos voltam à cidade natal para encerrar um cinema e encontram uma última sessão preparada para eles.',
                 'released', 'Disponível desde 18 de julho de 2024', '1h 47min', true, false,
             ),
+            'ultimo-fotograma' => $this->movie(
+                'ultimo-fotograma', 'Último Fotograma', '2023', ['Drama', 'Mistério'], null,
+                'Uma montadora encontra, no último rolo de um cinema fechado, a cena que faltava à história de sua família.',
+                'released', 'Disponível desde 12 de maio de 2023', '1h 39min', true, true,
+            ),
+            'farol-de-nevoa' => $this->episodic(
+                'farol-de-nevoa', 'Farol de Névoa', 'Série', '2027',
+                ['Drama', 'Mistério'], null,
+                'Uma equipe chega a um farol sem registros de transmissão e encontra um diário ainda incompleto.',
+                [],
+            ),
             'cidade-suspensa' => $this->episodic(
                 'cidade-suspensa', 'Cidade Suspensa', 'Série', '2026',
                 ['Ficção científica', 'Aventura'], '/assets/images/prototype/cidade-suspensa.svg',
@@ -193,6 +204,28 @@ final class MediaDetailsFixtures
                 'unknown', 'Lançamento não confirmado', 'Duração não informada', false, false,
             ),
         ];
+
+        $metadata = [
+            'orbita-nove' => ['storyState' => 'ongoing', 'addedAt' => '2026-10-01', 'activityAt' => '2026-12-18'],
+            'jardim-neon' => ['storyState' => 'ongoing', 'addedAt' => '2026-10-18', 'activityAt' => '2026-12-18'],
+            'atlas-vermelho' => ['storyState' => 'ended', 'addedAt' => '2026-11-02', 'activityAt' => '2026-12-18'],
+            'mare-de-vidro' => ['storyState' => null, 'addedAt' => '2026-11-20', 'activityAt' => '2026-12-01'],
+            'sinal-de-inverno' => ['storyState' => 'ongoing', 'addedAt' => '2025-08-10', 'activityAt' => '2026-12-14'],
+            'kintsugi-sete' => ['storyState' => 'ongoing', 'addedAt' => '2026-12-01', 'activityAt' => '2026-12-16'],
+            'depois-do-sol' => ['storyState' => null, 'addedAt' => '2026-09-08', 'activityAt' => '2026-11-30'],
+            'ultimo-fotograma' => ['storyState' => null, 'addedAt' => '2026-08-12', 'activityAt' => '2026-12-12'],
+            'farol-de-nevoa' => ['storyState' => 'unknown', 'addedAt' => '2026-12-05', 'activityAt' => '2026-12-05'],
+            'cidade-suspensa' => ['storyState' => 'ongoing', 'addedAt' => '2026-09-01', 'activityAt' => '2026-09-04'],
+            'pulsar-azul' => ['storyState' => 'ongoing', 'addedAt' => '2025-06-01', 'activityAt' => '2025-06-07'],
+            'arquivo-fantasma' => ['storyState' => null, 'addedAt' => '2026-12-02', 'activityAt' => '2026-12-02'],
+        ];
+
+        foreach ($catalogue as $id => &$media) {
+            $media = [...$media, ...$metadata[$id]];
+        }
+        unset($media);
+
+        return $catalogue;
     }
 
     /** @param list<string> $genres @return array<string, mixed> */

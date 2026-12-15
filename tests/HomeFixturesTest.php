@@ -93,6 +93,24 @@ final class HomeFixturesTest extends TestCase
         }
     }
 
+    public function testPersonalHomeSectionsComeFromTheSharedCollectionProjection(): void
+    {
+        $active = $this->fixtures->forScenario('ativo');
+
+        self::assertCount(3, $active['watching']);
+        self::assertSame(2, $active['watchingMoreCount']);
+        self::assertSame(
+            ['farol-de-nevoa', 'mare-de-vidro', 'depois-do-sol'],
+            array_column($active['watchlist'], 'id'),
+        );
+        self::assertNotContains('sinal-de-inverno', array_column($active['watchlist'], 'id'));
+        self::assertNotContains('kintsugi-sete', array_column($active['watchlist'], 'id'));
+
+        foreach ($active['releases'] as $release) {
+            self::assertNotContains($release['id'], ['cidade-suspensa', 'pulsar-azul', 'arquivo-fantasma']);
+        }
+    }
+
     public function testEditorialSectionsDoNotDuplicateTitles(): void
     {
         $data = $this->fixtures->forScenario('ativo');

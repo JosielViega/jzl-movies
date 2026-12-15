@@ -22,7 +22,7 @@ final class MediaDetailsFixturesTest extends TestCase
         $ids = $this->fixtures->ids();
         $home = (new HomeFixtures())->forScenario('ativo');
 
-        self::assertCount(10, $ids);
+        self::assertCount(12, $ids);
         self::assertSame($ids, array_values(array_unique($ids)));
 
         foreach (['watching', 'watchlist', 'releases', 'recent', 'trending', 'explore'] as $collection) {

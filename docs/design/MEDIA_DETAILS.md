@@ -13,7 +13,7 @@ A página combina backdrop com degradê, pôster ou fallback, título principal,
 - O parâmetro `cenario` continua limitado a `ativo`, `novo` e `em-dia`; valores inválidos recaem em `ativo` sem reflexão.
 - O seletor de cenário envia para a própria página e os links da Home, Explorar, Minha Lista e Lançamentos preservam o cenário validado.
 
-Os IDs estáveis são `orbita-nove`, `jardim-neon`, `atlas-vermelho`, `mare-de-vidro`, `sinal-de-inverno`, `kintsugi-sete`, `depois-do-sol`, `cidade-suspensa`, `pulsar-azul` e `arquivo-fantasma`.
+Os IDs estáveis incluem os dez títulos originais e, desde a JZL-05, `ultimo-fotograma` e `farol-de-nevoa`, adicionados para cobrir filme assistido e obra com exibição desconhecida sem alterar os exemplos existentes.
 
 ## Componentes
 
@@ -37,6 +37,8 @@ No cenário `novo`, a coleção e todas as marcações começam vazias. Em `ativ
 
 O progresso é calculado uma única vez em `MediaDetailsFixtures` como `episódios disponíveis assistidos / episódios disponíveis conhecidos`, arredondado para percentual inteiro. A mesma síntese alimenta detalhes e cards da Home, incluindo próximo episódio e percentual após a marcação. O texto, `aria-valuenow` e a barra são atualizados juntos. Estados futuros e desconhecidos não entram no denominador.
 
+A JZL-05 acrescenta a categoria demonstrativa derivada ao detalhe. Marcar filme ou episódio adiciona automaticamente o título à coleção; remover não apaga marcações locais, e readicionar recupera a categoria calculada. Obras em andamento totalmente atualizadas exibem `Assistindo · Em dia`; somente obras encerradas e integralmente cobertas exibem `Assistidos · Concluído`. O texto de quantidade usa singular em `1 episódio`. O fallback do pôster permanece oculto enquanto a imagem carrega e reaparece somente quando não há imagem ou ocorre falha real.
+
 ## Acessibilidade
 
 A estrutura usa título principal único, regiões nomeadas, tabs com `aria-selected` e `aria-controls`, barra com semântica de `progressbar`, estados escritos além da cor, foco visível, alvos de pelo menos 44 px e anúncios `aria-live`. O seletor de temporadas sincroniza foco, `tabIndex`, estado e painel com ArrowLeft, ArrowRight, Home e End; Enter e Space preservam o comportamento nativo dos botões. Imagens têm dimensões; imagens decorativas têm texto alternativo vazio e os contêineres de pôster fornecem rótulo ou fallback. As transições respeitam `prefers-reduced-motion`.
@@ -47,7 +49,7 @@ A composição de identidade e a hierarquia de temporadas, progresso e episódio
 
 ## Limitações e decisões futuras
 
-As ações se perdem ao recarregar ou trocar de cenário. Rotas individuais de episódio estão fora do escopo, por isso os cards não apresentam links sem destino real. Sinopses, datas e durações são conteúdo fictício controlado. Regras reais de disponibilidade, catálogo externo, domínio, persistência, avaliações e acompanhamento funcional ficam para tarefas futuras; nenhuma decisão da JZL-05 é antecipada.
+As ações se perdem ao recarregar ou trocar de cenário. Rotas individuais de episódio estão fora do escopo, por isso os cards não apresentam links sem destino real. Sinopses, datas e durações são conteúdo fictício controlado. Regras reais de disponibilidade, catálogo externo, domínio, persistência, avaliações e acompanhamento funcional ficam para tarefas futuras; as categorias da JZL-05 são demonstrativas e não antecipam um modelo definitivo.
 
 ## Homologação e refinamento
 
