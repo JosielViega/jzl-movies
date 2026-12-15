@@ -79,3 +79,135 @@ document.querySelectorAll('[data-watch-toggle]').forEach((button) => {
 
     button.disabled = false;
 });
+
+document.querySelectorAll('[data-media-detail]').forEach((detail) => {
+    const collectionButton = detail.querySelector('[data-collection-toggle]');
+    const movieWatchButton = detail.querySelector('[data-movie-watch-toggle]');
+
+    if (collectionButton) {
+        collectionButton.disabled = false;
+        collectionButton.onclick = () => {
+            const nextValue = collectionButton.getAttribute('aria-pressed') !== 'true';
+            collectionButton.setAttribute('aria-pressed', String(nextValue));
+            const label = collectionButton.querySelector('[data-collection-label]');
+            if (label) {
+                label.textContent = nextValue ? 'Remover da Minha Lista' : 'Adicionar à Minha Lista';
+            }
+            announce(nextValue ? 'Título adicionado à Minha Lista nesta demonstração.' : 'Título removido da Minha Lista nesta demonstração.');
+        };
+    }
+
+    if (movieWatchButton) {
+        movieWatchButton.disabled = false;
+        movieWatchButton.onclick = () => {
+            const nextValue = movieWatchButton.getAttribute('aria-pressed') !== 'true';
+            movieWatchButton.setAttribute('aria-pressed', String(nextValue));
+            const label = movieWatchButton.querySelector('[data-movie-watch-label]');
+            if (label) {
+                label.textContent = nextValue ? 'Desmarcar assistido' : 'Marcar como assistido';
+            }
+            announce(nextValue ? 'Filme marcado como assistido nesta demonstração.' : 'Marcação de filme desfeita.');
+        };
+    }
+
+    const seasonButtons = [...detail.querySelectorAll('[data-season-select]')];
+    const seasonPanels = [...detail.querySelectorAll('[data-season-panel]')];
+
+    if (seasonButtons.length > 0) {
+        const selectSeason = (number, { focus = false } = {}) => {
+            seasonButtons.forEach((button) => {
+                const isSelected = button.dataset.seasonSelect === number;
+                button.setAttribute('aria-selected', String(isSelected));
+                button.tabIndex = isSelected ? 0 : -1;
+                if (isSelected && focus) {
+                    button.focus();
+                }
+            });
+            seasonPanels.forEach((panel) => {
+                panel.hidden = panel.dataset.seasonPanel !== number;
+            });
+        };
+
+        seasonButtons.forEach((button, index) => {
+            button.disabled = false;
+            button.addEventListener('click', () => selectSeason(button.dataset.seasonSelect));
+            button.addEventListener('keydown', (event) => {
+                let targetIndex = null;
+                if (event.key === 'ArrowRight') {
+                    targetIndex = (index + 1) % seasonButtons.length;
+                } else if (event.key === 'ArrowLeft') {
+                    targetIndex = (index - 1 + seasonButtons.length) % seasonButtons.length;
+                } else if (event.key === 'Home') {
+                    targetIndex = 0;
+                } else if (event.key === 'End') {
+                    targetIndex = seasonButtons.length - 1;
+                }
+
+                if (targetIndex !== null) {
+                    event.preventDefault();
+                    selectSeason(seasonButtons[targetIndex].dataset.seasonSelect, { focus: true });
+                }
+            });
+        });
+        const initialSeason = detail.querySelector('[data-media-seasons]')?.dataset.initialSeason;
+        const initialButton = seasonButtons.find((button) => button.dataset.seasonSelect === initialSeason) || seasonButtons[0];
+        selectSeason(initialButton.dataset.seasonSelect);
+    }
+
+    const episodeCards = [...detail.querySelectorAll('[data-detail-episode]')];
+    const updateEpisodeSummary = () => {
+        const eligible = episodeCards.filter((card) => card.dataset.availability === 'available');
+        const watched = eligible.filter((card) => card.dataset.watched === 'true');
+        const next = eligible.find((card) => card.dataset.watched !== 'true');
+        const progress = eligible.length > 0 ? Math.round((watched.length / eligible.length) * 100) : 0;
+
+        episodeCards.forEach((card) => {
+            const state = card.querySelector('[data-episode-state]');
+            if (!state || card.dataset.availability !== 'available') {
+                return;
+            }
+            const isWatched = card.dataset.watched === 'true';
+            const isNext = card === next;
+            card.classList.toggle('is-watched', isWatched);
+            card.classList.toggle('is-next', isNext);
+            card.classList.toggle('is-available', !isWatched && !isNext);
+            state.textContent = isWatched ? 'Assistido' : (isNext ? 'Próximo' : 'Disponível');
+        });
+
+        const progressControl = detail.querySelector('[data-season-progress]');
+        const progressBar = detail.querySelector('[data-season-progress-bar]');
+        const progressLabel = detail.querySelector('[data-season-progress-label]');
+        const nextLabel = detail.querySelector('[data-next-episode]');
+        progressControl?.setAttribute('aria-valuenow', String(progress));
+        progressBar?.style.setProperty('--media-progress', `${progress}%`);
+        if (progressLabel) {
+            progressLabel.textContent = `${watched.length}/${eligible.length} assistidos`;
+        }
+        if (nextLabel) {
+            nextLabel.textContent = next
+                ? `Próximo: Temporada ${next.dataset.seasonNumber} · Episódio ${next.dataset.episodeNumber} — ${next.querySelector('h3')?.textContent?.trim() || 'episódio disponível'}.`
+                : 'Nenhum episódio disponível pendente.';
+        }
+    };
+
+    detail.querySelectorAll('[data-detail-episode-toggle]').forEach((button) => {
+        button.disabled = false;
+        button.addEventListener('click', () => {
+            const card = button.closest('[data-detail-episode]');
+            if (!card) {
+                return;
+            }
+            const nextValue = card.dataset.watched !== 'true';
+            card.dataset.watched = String(nextValue);
+            button.setAttribute('aria-pressed', String(nextValue));
+            const label = button.querySelector('[data-episode-action-label]');
+            if (label) {
+                label.textContent = nextValue ? 'Desmarcar assistido' : 'Marcar assistido';
+            }
+            updateEpisodeSummary();
+            announce(nextValue ? 'Episódio marcado como assistido nesta demonstração.' : 'Marcação de episódio desfeita.');
+        });
+    });
+
+    updateEpisodeSummary();
+});

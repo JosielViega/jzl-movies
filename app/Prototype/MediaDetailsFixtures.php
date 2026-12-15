@@ -1,0 +1,292 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Prototype;
+
+final class MediaDetailsFixtures
+{
+    public const REFERENCE_DATE = '2026-12-18';
+
+    /** @return list<string> */
+    public function ids(): array
+    {
+        return array_keys($this->catalogue());
+    }
+
+    /** @return null|array<string, mixed> */
+    public function forId(string $id, string $scenario): ?array
+    {
+        $media = $this->catalogue()[$id] ?? null;
+
+        if ($media === null) {
+            return null;
+        }
+
+        if ($scenario === 'novo') {
+            $media['inCollection'] = false;
+            $media['watched'] = false;
+        }
+
+        foreach ($media['seasons'] as &$season) {
+            foreach ($season['episodes'] as &$episode) {
+                if ($scenario === 'novo') {
+                    $episode['watched'] = false;
+                } elseif ($scenario === 'em-dia' && $media['inCollection'] && $episode['availability'] === 'available') {
+                    $episode['watched'] = true;
+                }
+            }
+            unset($episode);
+        }
+        unset($season);
+
+        $media['progress'] = $this->episodeProgress($media['seasons']);
+
+        return $media;
+    }
+
+    /** @param list<array<string, mixed>> $seasons @return array<string, int|string|null> */
+    private function episodeProgress(array $seasons): array
+    {
+        $eligible = 0;
+        $watched = 0;
+        $next = null;
+        $lastAvailableSeason = null;
+        $lastKnownSeason = null;
+
+        foreach ($seasons as $season) {
+            $lastKnownSeason = $season['number'];
+            foreach ($season['episodes'] as $episode) {
+                if ($episode['availability'] !== 'available') {
+                    continue;
+                }
+
+                $eligible++;
+                $lastAvailableSeason = $season['number'];
+                if ($episode['watched']) {
+                    $watched++;
+                } elseif ($next === null) {
+                    $next = [
+                        'id' => $episode['id'],
+                        'title' => $episode['title'],
+                        'season' => $season['number'],
+                        'episode' => $episode['number'],
+                    ];
+                }
+            }
+        }
+
+        $percent = $eligible > 0 ? (int) round($watched / $eligible * 100) : 0;
+        $afterWatched = $next === null ? $watched : $watched + 1;
+        $afterPercent = $eligible > 0 ? (int) round($afterWatched / $eligible * 100) : 0;
+
+        return [
+            'eligible' => $eligible,
+            'watched' => $watched,
+            'percent' => $percent,
+            'afterPercent' => $afterPercent,
+            'nextId' => $next['id'] ?? null,
+            'nextTitle' => $next['title'] ?? null,
+            'nextSeason' => $next['season'] ?? null,
+            'nextEpisode' => $next['episode'] ?? null,
+            'initialSeason' => $next['season'] ?? $lastAvailableSeason ?? $lastKnownSeason,
+        ];
+    }
+
+    /** @return array<string, array<string, mixed>> */
+    private function catalogue(): array
+    {
+        return [
+            'orbita-nove' => $this->episodic(
+                'orbita-nove', 'Órbita Nove', 'Série', '2026',
+                ['Ficção científica', 'Drama'], '/assets/images/prototype/orbita-nove-backdrop.svg',
+                'Uma tripulação civil rastreia uma cidade que só aparece quando a estação orbital entra na sombra.',
+                [
+                    $this->season(1, [
+                        $this->episode('orbita-nove-t1e1', 1, 'Primeiro eclipse', '2026-10-02', '48 min', true),
+                        $this->episode('orbita-nove-t1e2', 2, 'Sinais no casco', '2026-10-09', '46 min', true),
+                        $this->episode('orbita-nove-t1e3', 3, 'Linha de retorno', '2026-10-16', '51 min', true),
+                    ]),
+                    $this->season(2, [
+                        $this->episode('orbita-nove-t2e1', 1, 'Nova aproximação', '2026-11-26', '47 min', true),
+                        $this->episode('orbita-nove-t2e2', 2, 'A segunda luz', '2026-12-03', '49 min', true),
+                        $this->episode('orbita-nove-t2e3', 3, 'Cartografia do silêncio', '2026-12-10', '50 min', true),
+                        $this->episode('orbita-nove-t2e4', 4, 'Margem de erro', '2026-12-17', '45 min', true),
+                        $this->episode('orbita-nove-t2e5', 5, 'A cidade que dorme', '2026-12-18', '52 min', false),
+                        $this->episode('orbita-nove-t2e6', 6, 'Ponto cego', '2026-12-24', 'Duração a confirmar', false, 'future'),
+                    ]),
+                ],
+            ),
+            'jardim-neon' => $this->episodic(
+                'jardim-neon', 'Jardim Neon', 'Série', '2026',
+                ['Drama', 'Mistério'], '/assets/images/prototype/jardim-neon-backdrop.svg',
+                'Num bairro iluminado por estufas noturnas, três vizinhos tentam reconstruir a origem de uma chuva luminosa.',
+                [$this->season(1, [
+                    $this->episode('jardim-neon-t1e7', 7, 'Raízes elétricas', '2026-12-11', '43 min', true),
+                    $this->episode('jardim-neon-t1e8', 8, 'Depois da chuva', '2026-12-18', '44 min', false),
+                ])],
+            ),
+            'atlas-vermelho' => $this->episodic(
+                'atlas-vermelho', 'Atlas Vermelho', 'Série', '2026',
+                ['Aventura', 'Suspense'], '/assets/images/prototype/atlas-vermelho-backdrop.svg',
+                'Mapas impossíveis conduzem uma pesquisadora por fronteiras que mudam de lugar a cada amanhecer.',
+                [$this->season(3, [
+                    $this->episode('atlas-vermelho-t3e1', 1, 'A dobra', '2026-12-11', '50 min', true),
+                    $this->episode('atlas-vermelho-t3e2', 2, 'O mapa invertido', '2026-12-18', '53 min', false),
+                ])],
+            ),
+            'mare-de-vidro' => $this->movie(
+                'mare-de-vidro', 'Maré de Vidro', '2026', ['Drama', 'Fantasia'],
+                '/assets/images/prototype/mare-de-vidro.svg',
+                'Uma restauradora atravessa uma costa cristalizada em busca das memórias que o mar devolveu.',
+                'future', 'Estreia em 20 de dezembro de 2026', 'Duração a confirmar', true, false,
+            ),
+            'sinal-de-inverno' => $this->episodic(
+                'sinal-de-inverno', 'Sinal de Inverno', 'Série', '2025',
+                ['Mistério', 'Drama'], '/assets/images/prototype/sinal-de-inverno.svg',
+                'Uma rádio isolada recebe transmissões de uma cidade que desapareceu durante o inverno anterior.',
+                [
+                    $this->season(1, [
+                        $this->episode('sinal-de-inverno-t1e1', 1, 'Frequência baixa', '2025-08-14', '45 min', true),
+                        $this->episode('sinal-de-inverno-t1e2', 2, 'Ruído branco', '2026-12-14', '47 min', false),
+                    ]),
+                    $this->season(2, [
+                        $this->episode('sinal-de-inverno-t2e1', 1, 'Título não divulgado', null, 'Duração a confirmar', false, 'unknown'),
+                    ], 'Temporada 2 · estreia em 22 de dezembro de 2026'),
+                ],
+            ),
+            'kintsugi-sete' => $this->episodic(
+                'kintsugi-sete', 'Kintsugi 7', 'Anime', '2026',
+                ['Aventura', 'Fantasia'], '/assets/images/prototype/kintsugi-sete.svg',
+                'Sete aprendizes unem fragmentos de um artefato antigo enquanto descobrem as marcas que preferiam esconder.',
+                [$this->season(1, [
+                    $this->episode('kintsugi-sete-t1e1', 1, 'Fragmento dourado', '2026-12-09', '24 min', true),
+                    $this->episode('kintsugi-sete-t1e2', 2, 'A linha visível', '2026-12-16', '24 min', false),
+                    $this->episode('kintsugi-sete-t1e3', 3, 'Próxima emenda', '2026-12-23', '24 min', false, 'future'),
+                ])],
+            ),
+            'depois-do-sol' => $this->movie(
+                'depois-do-sol', 'Depois do Sol', '2024', ['Drama'],
+                '/assets/images/prototype/depois-do-sol.svg',
+                'Dois irmãos voltam à cidade natal para encerrar um cinema e encontram uma última sessão preparada para eles.',
+                'released', 'Disponível desde 18 de julho de 2024', '1h 47min', true, false,
+            ),
+            'cidade-suspensa' => $this->episodic(
+                'cidade-suspensa', 'Cidade Suspensa', 'Série', '2026',
+                ['Ficção científica', 'Aventura'], '/assets/images/prototype/cidade-suspensa.svg',
+                'Mensageiros cruzam pontes móveis para manter conectados os últimos bairros de uma cidade aérea.',
+                [$this->season(1, [
+                    $this->episode('cidade-suspensa-t1e1', 1, 'Ponte leste', '2026-09-04', '41 min', false),
+                ])], false,
+            ),
+            'pulsar-azul' => $this->episodic(
+                'pulsar-azul', 'Pulsar Azul', 'Anime', '2025',
+                ['Ficção científica', 'Aventura'], '/assets/images/prototype/pulsar-azul.svg',
+                'Uma piloto novata segue um pulso azul que parece responder às suas lembranças.',
+                [$this->season(1, [
+                    $this->episode('pulsar-azul-t1e1', 1, 'Partida', '2025-06-07', '23 min', false),
+                ])], false,
+            ),
+            'arquivo-fantasma' => $this->movie(
+                'arquivo-fantasma', 'Arquivo Fantasma', '2026', ['Mistério'], null,
+                'Um arquivista encontra documentos de acontecimentos que ainda não ocorreram.',
+                'unknown', 'Lançamento não confirmado', 'Duração não informada', false, false,
+            ),
+        ];
+    }
+
+    /** @param list<string> $genres @return array<string, mixed> */
+    private function movie(
+        string $id,
+        string $title,
+        string $year,
+        array $genres,
+        ?string $image,
+        string $synopsis,
+        string $releaseState,
+        string $releaseLabel,
+        string $duration,
+        bool $inCollection,
+        bool $watched,
+    ): array {
+        return [
+            'id' => $id,
+            'title' => $title,
+            'type' => 'Filme',
+            'year' => $year,
+            'duration' => $duration,
+            'genres' => $genres,
+            'releaseState' => $releaseState,
+            'releaseLabel' => $releaseLabel,
+            'image' => $image,
+            'backdrop' => $image,
+            'synopsis' => $synopsis,
+            'inCollection' => $inCollection,
+            'watched' => $watched,
+            'seasons' => [],
+        ];
+    }
+
+    /** @param list<string> $genres @param list<array<string, mixed>> $seasons @return array<string, mixed> */
+    private function episodic(
+        string $id,
+        string $title,
+        string $type,
+        string $year,
+        array $genres,
+        ?string $image,
+        string $synopsis,
+        array $seasons,
+        bool $inCollection = true,
+    ): array {
+        return [
+            'id' => $id,
+            'title' => $title,
+            'type' => $type,
+            'year' => $year,
+            'duration' => null,
+            'genres' => $genres,
+            'releaseState' => 'released',
+            'releaseLabel' => 'Em exibição',
+            'image' => $image,
+            'backdrop' => $image,
+            'synopsis' => $synopsis,
+            'inCollection' => $inCollection,
+            'watched' => false,
+            'seasons' => $seasons,
+        ];
+    }
+
+    /** @param list<array<string, mixed>> $episodes @return array<string, mixed> */
+    private function season(int $number, array $episodes, ?string $note = null): array
+    {
+        return [
+            'number' => $number,
+            'label' => 'Temporada ' . $number,
+            'note' => $note,
+            'episodes' => $episodes,
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    private function episode(
+        string $id,
+        int $number,
+        string $title,
+        ?string $date,
+        string $duration,
+        bool $watched,
+        string $availability = 'available',
+    ): array {
+        return [
+            'id' => $id,
+            'number' => $number,
+            'title' => $title,
+            'dateIso' => $date,
+            'dateLabel' => $date === null ? 'Exibição não confirmada' : (new \DateTimeImmutable($date))->format('d/m/Y'),
+            'duration' => $duration,
+            'availability' => $availability,
+            'watched' => $watched,
+        ];
+    }
+}

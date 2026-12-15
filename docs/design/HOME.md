@@ -13,7 +13,7 @@ No cenário padrão `ativo`, as seções aparecem nesta ordem:
 5. Em alta.
 6. Explorar.
 
-Próximos episódios preserva os cards compactos 16:9. As seções de coleção e descoberta reutilizam o mesmo card 2:3 e a mesma view de seção. Próximos lançamentos usa um card específico, compacto e reutilizável, ordenado cronologicamente.
+Próximos episódios preserva os cards compactos 16:9. Seu progresso, próximo episódio, temporada e título são derivados da mesma síntese dos episódios disponíveis usada nos detalhes, evitando percentuais paralelos. As seções de coleção e descoberta reutilizam o mesmo card 2:3 e a mesma view de seção. Próximos lançamentos usa um card específico, compacto e reutilizável, ordenado cronologicamente.
 
 ## Cenários demonstrativos
 
@@ -53,4 +53,4 @@ O padrão de seção reutilizável, a renderização condicional e a densidade d
 
 ## Homologação e refinamentos
 
-Home contextual aprovada pelo usuário em 2026-12-14, com capturas mobile dos três cenários. O Host confirmou a CI e revisou a implementação `9a0da5da5f23cbb7421640ca864bd36cd5c58d84`. A JZL-03 implementa os refinamentos não bloqueantes registrados nessa revisão; a nova navegação e seus ajustes foram homologados pelo usuário em 2026-12-14, conforme aprovação do roteiro manual da JZL-03.
+Home contextual aprovada pelo usuário em 2026-12-14, com capturas mobile dos três cenários. O Host confirmou a CI e revisou a implementação `9a0da5da5f23cbb7421640ca864bd36cd5c58d84`. A JZL-03 implementa os refinamentos não bloqueantes registrados nessa revisão; a nova navegação e seus ajustes foram homologados pelo usuário em 2026-12-14, conforme aprovação do roteiro manual da JZL-03. A JZL-04.1 apenas alinha os cards de acompanhamento às fixtures de detalhes; os refinamentos foram aprovados pelo usuário em 2026-12-15.

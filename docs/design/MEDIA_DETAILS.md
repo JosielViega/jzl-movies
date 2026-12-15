@@ -1,0 +1,54 @@
+# Detalhes de filmes, séries e animes — JZL-04
+
+A rota demonstrativa `/prototipo/titulo/{id}` acrescenta detalhes cinematográficos ao protótipo sem introduzir banco, autenticação, TMDB ou persistência. Os dados são fixtures locais e usam **18 de dezembro de 2026** como referência temporal fixa.
+
+## Composição visual
+
+A página combina backdrop com degradê, pôster ou fallback, título principal, tipo, ano, duração quando conhecida, gêneros, situação de lançamento e sinopse. A hierarquia mantém o estilo Cinematic Minimal: uma identidade ampla, metadados compactos e superfícies discretas. `Arquivo Fantasma` demonstra imagem ausente sem URL vazia; duração ou exibição desconhecida é declarada textualmente, sem inventar dados.
+
+## Rotas e identificadores
+
+- `GET /prototipo/titulo/{id}` renderiza somente IDs conhecidos por `MediaDetailsFixtures`.
+- IDs desconhecidos retornam HTTP 404.
+- O parâmetro `cenario` continua limitado a `ativo`, `novo` e `em-dia`; valores inválidos recaem em `ativo` sem reflexão.
+- O seletor de cenário envia para a própria página e os links da Home, Explorar, Minha Lista e Lançamentos preservam o cenário validado.
+
+Os IDs estáveis são `orbita-nove`, `jardim-neon`, `atlas-vermelho`, `mare-de-vidro`, `sinal-de-inverno`, `kintsugi-sete`, `depois-do-sol`, `cidade-suspensa`, `pulsar-azul` e `arquivo-fantasma`.
+
+## Componentes
+
+`poster-card.php`, `release-card.php` e `episode-card.php` expõem links HTML para os detalhes sem transformar os botões de acompanhamento em links aninhados. `media-episode-card.php` representa número, estado, data, duração e ação permitida do episódio; seu fallback compacto 16:9 preserva o ID estável, mas não simula uma rota individual inexistente. A página usa o layout e a navegação compartilhados, mas o título do conteúdo é o único `h1` e nenhuma seção global é marcada como destino atual.
+
+## Temporadas e episódios
+
+Séries e animes apresentam progresso, próximo episódio e temporadas antes da sinopse, mantendo todas as temporadas no HTML. Sem JavaScript, os painéis permanecem visíveis e as ações locais ficam desabilitadas; com JavaScript, os seletores são habilitados e apenas a temporada ativa fica visível, sem recarga. A temporada inicial contém o primeiro episódio disponível pendente ou, quando todos estão assistidos, é a última com episódios disponíveis. Trocar de temporada não recria o DOM, não é desfeito por uma ação de episódio e preserva as alterações locais.
+
+Os estados são:
+
+- `Assistido`: episódio disponível marcado no cenário ou pela ação local;
+- `Próximo`: primeiro episódio disponível ainda não assistido;
+- `Disponível`: demais episódios conhecidos e já exibidos;
+- `Futuro`: data posterior a `2026-12-18`, sem ação de marcar;
+- `Exibição não confirmada`: data desconhecida, sem ação de marcar.
+
+## Estados demonstrativos e progresso
+
+No cenário `novo`, a coleção e todas as marcações começam vazias. Em `ativo`, as fixtures exibem coleção e progresso parcial. Em `em-dia`, somente os episódios disponíveis dos títulos pertencentes à coleção começam assistidos; títulos fora da coleção, episódios futuros e episódios desconhecidos não recebem marcação automática. O cenário também não transforma filmes lançados em assistidos. Para filmes lançados, adicionar/remover da lista e marcar/desmarcar assistido funcionam somente em memória. Filmes futuros ou com lançamento desconhecido não oferecem marcação de assistido.
+
+O progresso é calculado uma única vez em `MediaDetailsFixtures` como `episódios disponíveis assistidos / episódios disponíveis conhecidos`, arredondado para percentual inteiro. A mesma síntese alimenta detalhes e cards da Home, incluindo próximo episódio e percentual após a marcação. O texto, `aria-valuenow` e a barra são atualizados juntos. Estados futuros e desconhecidos não entram no denominador.
+
+## Acessibilidade
+
+A estrutura usa título principal único, regiões nomeadas, tabs com `aria-selected` e `aria-controls`, barra com semântica de `progressbar`, estados escritos além da cor, foco visível, alvos de pelo menos 44 px e anúncios `aria-live`. O seletor de temporadas sincroniza foco, `tabIndex`, estado e painel com ArrowLeft, ArrowRight, Home e End; Enter e Space preservam o comportamento nativo dos botões. Imagens têm dimensões; imagens decorativas têm texto alternativo vazio e os contêineres de pôster fornecem rótulo ou fallback. As transições respeitam `prefers-reduced-motion`.
+
+## Reaproveitamento do Flickary
+
+A composição de identidade e a hierarquia de temporadas, progresso e episódios foram adaptadas seletivamente de `media-detail.php` e `series-season.php` do Flickary no SHA `ad6abcd93710966014e5d9a25860ea3574ca9deb`, sob licença MIT. Não foram importados autenticação, formulários persistentes, avaliações, histórico, agenda, TMDB, domínio ou serviços do projeto de referência.
+
+## Limitações e decisões futuras
+
+As ações se perdem ao recarregar ou trocar de cenário. Rotas individuais de episódio estão fora do escopo, por isso os cards não apresentam links sem destino real. Sinopses, datas e durações são conteúdo fictício controlado. Regras reais de disponibilidade, catálogo externo, domínio, persistência, avaliações e acompanhamento funcional ficam para tarefas futuras; nenhuma decisão da JZL-05 é antecipada.
+
+## Homologação e refinamento
+
+A implementação original da JZL-04 recebeu homologação manual do usuário. A revisão técnica posterior do Host solicitou os refinamentos de consistência, acessibilidade e apresentação documentados na JZL-04.1; o Host confirmou a CI e revisou o SHA `458960ef0c52256227b7dbe8d0d4ae2074388b33`, e o usuário aprovou os refinamentos em 2026-12-15. O Host não reexecutou testes locais. Dois refinamentos não bloqueantes ficam para JZL-05: verificar e corrigir a sobreposição do caractere de fallback no pôster carregado e usar singular quando a temporada possui apenas 1 episódio.

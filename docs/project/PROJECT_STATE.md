@@ -3,11 +3,11 @@
 ## Estado estruturado
 
 <!-- project-state:start -->
-current_stage=JZL-03
+current_stage=JZL-04
 status=APPROVED
 base_branch=main
-work_branch=feat/jzl-03-navigation
-last_reviewed_implementation_sha=561aaa1b7ecde4879f1ef5bd20129f00bf4d845b
+work_branch=feat/jzl-04-media-details
+last_reviewed_implementation_sha=458960ef0c52256227b7dbe8d0d4ae2074388b33
 manual_validation=APPROVED_BY_USER
 <!-- project-state:end -->
 
@@ -15,5 +15,11 @@ manual_validation=APPROVED_BY_USER
 - JZL-03: revisão incremental do Host no SHA `561aaa1b7ecde4879f1ef5bd20129f00bf4d845b` confirma 29 arquivos no escopo, contratos JZL-01/02 inalterados, núcleo e dependências preservados. Cinco rotas GET explícitas, layout compartilhado, cenário validado e estados vazios; refinamentos pendentes da JZL-02 implementados.
 - CI [49353682697](https://github.com/JosielViega/jzl-movies/actions/runs/49353682697) aprovada em PHP 8.2 Windows/Linux: 178 testes, 949/956 assertions e 3/0 skips respectivamente; 61 arquivos de produção, zero não classificados/conflitos e mirror de 156 arquivos íntegro.
 - Usuário informou execução e aprovação do roteiro manual completo em 2026-12-14. Homologação registrada para navegação, responsividade, cenários e interações demonstrativas. Host revisou código e CI, sem reexecutar testes locais.
-- Protótipo multipágina sob `/prototipo`, porta local reportada 8015, sem banco, TMDB ou persistência. Próximo passo: integrar a branch após os gates e delimitar JZL-04 (detalhes de filmes, séries e animes).
+- JZL-03 integrada pelo PR #3 no SHA-base `89339404273548ef9c0e847da49a6857783b9dd2`; CI pós-merge 49356774112 aprovada antes do início desta tarefa.
+- A implementação original da JZL-04 foi publicada no SHA `cf9f823d528120d53f220b6a8598e3143d994ecd`, teve a CI Windows/Linux [49362128181](https://github.com/JosielViega/jzl-movies/actions/runs/49362128181) confirmada pelo Host e recebeu homologação manual do usuário.
+- JZL-04.1 aprovada tecnicamente pelo Host no SHA `458960ef0c52256227b7dbe8d0d4ae2074388b33`: 16 arquivos no delta e 23 no escopo acumulado, contrato JZL-04 preservado. Progresso demonstrativo unificado, cenários coerentes, temporada inicial determinística, tabs acessíveis e refinamentos visuais.
+- CI [49533860314](https://github.com/JosielViega/jzl-movies/actions/runs/49533860314) aprovada em PHP 8.2 Windows/Linux: 194 testes, 1184/1191 assertions e 3/0 skips respectivamente; 64 arquivos de produção, zero não classificados/conflitos, mirror íntegro de 159 arquivos.
+- Usuário aprovou a JZL-04.1 em 2026-12-15, após envio de capturas mobile. Host revisou código, CI e capturas, sem reexecutar testes locais; a aprovação do usuário complementa a evidência visual parcial.
+- Refinamentos não bloqueantes encaminhados à JZL-05: verificar e corrigir sobreposição do caractere de fallback no pôster quando a imagem carrega normalmente; corrigir singular "1 episódio".
+- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo: integrar a branch após os gates e delimitar JZL-05 (Minha Lista e acompanhamento).
 - Nome comercial, marca definitiva, estados funcionais da coleção, MVP detalhado e arquitetura de domínio continuam pendentes. Contratos HD-* são referências históricas inativas.

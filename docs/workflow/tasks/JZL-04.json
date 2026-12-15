@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "task_id": "JZL-04",
+  "branch": "feat/jzl-04-media-details",
+  "base_commit": "89339404273548ef9c0e847da49a6857783b9dd2",
+  "allowed_paths": [
+    "app/Controllers/PrototypeController.php",
+    "app/Prototype/HomeFixtures.php",
+    "app/Prototype/MediaDetailsFixtures.php",
+    "routes/web.php",
+    "resources/views/layouts/prototype.php",
+    "resources/views/pages/prototype.php",
+    "resources/views/pages/prototype/",
+    "resources/views/components/prototype/",
+    "public/assets/css/prototype.css",
+    "public/assets/js/prototype.js",
+    "tests/PrototypeControllerTest.php",
+    "tests/PrototypeNavigationTest.php",
+    "tests/HomeFixturesTest.php",
+    "tests/PrototypeMediaDetailsTest.php",
+    "tests/MediaDetailsFixturesTest.php",
+    "docs/design/MEDIA_DETAILS.md",
+    "docs/design/VISUAL_FOUNDATION.md",
+    "docs/design/HOME.md",
+    "docs/design/NAVIGATION.md",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md",
+    "docs/project/CODEBASE_MAP.md",
+    "docs/project/DECISIONS.md",
+    "docs/PLANO_DE_ESTUDO_E_REVISAO.md",
+    "docs/workflow/tasks/JZL-04.json",
+    "CHANGELOG.md"
+  ],
+  "required_changes": [
+    "app/Controllers/PrototypeController.php",
+    "routes/web.php",
+    "resources/views/components/prototype/poster-card.php",
+    "public/assets/css/prototype.css",
+    "public/assets/js/prototype.js",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md"
+  ],
+  "required_files": [
+    "docs/workflow/tasks/JZL-04.json",
+    "docs/design/MEDIA_DETAILS.md",
+    "app/Prototype/MediaDetailsFixtures.php",
+    "resources/views/pages/prototype/media-detail.php",
+    "tests/PrototypeMediaDetailsTest.php",
+    "tests/MediaDetailsFixturesTest.php"
+  ],
+  "required_production_files": [
+    "app/Controllers/PrototypeController.php",
+    "app/Prototype/MediaDetailsFixtures.php",
+    "resources/views/pages/prototype/media-detail.php",
+    "public/assets/css/prototype.css",
+    "public/assets/js/prototype.js"
+  ],
+  "checks": {
+    "documentation": true,
+    "deploy_audit": true,
+    "deploy_verify": true
+  }
+}

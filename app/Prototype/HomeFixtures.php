@@ -9,6 +9,13 @@ final class HomeFixtures
     public const REFERENCE_DATE = '2026-12-18';
     public const REFERENCE_DATE_LABEL = '18 de dezembro de 2026';
 
+    private readonly MediaDetailsFixtures $mediaFixtures;
+
+    public function __construct(?MediaDetailsFixtures $mediaFixtures = null)
+    {
+        $this->mediaFixtures = $mediaFixtures ?? new MediaDetailsFixtures();
+    }
+
     /** @return array<string, mixed> */
     public function forScenario(string $scenario): array
     {
@@ -45,45 +52,42 @@ final class HomeFixtures
     /** @return list<array<string, int|string>> */
     private function watching(): array
     {
-        return [
-            [
-                'id' => 'orbita-nove',
-                'title' => 'Órbita Nove',
-                'episode' => 'Temporada 2 · Episódio 5',
-                'next' => 'A cidade que dorme',
-                'progress' => 68,
-                'nextProgress' => 76,
-                'image' => '/assets/images/prototype/orbita-nove-backdrop.svg',
-            ],
-            [
-                'id' => 'jardim-neon',
-                'title' => 'Jardim Neon',
-                'episode' => 'Temporada 1 · Episódio 8',
-                'next' => 'Depois da chuva',
-                'progress' => 42,
-                'nextProgress' => 50,
-                'image' => '/assets/images/prototype/jardim-neon-backdrop.svg',
-            ],
-            [
-                'id' => 'atlas-vermelho',
-                'title' => 'Atlas Vermelho',
-                'episode' => 'Temporada 3 · Episódio 2',
-                'next' => 'O mapa invertido',
-                'progress' => 81,
-                'nextProgress' => 88,
-                'image' => '/assets/images/prototype/atlas-vermelho-backdrop.svg',
-            ],
+        $images = [
+            'orbita-nove' => '/assets/images/prototype/orbita-nove-backdrop.svg',
+            'jardim-neon' => '/assets/images/prototype/jardim-neon-backdrop.svg',
+            'atlas-vermelho' => '/assets/images/prototype/atlas-vermelho-backdrop.svg',
         ];
+        $watching = [];
+
+        foreach ($images as $id => $image) {
+            $media = $this->mediaFixtures->forId($id, 'ativo');
+            $progress = $media['progress'];
+            if ($progress['nextId'] === null) {
+                continue;
+            }
+
+            $watching[] = [
+                'id' => $id,
+                'title' => $media['title'],
+                'episode' => sprintf('Temporada %d · Episódio %d', $progress['nextSeason'], $progress['nextEpisode']),
+                'next' => $progress['nextTitle'],
+                'progress' => $progress['percent'],
+                'nextProgress' => $progress['afterPercent'],
+                'image' => $image,
+            ];
+        }
+
+        return $watching;
     }
 
     /** @return list<array<string, null|string>> */
     private function watchlist(): array
     {
         return [
-            ['title' => 'Maré de Vidro', 'type' => 'Filme', 'year' => '2026', 'image' => '/assets/images/prototype/mare-de-vidro.svg'],
-            ['title' => 'Sinal de Inverno', 'type' => 'Série', 'year' => '2025', 'image' => '/assets/images/prototype/sinal-de-inverno.svg'],
-            ['title' => 'Kintsugi 7', 'type' => 'Anime', 'year' => '2026', 'image' => '/assets/images/prototype/kintsugi-sete.svg'],
-            ['title' => 'Depois do Sol', 'type' => 'Filme', 'year' => '2024', 'image' => '/assets/images/prototype/depois-do-sol.svg'],
+            ['id' => 'mare-de-vidro', 'title' => 'Maré de Vidro', 'type' => 'Filme', 'year' => '2026', 'image' => '/assets/images/prototype/mare-de-vidro.svg'],
+            ['id' => 'sinal-de-inverno', 'title' => 'Sinal de Inverno', 'type' => 'Série', 'year' => '2025', 'image' => '/assets/images/prototype/sinal-de-inverno.svg'],
+            ['id' => 'kintsugi-sete', 'title' => 'Kintsugi 7', 'type' => 'Anime', 'year' => '2026', 'image' => '/assets/images/prototype/kintsugi-sete.svg'],
+            ['id' => 'depois-do-sol', 'title' => 'Depois do Sol', 'type' => 'Filme', 'year' => '2024', 'image' => '/assets/images/prototype/depois-do-sol.svg'],
         ];
     }
 
@@ -92,6 +96,7 @@ final class HomeFixtures
     {
         return [
             [
+                'id' => 'mare-de-vidro',
                 'title' => 'Maré de Vidro',
                 'type' => 'Filme',
                 'detail' => 'Estreia',
@@ -100,6 +105,7 @@ final class HomeFixtures
                 'image' => '/assets/images/prototype/mare-de-vidro.svg',
             ],
             [
+                'id' => 'sinal-de-inverno',
                 'title' => 'Sinal de Inverno',
                 'type' => 'Série',
                 'detail' => 'Temporada 2',
@@ -108,6 +114,7 @@ final class HomeFixtures
                 'image' => '/assets/images/prototype/sinal-de-inverno.svg',
             ],
             [
+                'id' => 'orbita-nove',
                 'title' => 'Órbita Nove',
                 'type' => 'Série',
                 'detail' => 'T2 · Episódio 6',
@@ -123,6 +130,7 @@ final class HomeFixtures
     {
         return [
             [
+                'id' => 'kintsugi-sete',
                 'title' => 'Kintsugi 7',
                 'type' => 'Anime',
                 'year' => '2026',
@@ -131,6 +139,7 @@ final class HomeFixtures
                 'contextDate' => '2026-12-16',
             ],
             [
+                'id' => 'sinal-de-inverno',
                 'title' => 'Sinal de Inverno',
                 'type' => 'Série',
                 'year' => '2025',
@@ -145,9 +154,9 @@ final class HomeFixtures
     private function trending(): array
     {
         return [
-            ['title' => 'Atlas Vermelho', 'type' => 'Série', 'year' => '2026', 'image' => '/assets/images/prototype/atlas-vermelho-backdrop.svg'],
-            ['title' => 'Jardim Neon', 'type' => 'Série', 'year' => '2026', 'image' => '/assets/images/prototype/jardim-neon-backdrop.svg'],
-            ['title' => 'Depois do Sol', 'type' => 'Filme', 'year' => '2024', 'image' => '/assets/images/prototype/depois-do-sol.svg'],
+            ['id' => 'atlas-vermelho', 'title' => 'Atlas Vermelho', 'type' => 'Série', 'year' => '2026', 'image' => '/assets/images/prototype/atlas-vermelho-backdrop.svg'],
+            ['id' => 'jardim-neon', 'title' => 'Jardim Neon', 'type' => 'Série', 'year' => '2026', 'image' => '/assets/images/prototype/jardim-neon-backdrop.svg'],
+            ['id' => 'depois-do-sol', 'title' => 'Depois do Sol', 'type' => 'Filme', 'year' => '2024', 'image' => '/assets/images/prototype/depois-do-sol.svg'],
         ];
     }
 
@@ -155,9 +164,9 @@ final class HomeFixtures
     private function explore(): array
     {
         return [
-            ['title' => 'Cidade Suspensa', 'type' => 'Série', 'year' => '2026', 'image' => '/assets/images/prototype/cidade-suspensa.svg'],
-            ['title' => 'Pulsar Azul', 'type' => 'Anime', 'year' => '2025', 'image' => '/assets/images/prototype/pulsar-azul.svg'],
-            ['title' => 'Arquivo Fantasma', 'type' => 'Filme', 'year' => '2026', 'image' => null],
+            ['id' => 'cidade-suspensa', 'title' => 'Cidade Suspensa', 'type' => 'Série', 'year' => '2026', 'image' => '/assets/images/prototype/cidade-suspensa.svg'],
+            ['id' => 'pulsar-azul', 'title' => 'Pulsar Azul', 'type' => 'Anime', 'year' => '2025', 'image' => '/assets/images/prototype/pulsar-azul.svg'],
+            ['id' => 'arquivo-fantasma', 'title' => 'Arquivo Fantasma', 'type' => 'Filme', 'year' => '2026', 'image' => null],
         ];
     }
 }

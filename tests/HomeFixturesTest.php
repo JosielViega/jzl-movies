@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests;
 
 use App\Prototype\HomeFixtures;
+use App\Prototype\MediaDetailsFixtures;
 use PHPUnit\Framework\TestCase;
 
 final class HomeFixturesTest extends TestCase
@@ -66,6 +67,30 @@ final class HomeFixturesTest extends TestCase
         self::assertNotEmpty($upToDate['watchlist']);
         self::assertNotEmpty($upToDate['releases']);
         self::assertEmpty($upToDate['recent']);
+    }
+
+    public function testWatchingProgressComesFromDetailEpisodeState(): void
+    {
+        $watching = $this->fixtures->forScenario('ativo')['watching'];
+        $byId = array_column($watching, null, 'id');
+
+        self::assertSame(88, $byId['orbita-nove']['progress']);
+        self::assertSame(100, $byId['orbita-nove']['nextProgress']);
+        self::assertSame('Temporada 2 · Episódio 5', $byId['orbita-nove']['episode']);
+        self::assertSame('A cidade que dorme', $byId['orbita-nove']['next']);
+
+        foreach (['jardim-neon', 'atlas-vermelho'] as $id) {
+            self::assertSame(50, $byId[$id]['progress'], $id);
+            self::assertSame(100, $byId[$id]['nextProgress'], $id);
+        }
+
+        $details = new MediaDetailsFixtures();
+        foreach ($byId as $id => $card) {
+            $progress = $details->forId($id, 'ativo')['progress'];
+            self::assertSame($progress['percent'], $card['progress'], $id);
+            self::assertSame($progress['afterPercent'], $card['nextProgress'], $id);
+            self::assertSame($progress['nextTitle'], $card['next'], $id);
+        }
     }
 
     public function testEditorialSectionsDoNotDuplicateTitles(): void

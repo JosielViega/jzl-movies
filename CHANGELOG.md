@@ -24,6 +24,7 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Changed
 
+- JZL-04.1: progresso demonstrativo unificado entre Home e detalhes, cenários corrigidos, seleção inicial e navegação acessível de temporadas, cards 16:9 e hierarquia responsiva refinada.
 - Links internos preservam o cenário validado; seções vazias são omitidas individualmente e o cenário em dia não sugere disponibilidades pendentes.
 - Fallback de pôster, barras horizontais, datas futuras e Grid de episódios no desktop refinados conforme a revisão da JZL-02.
 - Navegação de lançamentos habilitada quando o cenário possui conteúdo e card de pôster ampliado com contexto temporal opcional.
