@@ -7,12 +7,12 @@
 | JZL-02 | Home completa e contextual | APPROVED |
 | JZL-03 | Navegação e componentes reutilizáveis | APPROVED |
 | JZL-04 | Detalhes de conteúdos | APPROVED |
-| JZL-05 | Minha Lista e acompanhamento | IN PROGRESS |
-| JZL-06 | Explorar e lançamentos | PRELIMINAR |
+| JZL-05 | Minha Lista e acompanhamento | APPROVED |
+| JZL-06 | Explorar e lançamentos | PLANNED |
 | JZL-07 | Perfil e histórico | PRELIMINAR |
 | JZL-08 | Homologação do protótipo | PRELIMINAR |
 | JZL-09+ | Desenvolvimento funcional incremental | PRELIMINAR |
 
-JZL-00 aprovada pelo Host e pelo usuário em 2026-12-14. JZL-01 e JZL-01.1 aprovadas, homologadas e integradas pelo PR #1 no SHA `f4db03f2469bd2ce2a0af817fc557fb8a7688e38`. JZL-02 aprovada, homologada e integrada pelo PR #2 no SHA `8d3f18253c24bda2e4dc2cfcd92c749a2f818f9a`. JZL-03 aprovada, homologada e integrada pelo PR #3 no SHA `89339404273548ef9c0e847da49a6857783b9dd2`. JZL-04 e JZL-04.1 foram integradas no SHA `d96cb3eb91b41ca7c6adc95ef77a8c5e00699f46`, com CI pós-merge aprovada; JZL-05 está em refinamento de consistência pela JZL-05.1, com homologação manual pendente. As etapas posteriores continuam preliminares. Este roadmap registra intenção e estado factual, não aprovação antecipada.
+JZL-00 aprovada pelo Host e pelo usuário em 2026-12-14. JZL-01 e JZL-01.1 aprovadas, homologadas e integradas pelo PR #1 no SHA `f4db03f2469bd2ce2a0af817fc557fb8a7688e38`. JZL-02 aprovada, homologada e integrada pelo PR #2 no SHA `8d3f18253c24bda2e4dc2cfcd92c749a2f818f9a`. JZL-03 aprovada, homologada e integrada pelo PR #3 no SHA `89339404273548ef9c0e847da49a6857783b9dd2`. JZL-04 e JZL-04.1 foram integradas no SHA `d96cb3eb91b41ca7c6adc95ef77a8c5e00699f46`, com CI pós-merge aprovada; JZL-05 e JZL-05.1 aprovadas tecnicamente pelo Host e homologadas pelo usuário em 2026-12-15; integração pendente. JZL-06 depende de Context Pack próprio após integração. As etapas posteriores continuam preliminares. Este roadmap registra intenção e estado factual, não aprovação antecipada.
 
 As etapas `HD-01` a `HD-06` pertencem ao histórico do ModeloPHP e não constituem etapas, aprovações ou estado do JZL Movies.
