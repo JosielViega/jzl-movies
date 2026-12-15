@@ -19,12 +19,14 @@ final class PrototypeLibraryTest extends TestCase
     {
         $body = $this->dispatch(['cenario' => 'ativo'])->body();
 
-        self::assertStringContainsString('Histórias organizadas pelo seu acompanhamento.', $body);
+        self::assertStringContainsString('Biblioteca demonstrativa · categorias calculadas pelo acompanhamento local', $body);
+        self::assertStringNotContainsString('Histórias organizadas pelo seu acompanhamento.', $body);
         self::assertStringContainsString('aria-label="3 conteúdos">3</strong>', $body);
         self::assertStringContainsString('aria-label="5 conteúdos">5</strong>', $body);
         self::assertStringContainsString('aria-label="1 conteúdo">1</strong>', $body);
         self::assertSame(3, substr_count($body, '<article class="prototype-poster-card">'));
         self::assertStringContainsString('Farol de Névoa', $body);
+        self::assertStringContainsString('Disponibilidade não confirmada', $body);
         self::assertStringContainsString('Maré de Vidro', $body);
         self::assertStringContainsString('Depois do Sol', $body);
         self::assertStringNotContainsString('Sinal de Inverno', $body);
@@ -112,6 +114,18 @@ final class PrototypeLibraryTest extends TestCase
 
         self::assertStringContainsString('1 episódio · Temporada 2', $body);
         self::assertStringNotContainsString('1 episódios', $body);
+    }
+
+    public function testFarolDetailAndLibraryAgreeOnUnknownAvailability(): void
+    {
+        $library = $this->dispatch(['cenario' => 'ativo'])->body();
+        $detail = $this->dispatchMedia('/prototipo/titulo/farol-de-nevoa', ['cenario' => 'ativo'])->body();
+
+        self::assertStringContainsString('Disponibilidade não confirmada', $library);
+        self::assertStringContainsString('Série <span aria-hidden="true">·</span> Disponibilidade não confirmada', $detail);
+        self::assertStringContainsString('data-release-state="unknown"', $detail);
+        self::assertStringContainsString('Quero assistir', $detail);
+        self::assertStringNotContainsString('Em exibição', $detail);
     }
 
     /** @param array<string,mixed> $query */

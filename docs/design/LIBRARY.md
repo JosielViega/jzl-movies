@@ -9,10 +9,10 @@ A página apresenta introdução curta, três categorias com contagens globais, 
 | Categoria | Regra demonstrativa |
 |---|---|
 | Quero assistir | filme não assistido ou obra episódica da coleção sem episódio disponível assistido |
-| Assistindo | obra episódica com progresso parcial, em dia mas ainda em exibição, com futuro conhecido ou situação de exibição desconhecida |
+| Assistindo | obra episódica já iniciada, com progresso parcial, em dia mas ainda em exibição, ou com disponibilidade restante não confirmada |
 | Assistidos | filme assistido ou obra episódica encerrada com todos os episódios disponíveis assistidos e sem episódio futuro/desconhecido |
 
-`Em dia` é um estado dentro de **Assistindo**, não sinônimo de conclusão. Ele indica que todos os episódios disponíveis conhecidos foram assistidos, mas a história ainda está em andamento, possui conteúdo futuro ou não tem encerramento confirmado. `Concluído` exige situação encerrada e cobertura integral dos episódios elegíveis.
+`Em dia` é um estado dentro de **Assistindo**, não sinônimo de conclusão. Ele indica que todos os episódios disponíveis conhecidos foram assistidos e a história continua em andamento. `Disponibilidade não confirmada` cobre obras já iniciadas sem informação suficiente sobre o restante. `Concluído` exige situação encerrada, episódios conhecidos, cobertura integral dos elegíveis e ausência de episódios futuros ou desconhecidos. Uma história encerrada sem qualquer episódio assistido continua em **Quero assistir**.
 
 ## Filtros, ordenação e contagens
 
@@ -32,11 +32,11 @@ Os estados nunca inventam conteúdo para preencher a grade. Itens fora da coleç
 
 `LibraryFixtures` projeta `MediaDetailsFixtures`, incluindo coleção, marcações, disponibilidade, situação da história e metadados estáveis de atividade/adição. A Home deriva `Assistindo` e `Quero assistir` dessa mesma projeção, com até três itens em acompanhamento e link para o excedente. Os detalhes recebem a categoria calculada e exibem a transição local junto das ações existentes.
 
-Marcar um filme ou o primeiro episódio adiciona o título à coleção nesta demonstração. Remover da coleção não apaga as marcações locais; readicionar reapresenta a categoria derivada. Em séries e animes, marcar o último episódio disponível pode levar a `Assistindo · Em dia` ou `Assistidos · Concluído`, conforme a situação da história. Tudo se perde ao recarregar.
+Marcar um filme ou o primeiro episódio adiciona o título à coleção nesta demonstração. Remover da coleção não apaga as marcações locais; readicionar reapresenta a categoria derivada. Em séries e animes, marcar o último episódio disponível pode levar a `Assistindo · Em dia`, `Assistindo · Disponibilidade não confirmada` ou `Assistidos · Concluído`, conforme a situação da história. Desmarcar a última marcação devolve a obra a **Quero assistir**. Tudo se perde ao recarregar.
 
 ## Responsividade, imagens e acessibilidade
 
-A grade preserva duas colunas em 320 px, três a partir de 375 px e cresce progressivamente em áreas maiores. Categorias e filtros continuam operáveis por teclado, com destino atual, nomes acessíveis, foco visível e estados escritos além de cor. Pôsteres com imagem escondem o caractere de fallback; imagem ausente ou falha real torna o fallback textual visível.
+A introdução é deliberadamente compacta para priorizar o título da página, categorias, filtros, ordenação e grade. A grade preserva duas colunas em 320 px, três a partir de 375 px e cresce progressivamente em áreas maiores. Categorias e filtros continuam operáveis por teclado, com destino atual, nomes acessíveis, foco visível e estados escritos além de cor. Pôsteres com imagem escondem o caractere de fallback; imagem ausente ou falha real torna o fallback textual visível.
 
 ## Reaproveitamento do Flickary
 

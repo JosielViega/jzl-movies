@@ -142,4 +142,16 @@ final class MediaDetailsFixturesTest extends TestCase
         self::assertContains('future', $states);
         self::assertContains('unknown', $states);
     }
+
+    public function testFarolDeNevoaKeepsUnknownAvailabilityWithoutInventedRelease(): void
+    {
+        $media = $this->fixtures->forId('farol-de-nevoa', 'ativo');
+
+        self::assertSame('2027', $media['year']);
+        self::assertSame('unknown', $media['releaseState']);
+        self::assertSame('Disponibilidade não confirmada', $media['releaseLabel']);
+        self::assertSame([], $media['seasons']);
+        self::assertTrue($media['inCollection']);
+        self::assertNull($media['image']);
+    }
 }

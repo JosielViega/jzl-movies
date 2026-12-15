@@ -180,7 +180,7 @@ final class MediaDetailsFixtures
                 'farol-de-nevoa', 'Farol de Névoa', 'Série', '2027',
                 ['Drama', 'Mistério'], null,
                 'Uma equipe chega a um farol sem registros de transmissão e encontra um diário ainda incompleto.',
-                [],
+                [], true, 'unknown', 'Disponibilidade não confirmada',
             ),
             'cidade-suspensa' => $this->episodic(
                 'cidade-suspensa', 'Cidade Suspensa', 'Série', '2026',
@@ -271,6 +271,8 @@ final class MediaDetailsFixtures
         string $synopsis,
         array $seasons,
         bool $inCollection = true,
+        string $releaseState = 'released',
+        string $releaseLabel = 'Em exibição',
     ): array {
         return [
             'id' => $id,
@@ -279,8 +281,8 @@ final class MediaDetailsFixtures
             'year' => $year,
             'duration' => null,
             'genres' => $genres,
-            'releaseState' => 'released',
-            'releaseLabel' => 'Em exibição',
+            'releaseState' => $releaseState,
+            'releaseLabel' => $releaseLabel,
             'image' => $image,
             'backdrop' => $image,
             'synopsis' => $synopsis,

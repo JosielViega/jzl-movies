@@ -51,7 +51,8 @@ final class LibraryFixturesTest extends TestCase
         self::assertSame('assistindo', $items['orbita-nove']['category']);
         self::assertTrue($items['orbita-nove']['isUpToDate']);
         self::assertSame('assistindo', $items['sinal-de-inverno']['category']);
-        self::assertTrue($items['sinal-de-inverno']['isUpToDate']);
+        self::assertFalse($items['sinal-de-inverno']['isUpToDate']);
+        self::assertSame('Disponibilidade não confirmada', $items['sinal-de-inverno']['statusLabel']);
         self::assertSame('quero-assistir', $items['farol-de-nevoa']['category']);
     }
 
@@ -99,5 +100,94 @@ final class LibraryFixturesTest extends TestCase
         self::assertSame('quero-assistir', $data['category']);
         self::assertSame('todos', $data['type']);
         self::assertSame('atividade', $data['order']);
+    }
+
+    public function testEpisodicClassificationUsesWatchedProgressBeforeStoryEnding(): void
+    {
+        $unstartedEnded = $this->media('ended', [false, false]);
+        $partiallyWatchedEnded = $this->media('ended', [true, false]);
+        $completedEnded = $this->media('ended', [true, true]);
+        $endedWithUnknown = $this->media('ended', [true], ['unknown']);
+        $upToDateOngoing = $this->media('ongoing', [true, true]);
+        $withoutEpisodes = $this->media('unknown', []);
+
+        self::assertSame('quero-assistir', $this->fixtures->categoryFor($unstartedEnded));
+        self::assertSame('assistindo', $this->fixtures->categoryFor($partiallyWatchedEnded));
+        self::assertSame('1 episódio pendente', $this->fixtures->project($partiallyWatchedEnded)['statusLabel']);
+        self::assertSame('assistidos', $this->fixtures->categoryFor($completedEnded));
+        self::assertSame('Concluído', $this->fixtures->project($completedEnded)['statusLabel']);
+        self::assertSame('assistindo', $this->fixtures->categoryFor($endedWithUnknown));
+        self::assertSame('Disponibilidade não confirmada', $this->fixtures->project($endedWithUnknown)['statusLabel']);
+        self::assertSame('assistindo', $this->fixtures->categoryFor($upToDateOngoing));
+        self::assertSame('Em dia', $this->fixtures->project($upToDateOngoing)['statusLabel']);
+        self::assertSame('quero-assistir', $this->fixtures->categoryFor($withoutEpisodes));
+    }
+
+    public function testRemovingTheOnlyEpisodeMarkReturnsEndedStoryToWatchlist(): void
+    {
+        $started = $this->media('ended', [true]);
+        $unstarted = $this->media('ended', [false]);
+
+        self::assertSame('assistidos', $this->fixtures->categoryFor($started));
+        self::assertSame('quero-assistir', $this->fixtures->categoryFor($unstarted));
+        self::assertSame('Quero assistir', $this->fixtures->project($unstarted)['statusLabel']);
+    }
+
+    public function testFutureAndUnknownMoviesIgnoreInvalidWatchedMarks(): void
+    {
+        foreach (['future', 'unknown'] as $releaseState) {
+            $movie = $this->media('unknown', [], [], 'Filme', $releaseState);
+            $movie['watched'] = true;
+
+            self::assertSame('quero-assistir', $this->fixtures->categoryFor($movie), $releaseState);
+        }
+    }
+
+    /**
+     * @param list<bool> $availableWatched
+     * @param list<'future'|'unknown'> $unavailable
+     * @return array<string, mixed>
+     */
+    private function media(
+        string $storyState,
+        array $availableWatched,
+        array $unavailable = [],
+        string $type = 'Série',
+        string $releaseState = 'released',
+    ): array {
+        $episodes = [];
+        foreach ($availableWatched as $index => $watched) {
+            $episodes[] = ['availability' => 'available', 'watched' => $watched, 'id' => 'available-' . $index];
+        }
+        foreach ($unavailable as $index => $availability) {
+            $episodes[] = ['availability' => $availability, 'watched' => false, 'id' => $availability . '-' . $index];
+        }
+
+        $eligible = count($availableWatched);
+        $watched = count(array_filter($availableWatched));
+
+        return [
+            'id' => 'synthetic',
+            'title' => 'Sintético',
+            'type' => $type,
+            'year' => '2026',
+            'image' => null,
+            'releaseState' => $releaseState,
+            'inCollection' => true,
+            'watched' => false,
+            'storyState' => $storyState,
+            'addedAt' => '2026-01-01',
+            'activityAt' => '2026-01-02',
+            'seasons' => $episodes === [] ? [] : [['episodes' => $episodes]],
+            'progress' => [
+                'eligible' => $eligible,
+                'watched' => $watched,
+                'percent' => $eligible > 0 ? (int) round($watched / $eligible * 100) : 0,
+                'nextId' => null,
+                'nextTitle' => null,
+                'nextSeason' => null,
+                'nextEpisode' => null,
+            ],
+        ];
     }
 }

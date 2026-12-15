@@ -106,31 +106,36 @@ document.querySelectorAll('[data-media-detail]').forEach((detail) => {
             return;
         }
         if (detail.dataset.mediaType === 'filme') {
-            categoryLabel.textContent = detail.dataset.movieWatched === 'true' ? 'Assistidos · Assistido' : 'Quero assistir';
+            const isValidWatch = detail.dataset.releaseState === 'released' && detail.dataset.movieWatched === 'true';
+            categoryLabel.textContent = isValidWatch ? 'Assistidos · Assistido' : 'Quero assistir';
             return;
         }
 
         const cards = [...detail.querySelectorAll('[data-detail-episode]')];
         const eligible = cards.filter((card) => card.dataset.availability === 'available');
         const watched = eligible.filter((card) => card.dataset.watched === 'true');
-        const hasUnavailable = cards.some((card) => ['future', 'unknown'].includes(card.dataset.availability));
+        const hasFuture = cards.some((card) => card.dataset.availability === 'future');
+        const hasUnknown = cards.some((card) => card.dataset.availability === 'unknown');
         const isCompleted = detail.dataset.storyState === 'ended'
+            && cards.length > 0
             && eligible.length > 0
             && watched.length === eligible.length
-            && !hasUnavailable;
+            && !hasFuture
+            && !hasUnknown;
 
-        if (isCompleted) {
-            categoryLabel.textContent = 'Assistidos · Concluído';
-        } else if (detail.dataset.storyState === 'ended' && cards.length > 0) {
-            const pending = eligible.length - watched.length;
-            categoryLabel.textContent = `Assistindo · ${pending} ${pending === 1 ? 'episódio pendente' : 'episódios pendentes'}`;
-        } else if (watched.length === 0) {
+        if (watched.length === 0) {
             categoryLabel.textContent = 'Quero assistir';
-        } else if (eligible.length > 0 && watched.length === eligible.length) {
-            categoryLabel.textContent = 'Assistindo · Em dia';
+        } else if (isCompleted) {
+            categoryLabel.textContent = 'Assistidos · Concluído';
         } else {
             const pending = eligible.length - watched.length;
-            categoryLabel.textContent = `Assistindo · ${pending} ${pending === 1 ? 'episódio pendente' : 'episódios pendentes'}`;
+            if (pending > 0) {
+                categoryLabel.textContent = `Assistindo · ${pending} ${pending === 1 ? 'episódio pendente' : 'episódios pendentes'}`;
+            } else if (detail.dataset.storyState === 'ongoing' && !hasUnknown) {
+                categoryLabel.textContent = 'Assistindo · Em dia';
+            } else {
+                categoryLabel.textContent = 'Assistindo · Disponibilidade não confirmada';
+            }
         }
     };
 

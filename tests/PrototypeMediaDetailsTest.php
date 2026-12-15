@@ -130,6 +130,21 @@ final class PrototypeMediaDetailsTest extends TestCase
         self::assertStringContainsString('data-movie-watched="false"', $newMovie);
     }
 
+    public function testJavaScriptClassificationUsesTheSameLabelsAndPriorityAsPhp(): void
+    {
+        $script = (string) file_get_contents(dirname(__DIR__) . '/public/assets/js/prototype.js');
+        $unstartedPosition = strpos($script, "if (watched.length === 0)");
+        $completedPosition = strpos($script, "else if (isCompleted)");
+
+        self::assertNotFalse($unstartedPosition);
+        self::assertNotFalse($completedPosition);
+        self::assertLessThan($completedPosition, $unstartedPosition);
+        self::assertStringContainsString("Assistindo · Em dia", $script);
+        self::assertStringContainsString("Assistindo · Disponibilidade não confirmada", $script);
+        self::assertStringContainsString("Assistidos · Concluído", $script);
+        self::assertStringNotContainsString('Assistindo · 0 episódios pendentes', $script);
+    }
+
     public function testDetailsRemainLocalAndContainNoRatingsOrPersonalReviews(): void
     {
         foreach ((new MediaDetailsFixtures())->ids() as $id) {

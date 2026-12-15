@@ -84,16 +84,25 @@ final class LibraryFixtures
     {
         $category = $this->categoryFor($media);
         $progress = $media['progress'];
+        $episodeFacts = $this->episodeFacts($media);
         $pending = max(0, $progress['eligible'] - $progress['watched']);
         $isUpToDate = $category === 'assistindo'
+            && $media['storyState'] === 'ongoing'
             && $progress['eligible'] > 0
-            && $progress['watched'] === $progress['eligible'];
+            && $progress['watched'] === $progress['eligible']
+            && !$episodeFacts['hasUnknown'];
 
         $statusLabel = match ($category) {
             'fora' => 'Fora da Minha Lista',
             'assistidos' => $media['type'] === 'Filme' ? 'Assistido' : 'Concluído',
-            'assistindo' => $isUpToDate ? 'Em dia' : $pending . ' ' . ($pending === 1 ? 'episódio pendente' : 'episódios pendentes'),
-            default => $media['releaseState'] === 'future' ? 'Lançamento futuro' : 'Quero assistir',
+            'assistindo' => $pending > 0
+                ? $pending . ' ' . ($pending === 1 ? 'episódio pendente' : 'episódios pendentes')
+                : ($isUpToDate && !$episodeFacts['hasUnknown'] ? 'Em dia' : 'Disponibilidade não confirmada'),
+            default => match ($media['releaseState']) {
+                'future' => 'Lançamento futuro',
+                'unknown' => 'Disponibilidade não confirmada',
+                default => 'Quero assistir',
+            },
         };
 
         return [
@@ -128,37 +137,44 @@ final class LibraryFixtures
         }
 
         if ($media['type'] === 'Filme') {
-            return $media['watched'] ? 'assistidos' : 'quero-assistir';
+            return $media['releaseState'] === 'released' && $media['watched'] ? 'assistidos' : 'quero-assistir';
         }
 
         $progress = $media['progress'];
-        $knownEpisodes = 0;
-        $hasUnavailable = false;
-        foreach ($media['seasons'] as $season) {
-            foreach ($season['episodes'] as $episode) {
-                $knownEpisodes++;
-                if (in_array($episode['availability'], ['future', 'unknown'], true)) {
-                    $hasUnavailable = true;
-                }
-            }
-        }
+        $episodeFacts = $this->episodeFacts($media);
 
-        $isCompleted = $media['storyState'] === 'ended'
-            && $progress['eligible'] > 0
-            && $progress['watched'] === $progress['eligible']
-            && !$hasUnavailable;
-
-        if ($isCompleted) {
-            return 'assistidos';
-        }
-        if ($media['storyState'] === 'ended' && $knownEpisodes > 0) {
-            return 'assistindo';
-        }
         if ($progress['watched'] === 0) {
             return 'quero-assistir';
         }
 
+        $isCompleted = $media['storyState'] === 'ended'
+            && $episodeFacts['known'] > 0
+            && $progress['eligible'] > 0
+            && $progress['watched'] === $progress['eligible']
+            && !$episodeFacts['hasFuture']
+            && !$episodeFacts['hasUnknown'];
+
+        if ($isCompleted) {
+            return 'assistidos';
+        }
+
         return 'assistindo';
+    }
+
+    /** @param array<string, mixed> $media @return array{known:int,hasFuture:bool,hasUnknown:bool} */
+    private function episodeFacts(array $media): array
+    {
+        $facts = ['known' => 0, 'hasFuture' => false, 'hasUnknown' => false];
+
+        foreach ($media['seasons'] as $season) {
+            foreach ($season['episodes'] as $episode) {
+                $facts['known']++;
+                $facts['hasFuture'] = $facts['hasFuture'] || $episode['availability'] === 'future';
+                $facts['hasUnknown'] = $facts['hasUnknown'] || $episode['availability'] === 'unknown';
+            }
+        }
+
+        return $facts;
     }
 
     private function typeFilter(string $type): string

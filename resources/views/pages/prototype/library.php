@@ -9,11 +9,9 @@ $category = $library['category'];
 $type = $library['type'];
 $order = $library['order'];
 ?>
-<section class="prototype-library" aria-labelledby="library-heading">
+<section class="prototype-library" aria-label="Biblioteca pessoal demonstrativa">
     <header class="prototype-library__intro">
-        <p>Biblioteca pessoal demonstrativa</p>
-        <h2 id="library-heading">Histórias organizadas pelo seu acompanhamento.</h2>
-        <p>Categorias calculadas a partir da coleção e das marcações fictícias atuais.</p>
+        <p>Biblioteca demonstrativa · categorias calculadas pelo acompanhamento local</p>
     </header>
 
     <nav class="prototype-library-tabs" aria-label="Categorias da Minha Lista">
