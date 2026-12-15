@@ -9,6 +9,13 @@ final class HomeFixtures
     public const REFERENCE_DATE = '2026-12-18';
     public const REFERENCE_DATE_LABEL = '18 de dezembro de 2026';
 
+    private readonly MediaDetailsFixtures $mediaFixtures;
+
+    public function __construct(?MediaDetailsFixtures $mediaFixtures = null)
+    {
+        $this->mediaFixtures = $mediaFixtures ?? new MediaDetailsFixtures();
+    }
+
     /** @return array<string, mixed> */
     public function forScenario(string $scenario): array
     {
@@ -45,35 +52,32 @@ final class HomeFixtures
     /** @return list<array<string, int|string>> */
     private function watching(): array
     {
-        return [
-            [
-                'id' => 'orbita-nove',
-                'title' => 'Órbita Nove',
-                'episode' => 'Temporada 2 · Episódio 5',
-                'next' => 'A cidade que dorme',
-                'progress' => 68,
-                'nextProgress' => 76,
-                'image' => '/assets/images/prototype/orbita-nove-backdrop.svg',
-            ],
-            [
-                'id' => 'jardim-neon',
-                'title' => 'Jardim Neon',
-                'episode' => 'Temporada 1 · Episódio 8',
-                'next' => 'Depois da chuva',
-                'progress' => 42,
-                'nextProgress' => 50,
-                'image' => '/assets/images/prototype/jardim-neon-backdrop.svg',
-            ],
-            [
-                'id' => 'atlas-vermelho',
-                'title' => 'Atlas Vermelho',
-                'episode' => 'Temporada 3 · Episódio 2',
-                'next' => 'O mapa invertido',
-                'progress' => 81,
-                'nextProgress' => 88,
-                'image' => '/assets/images/prototype/atlas-vermelho-backdrop.svg',
-            ],
+        $images = [
+            'orbita-nove' => '/assets/images/prototype/orbita-nove-backdrop.svg',
+            'jardim-neon' => '/assets/images/prototype/jardim-neon-backdrop.svg',
+            'atlas-vermelho' => '/assets/images/prototype/atlas-vermelho-backdrop.svg',
         ];
+        $watching = [];
+
+        foreach ($images as $id => $image) {
+            $media = $this->mediaFixtures->forId($id, 'ativo');
+            $progress = $media['progress'];
+            if ($progress['nextId'] === null) {
+                continue;
+            }
+
+            $watching[] = [
+                'id' => $id,
+                'title' => $media['title'],
+                'episode' => sprintf('Temporada %d · Episódio %d', $progress['nextSeason'], $progress['nextEpisode']),
+                'next' => $progress['nextTitle'],
+                'progress' => $progress['percent'],
+                'nextProgress' => $progress['afterPercent'],
+                'image' => $image,
+            ];
+        }
+
+        return $watching;
     }
 
     /** @return list<array<string, null|string>> */

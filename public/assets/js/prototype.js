@@ -114,22 +114,44 @@ document.querySelectorAll('[data-media-detail]').forEach((detail) => {
     const seasonPanels = [...detail.querySelectorAll('[data-season-panel]')];
 
     if (seasonButtons.length > 0) {
-        const selectSeason = (number) => {
+        const selectSeason = (number, { focus = false } = {}) => {
             seasonButtons.forEach((button) => {
                 const isSelected = button.dataset.seasonSelect === number;
                 button.setAttribute('aria-selected', String(isSelected));
                 button.tabIndex = isSelected ? 0 : -1;
+                if (isSelected && focus) {
+                    button.focus();
+                }
             });
             seasonPanels.forEach((panel) => {
                 panel.hidden = panel.dataset.seasonPanel !== number;
             });
         };
 
-        seasonButtons.forEach((button) => {
+        seasonButtons.forEach((button, index) => {
             button.disabled = false;
             button.addEventListener('click', () => selectSeason(button.dataset.seasonSelect));
+            button.addEventListener('keydown', (event) => {
+                let targetIndex = null;
+                if (event.key === 'ArrowRight') {
+                    targetIndex = (index + 1) % seasonButtons.length;
+                } else if (event.key === 'ArrowLeft') {
+                    targetIndex = (index - 1 + seasonButtons.length) % seasonButtons.length;
+                } else if (event.key === 'Home') {
+                    targetIndex = 0;
+                } else if (event.key === 'End') {
+                    targetIndex = seasonButtons.length - 1;
+                }
+
+                if (targetIndex !== null) {
+                    event.preventDefault();
+                    selectSeason(seasonButtons[targetIndex].dataset.seasonSelect, { focus: true });
+                }
+            });
         });
-        selectSeason(seasonButtons[0].dataset.seasonSelect);
+        const initialSeason = detail.querySelector('[data-media-seasons]')?.dataset.initialSeason;
+        const initialButton = seasonButtons.find((button) => button.dataset.seasonSelect === initialSeason) || seasonButtons[0];
+        selectSeason(initialButton.dataset.seasonSelect);
     }
 
     const episodeCards = [...detail.querySelectorAll('[data-detail-episode]')];
@@ -163,7 +185,7 @@ document.querySelectorAll('[data-media-detail]').forEach((detail) => {
         }
         if (nextLabel) {
             nextLabel.textContent = next
-                ? `Próximo: ${next.querySelector('h3')?.textContent?.trim() || 'episódio disponível'}.`
+                ? `Próximo: Temporada ${next.dataset.seasonNumber} · Episódio ${next.dataset.episodeNumber} — ${next.querySelector('h3')?.textContent?.trim() || 'episódio disponível'}.`
                 : 'Nenhum episódio disponível pendente.';
         }
     };

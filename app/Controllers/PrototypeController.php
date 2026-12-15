@@ -66,8 +66,8 @@ final class PrototypeController
         ?HomeFixtures $fixtures = null,
         ?MediaDetailsFixtures $mediaFixtures = null,
     ) {
-        $this->fixtures = $fixtures ?? new HomeFixtures();
         $this->mediaFixtures = $mediaFixtures ?? new MediaDetailsFixtures();
+        $this->fixtures = $fixtures ?? new HomeFixtures($this->mediaFixtures);
     }
 
     public function index(): Response

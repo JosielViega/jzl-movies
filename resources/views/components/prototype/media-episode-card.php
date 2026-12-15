@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 /** @var array<string,mixed> $episode */
 /** @var bool $isNext */
+/** @var int $seasonNumber */
 $state = $episode['watched'] ? 'watched' : ($isNext ? 'next' : $episode['availability']);
 $stateLabel = match ($state) {
     'watched' => 'Assistido',
@@ -13,8 +14,10 @@ $stateLabel = match ($state) {
     default => 'Disponível',
 };
 ?>
-<article class="media-episode-card is-<?= e($state) ?>" id="<?= e($episode['id']) ?>" data-detail-episode data-availability="<?= e($episode['availability']) ?>" data-watched="<?= $episode['watched'] ? 'true' : 'false' ?>">
-    <div class="media-episode-card__number" aria-hidden="true">E<?= e((string) $episode['number']) ?></div>
+<article class="media-episode-card is-<?= e($state) ?>" id="<?= e($episode['id']) ?>" data-detail-episode data-availability="<?= e($episode['availability']) ?>" data-watched="<?= $episode['watched'] ? 'true' : 'false' ?>" data-season-number="<?= e((string) $seasonNumber) ?>" data-episode-number="<?= e((string) $episode['number']) ?>">
+    <div class="media-episode-card__image" data-image-frame aria-hidden="true">
+        <span class="prototype-image-fallback">E<?= e((string) $episode['number']) ?></span>
+    </div>
     <div class="media-episode-card__copy">
         <p>Episódio <?= e((string) $episode['number']) ?> <span aria-hidden="true">·</span> <span data-episode-state><?= e($stateLabel) ?></span></p>
         <h3><?= e($episode['title']) ?></h3>
@@ -22,7 +25,6 @@ $stateLabel = match ($state) {
             <?php if ($episode['dateIso'] !== null): ?><time datetime="<?= e($episode['dateIso']) ?>"><?= e($episode['dateLabel']) ?></time><?php else: ?><span><?= e($episode['dateLabel']) ?></span><?php endif; ?>
             <span><?= e($episode['duration']) ?></span>
         </p>
-        <a class="media-episode-card__detail" href="#<?= e($episode['id']) ?>">Ver detalhes do episódio</a>
     </div>
     <div class="media-episode-card__action">
         <?php if (in_array($episode['availability'], ['future', 'unknown'], true)): ?>

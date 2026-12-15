@@ -6,26 +6,10 @@ declare(strict_types=1);
 /** @var array<string,string> $pageLinks */
 $initial = mb_strtoupper(mb_substr($media['title'], 0, 1));
 $isMovie = $media['type'] === 'Filme';
-$eligibleEpisodes = 0;
-$watchedEpisodes = 0;
-$nextEpisodeId = null;
-
-foreach ($media['seasons'] as $season) {
-    foreach ($season['episodes'] as $episode) {
-        if ($episode['availability'] !== 'available') {
-            continue;
-        }
-        $eligibleEpisodes++;
-        if ($episode['watched']) {
-            $watchedEpisodes++;
-        } elseif ($nextEpisodeId === null) {
-            $nextEpisodeId = $episode['id'];
-        }
-    }
-}
-$progress = $eligibleEpisodes > 0 ? (int) round($watchedEpisodes / $eligibleEpisodes * 100) : 0;
+$progress = $media['progress'];
+$nextEpisodeId = $progress['nextId'];
 ?>
-<article class="media-detail" data-media-detail data-media-type="<?= e(mb_strtolower($media['type'])) ?>">
+<article class="media-detail" data-media-detail data-media-type="<?= e(mb_strtolower($media['type'])) ?>" data-release-state="<?= e($media['releaseState']) ?>">
     <a class="media-detail__back" href="<?= e($pageLinks['explore']) ?>">← Voltar para Explorar</a>
 
     <header class="media-detail__hero">
@@ -68,32 +52,26 @@ $progress = $eligibleEpisodes > 0 ? (int) round($watchedEpisodes / $eligibleEpis
         </div>
     </header>
 
-    <section class="media-detail__synopsis" aria-labelledby="media-synopsis-heading">
-        <p>Sinopse</p>
-        <h2 id="media-synopsis-heading">Sobre <?= e($media['title']) ?></h2>
-        <p><?= e($media['synopsis']) ?></p>
-    </section>
-
     <?php if (!$isMovie): ?>
-        <section class="media-seasons" aria-labelledby="media-seasons-heading" data-media-seasons>
+        <section class="media-seasons" aria-labelledby="media-seasons-heading" data-media-seasons data-initial-season="<?= e((string) $progress['initialSeason']) ?>">
             <div class="media-seasons__heading">
                 <div>
                     <p>Acompanhamento local</p>
                     <h2 id="media-seasons-heading">Temporadas e episódios</h2>
                 </div>
-                <div class="media-season-progress" role="progressbar" aria-label="Progresso dos episódios disponíveis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= e((string) $progress) ?>" data-season-progress>
-                    <span><i style="--media-progress: <?= e((string) $progress) ?>%" data-season-progress-bar></i></span>
-                    <strong data-season-progress-label><?= e((string) $watchedEpisodes) ?>/<?= e((string) $eligibleEpisodes) ?> assistidos</strong>
+                <div class="media-season-progress" role="progressbar" aria-label="Progresso dos episódios disponíveis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= e((string) $progress['percent']) ?>" data-season-progress>
+                    <span><i style="--media-progress: <?= e((string) $progress['percent']) ?>%" data-season-progress-bar></i></span>
+                    <strong data-season-progress-label><?= e((string) $progress['watched']) ?>/<?= e((string) $progress['eligible']) ?> assistidos</strong>
                 </div>
             </div>
-            <p class="media-seasons__next" data-next-episode><?= $nextEpisodeId === null ? 'Nenhum episódio disponível pendente.' : 'Próximo episódio disponível destacado abaixo.' ?></p>
+            <p class="media-seasons__next" data-next-episode><?= $nextEpisodeId === null ? 'Nenhum episódio disponível pendente.' : sprintf('Próximo: Temporada %d · Episódio %d — %s.', $progress['nextSeason'], $progress['nextEpisode'], e((string) $progress['nextTitle'])) ?></p>
             <div class="media-season-tabs" role="tablist" aria-label="Selecionar temporada">
-                <?php foreach ($media['seasons'] as $index => $season): ?>
-                    <button id="season-tab-<?= e((string) $season['number']) ?>" type="button" role="tab" aria-selected="<?= $index === 0 ? 'true' : 'false' ?>" aria-controls="season-panel-<?= e((string) $season['number']) ?>" data-season-select="<?= e((string) $season['number']) ?>" disabled><?= e($season['label']) ?></button>
+                <?php foreach ($media['seasons'] as $season): ?>
+                    <button id="season-tab-<?= e((string) $season['number']) ?>" type="button" role="tab" aria-selected="<?= $season['number'] === $progress['initialSeason'] ? 'true' : 'false' ?>" aria-controls="season-panel-<?= e((string) $season['number']) ?>" data-season-select="<?= e((string) $season['number']) ?>" disabled><?= e($season['label']) ?></button>
                 <?php endforeach; ?>
             </div>
             <div class="media-season-panels">
-                <?php foreach ($media['seasons'] as $index => $season): ?>
+                <?php foreach ($media['seasons'] as $season): ?>
                     <section class="media-season-panel" id="season-panel-<?= e((string) $season['number']) ?>" role="tabpanel" aria-labelledby="season-tab-<?= e((string) $season['number']) ?>" data-season-panel="<?= e((string) $season['number']) ?>">
                         <div class="media-season-panel__heading">
                             <h3><?= e($season['label']) ?></h3>
@@ -101,7 +79,7 @@ $progress = $eligibleEpisodes > 0 ? (int) round($watchedEpisodes / $eligibleEpis
                         </div>
                         <div class="media-episode-list">
                             <?php foreach ($season['episodes'] as $episode): ?>
-                                <?php $isNext = $episode['id'] === $nextEpisodeId; require __DIR__ . '/../../components/prototype/media-episode-card.php'; ?>
+                                <?php $isNext = $episode['id'] === $nextEpisodeId; $seasonNumber = $season['number']; require __DIR__ . '/../../components/prototype/media-episode-card.php'; ?>
                             <?php endforeach; ?>
                         </div>
                     </section>
@@ -109,4 +87,10 @@ $progress = $eligibleEpisodes > 0 ? (int) round($watchedEpisodes / $eligibleEpis
             </div>
         </section>
     <?php endif; ?>
+
+    <section class="media-detail__synopsis" aria-labelledby="media-synopsis-heading">
+        <p>Sinopse</p>
+        <h2 id="media-synopsis-heading">Sobre <?= e($media['title']) ?></h2>
+        <p><?= e($media['synopsis']) ?></p>
+    </section>
 </article>

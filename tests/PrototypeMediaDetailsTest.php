@@ -91,7 +91,12 @@ final class PrototypeMediaDetailsTest extends TestCase
         self::assertStringContainsString('data-season-progress', $body);
         self::assertStringContainsString('data-detail-episode-toggle', $body);
         self::assertStringContainsString('is-next', $body);
-        self::assertStringContainsString('Ver detalhes do episódio', $body);
+        self::assertStringContainsString('data-initial-season="2"', $body);
+        self::assertStringContainsString('id="season-tab-2" type="button" role="tab" aria-selected="true"', $body);
+        self::assertStringContainsString('Próximo: Temporada 2 · Episódio 5 — A cidade que dorme.', $body);
+        self::assertStringContainsString('media-episode-card__image', $body);
+        self::assertStringNotContainsString('Ver detalhes do episódio', $body);
+        self::assertStringNotContainsString('href="#orbita-nove-', $body);
     }
 
     public function testScenarioInitialStatesAndMissingImageFallbackAreRendered(): void

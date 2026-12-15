@@ -32,7 +32,7 @@ final class MediaDetailsFixtures
             foreach ($season['episodes'] as &$episode) {
                 if ($scenario === 'novo') {
                     $episode['watched'] = false;
-                } elseif ($scenario === 'em-dia' && $episode['availability'] === 'available') {
+                } elseif ($scenario === 'em-dia' && $media['inCollection'] && $episode['availability'] === 'available') {
                     $episode['watched'] = true;
                 }
             }
@@ -40,11 +40,57 @@ final class MediaDetailsFixtures
         }
         unset($season);
 
-        if ($scenario === 'em-dia' && $media['releaseState'] === 'released' && $media['type'] === 'Filme') {
-            $media['watched'] = true;
-        }
+        $media['progress'] = $this->episodeProgress($media['seasons']);
 
         return $media;
+    }
+
+    /** @param list<array<string, mixed>> $seasons @return array<string, int|string|null> */
+    private function episodeProgress(array $seasons): array
+    {
+        $eligible = 0;
+        $watched = 0;
+        $next = null;
+        $lastAvailableSeason = null;
+        $lastKnownSeason = null;
+
+        foreach ($seasons as $season) {
+            $lastKnownSeason = $season['number'];
+            foreach ($season['episodes'] as $episode) {
+                if ($episode['availability'] !== 'available') {
+                    continue;
+                }
+
+                $eligible++;
+                $lastAvailableSeason = $season['number'];
+                if ($episode['watched']) {
+                    $watched++;
+                } elseif ($next === null) {
+                    $next = [
+                        'id' => $episode['id'],
+                        'title' => $episode['title'],
+                        'season' => $season['number'],
+                        'episode' => $episode['number'],
+                    ];
+                }
+            }
+        }
+
+        $percent = $eligible > 0 ? (int) round($watched / $eligible * 100) : 0;
+        $afterWatched = $next === null ? $watched : $watched + 1;
+        $afterPercent = $eligible > 0 ? (int) round($afterWatched / $eligible * 100) : 0;
+
+        return [
+            'eligible' => $eligible,
+            'watched' => $watched,
+            'percent' => $percent,
+            'afterPercent' => $afterPercent,
+            'nextId' => $next['id'] ?? null,
+            'nextTitle' => $next['title'] ?? null,
+            'nextSeason' => $next['season'] ?? null,
+            'nextEpisode' => $next['episode'] ?? null,
+            'initialSeason' => $next['season'] ?? $lastAvailableSeason ?? $lastKnownSeason,
+        ];
     }
 
     /** @return array<string, array<string, mixed>> */
@@ -102,7 +148,7 @@ final class MediaDetailsFixtures
                 [
                     $this->season(1, [
                         $this->episode('sinal-de-inverno-t1e1', 1, 'Frequência baixa', '2025-08-14', '45 min', true),
-                        $this->episode('sinal-de-inverno-t1e2', 2, 'Ruído branco', '2025-08-21', '47 min', false),
+                        $this->episode('sinal-de-inverno-t1e2', 2, 'Ruído branco', '2026-12-14', '47 min', false),
                     ]),
                     $this->season(2, [
                         $this->episode('sinal-de-inverno-t2e1', 1, 'Título não divulgado', null, 'Duração a confirmar', false, 'unknown'),
