@@ -51,4 +51,4 @@ As ações se perdem ao recarregar ou trocar de cenário. Rotas individuais de e
 
 ## Homologação e refinamento
 
-A implementação original da JZL-04 recebeu homologação manual do usuário. A revisão técnica posterior do Host solicitou os refinamentos de consistência, acessibilidade e apresentação documentados na JZL-04.1; a revalidação manual incremental desses ajustes permanece pendente.
+A implementação original da JZL-04 recebeu homologação manual do usuário. A revisão técnica posterior do Host solicitou os refinamentos de consistência, acessibilidade e apresentação documentados na JZL-04.1; o Host confirmou a CI e revisou o SHA `458960ef0c52256227b7dbe8d0d4ae2074388b33`, e o usuário aprovou os refinamentos em 2026-12-15. O Host não reexecutou testes locais. Dois refinamentos não bloqueantes ficam para JZL-05: verificar e corrigir a sobreposição do caractere de fallback no pôster carregado e usar singular quando a temporada possui apenas 1 episódio.

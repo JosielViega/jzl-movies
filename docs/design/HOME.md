@@ -53,4 +53,4 @@ O padrão de seção reutilizável, a renderização condicional e a densidade d
 
 ## Homologação e refinamentos
 
-Home contextual aprovada pelo usuário em 2026-12-14, com capturas mobile dos três cenários. O Host confirmou a CI e revisou a implementação `9a0da5da5f23cbb7421640ca864bd36cd5c58d84`. A JZL-03 implementa os refinamentos não bloqueantes registrados nessa revisão; a nova navegação e seus ajustes foram homologados pelo usuário em 2026-12-14, conforme aprovação do roteiro manual da JZL-03. A JZL-04.1 apenas alinha os cards de acompanhamento às fixtures de detalhes; sua revalidação incremental permanece pendente.
+Home contextual aprovada pelo usuário em 2026-12-14, com capturas mobile dos três cenários. O Host confirmou a CI e revisou a implementação `9a0da5da5f23cbb7421640ca864bd36cd5c58d84`. A JZL-03 implementa os refinamentos não bloqueantes registrados nessa revisão; a nova navegação e seus ajustes foram homologados pelo usuário em 2026-12-14, conforme aprovação do roteiro manual da JZL-03. A JZL-04.1 apenas alinha os cards de acompanhamento às fixtures de detalhes; os refinamentos foram aprovados pelo usuário em 2026-12-15.
