@@ -76,6 +76,7 @@ require __DIR__ . '/../components/prototype/poster-section.php';
                 <?php require __DIR__ . '/../components/prototype/release-card.php'; ?>
             <?php endforeach; ?>
         </div>
+        <?php if (($releaseMoreCount ?? 0) > 0): ?><a class="prototype-section__more" href="<?= e($releaseMoreUrl) ?>">Ver mais <?= e((string) $releaseMoreCount) ?> em Lançamentos</a><?php endif; ?>
     </section>
 <?php endif; ?>
 

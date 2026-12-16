@@ -11,17 +11,20 @@ final class HomeFixtures
 
     private readonly MediaDetailsFixtures $mediaFixtures;
     private readonly LibraryFixtures $libraryFixtures;
+    private readonly ReleaseFixtures $releaseFixtures;
 
-    public function __construct(?MediaDetailsFixtures $mediaFixtures = null, ?LibraryFixtures $libraryFixtures = null)
+    public function __construct(?MediaDetailsFixtures $mediaFixtures = null, ?LibraryFixtures $libraryFixtures = null, ?ReleaseFixtures $releaseFixtures = null)
     {
         $this->mediaFixtures = $mediaFixtures ?? new MediaDetailsFixtures();
         $this->libraryFixtures = $libraryFixtures ?? new LibraryFixtures($this->mediaFixtures);
+        $this->releaseFixtures = $releaseFixtures ?? new ReleaseFixtures($this->mediaFixtures);
     }
 
     /** @return array<string, mixed> */
     public function forScenario(string $scenario): array
     {
         $watching = $scenario === 'ativo' ? $this->watching($scenario) : [];
+        $future = $this->releaseFixtures->homeFuture($scenario);
         $editorial = [
             'trending' => $this->trending(),
             'explore' => $this->explore(),
@@ -34,6 +37,7 @@ final class HomeFixtures
                 'watchingMoreCount' => 0,
                 'watchlist' => [],
                 'releases' => [],
+                'releaseMoreCount' => 0,
                 'recent' => [],
             ],
             'em-dia' => [
@@ -41,16 +45,18 @@ final class HomeFixtures
                 'watching' => [],
                 'watchingMoreCount' => 0,
                 'watchlist' => $this->watchlist($scenario),
-                'releases' => $this->releases($scenario),
-                'recent' => [],
+                'releases' => $future['items'],
+                'releaseMoreCount' => $future['moreCount'],
+                'recent' => $this->releaseFixtures->homeRecent($scenario),
             ],
             default => [
                 ...$editorial,
                 'watching' => array_slice($watching, 0, 3),
                 'watchingMoreCount' => max(0, count($watching) - 3),
                 'watchlist' => $this->watchlist($scenario),
-                'releases' => $this->releases($scenario),
-                'recent' => $this->recent($scenario),
+                'releases' => $future['items'],
+                'releaseMoreCount' => $future['moreCount'],
+                'recent' => $this->releaseFixtures->homeRecent($scenario),
             ],
         };
     }
@@ -95,76 +101,6 @@ final class HomeFixtures
             ],
             $this->libraryFixtures->forScenario($scenario, 'quero-assistir', 'todos', 'atividade')['items'],
         );
-    }
-
-    /** @return list<array<string, null|string>> */
-    private function releases(string $scenario): array
-    {
-        $releases = [
-            [
-                'id' => 'mare-de-vidro',
-                'title' => 'Maré de Vidro',
-                'type' => 'Filme',
-                'detail' => 'Estreia',
-                'dateIso' => '2026-12-20',
-                'dateLabel' => '20 dez',
-                'image' => '/assets/images/prototype/mare-de-vidro.svg',
-            ],
-            [
-                'id' => 'sinal-de-inverno',
-                'title' => 'Sinal de Inverno',
-                'type' => 'Série',
-                'detail' => 'Temporada 2',
-                'dateIso' => '2026-12-22',
-                'dateLabel' => '22 dez',
-                'image' => '/assets/images/prototype/sinal-de-inverno.svg',
-            ],
-            [
-                'id' => 'orbita-nove',
-                'title' => 'Órbita Nove',
-                'type' => 'Série',
-                'detail' => 'T2 · Episódio 6',
-                'dateIso' => '2026-12-24',
-                'dateLabel' => '24 dez',
-                'image' => null,
-            ],
-        ];
-
-        return array_values(array_filter(
-            $releases,
-            fn (array $release): bool => (bool) $this->mediaFixtures->forId($release['id'], $scenario)['inCollection'],
-        ));
-    }
-
-    /** @return list<array<string, null|string>> */
-    private function recent(string $scenario): array
-    {
-        $recent = [
-            [
-                'id' => 'kintsugi-sete',
-                'title' => 'Kintsugi 7',
-                'type' => 'Anime',
-                'year' => '2026',
-                'image' => '/assets/images/prototype/kintsugi-sete.svg',
-                'context' => 'Disponível desde 16 dez',
-                'contextDate' => '2026-12-16',
-            ],
-            [
-                'id' => 'sinal-de-inverno',
-                'title' => 'Sinal de Inverno',
-                'type' => 'Série',
-                'year' => '2025',
-                'image' => '/assets/images/prototype/sinal-de-inverno.svg',
-                'context' => 'Disponível desde 14 dez',
-                'contextDate' => '2026-12-14',
-            ],
-        ];
-
-        return array_values(array_filter($recent, function (array $item) use ($scenario): bool {
-            $media = $this->mediaFixtures->forId($item['id'], $scenario);
-
-            return $media['inCollection'] && $media['progress']['nextId'] !== null;
-        }));
     }
 
     /** @return list<array<string, null|string>> */

@@ -8,8 +8,10 @@ use App\Core\Request;
 use App\Core\Response;
 use App\Core\View;
 use App\Prototype\HomeFixtures;
+use App\Prototype\DiscoveryFixtures;
 use App\Prototype\LibraryFixtures;
 use App\Prototype\MediaDetailsFixtures;
+use App\Prototype\ReleaseFixtures;
 
 final class PrototypeController
 {
@@ -61,6 +63,8 @@ final class PrototypeController
     private readonly HomeFixtures $fixtures;
     private readonly LibraryFixtures $libraryFixtures;
     private readonly MediaDetailsFixtures $mediaFixtures;
+    private readonly DiscoveryFixtures $discoveryFixtures;
+    private readonly ReleaseFixtures $releaseFixtures;
 
     public function __construct(
         private readonly Request $request,
@@ -68,10 +72,14 @@ final class PrototypeController
         ?HomeFixtures $fixtures = null,
         ?MediaDetailsFixtures $mediaFixtures = null,
         ?LibraryFixtures $libraryFixtures = null,
+        ?DiscoveryFixtures $discoveryFixtures = null,
+        ?ReleaseFixtures $releaseFixtures = null,
     ) {
         $this->mediaFixtures = $mediaFixtures ?? new MediaDetailsFixtures();
         $this->libraryFixtures = $libraryFixtures ?? new LibraryFixtures($this->mediaFixtures);
-        $this->fixtures = $fixtures ?? new HomeFixtures($this->mediaFixtures, $this->libraryFixtures);
+        $this->discoveryFixtures = $discoveryFixtures ?? new DiscoveryFixtures($this->mediaFixtures);
+        $this->releaseFixtures = $releaseFixtures ?? new ReleaseFixtures($this->mediaFixtures);
+        $this->fixtures = $fixtures ?? new HomeFixtures($this->mediaFixtures, $this->libraryFixtures, $this->releaseFixtures);
     }
 
     public function index(): Response
@@ -172,6 +180,46 @@ final class PrototypeController
             $library['clearTypeUrl'] = $this->libraryUrl($scenario, $category, 'todos', $order);
             $pageData['library'] = $library;
             $footerQuery = ['categoria' => $category, 'tipo' => $type, 'ordem' => $order];
+        } elseif ($pageKey === 'explore') {
+            $discovery = $this->discoveryFixtures->search(
+                $scenario,
+                $this->request->query('q'),
+                $this->request->query('tipo'),
+                $this->request->query('genero'),
+                $this->request->query('ano'),
+                $this->request->query('ordem'),
+            );
+            foreach ($discovery['results'] as &$item) {
+                $item['href'] = $this->scenarioUrl('/prototipo/titulo/' . $item['id'], $scenario);
+            }
+            unset($item);
+            foreach ($discovery['sections'] as &$section) {
+                foreach ($section['items'] as &$item) {
+                    $item['href'] = $this->scenarioUrl('/prototipo/titulo/' . $item['id'], $scenario);
+                }
+                unset($item);
+            }
+            unset($section);
+            $discovery['clearUrl'] = $this->scenarioUrl('/prototipo/explorar', $scenario);
+            $pageData['discovery'] = $discovery;
+            $footerQuery = ['q' => $discovery['query'], 'tipo' => $discovery['type'], 'genero' => $discovery['genre'], 'ano' => $discovery['year'], 'ordem' => $discovery['order']];
+        } elseif ($pageKey === 'releases') {
+            $type = $this->resolveLibraryValue($this->request->query('tipo'), ReleaseFixtures::TYPES, 'todos');
+            $releasesPage = $this->releaseFixtures->forScenario($scenario, $type);
+            foreach ($releasesPage['groups'] as &$group) {
+                foreach ($group['items'] as &$item) {
+                    $item['href'] = $this->scenarioUrl('/prototipo/titulo/' . $item['mediaId'], $scenario);
+                }
+                unset($item);
+            }
+            unset($group);
+            $releasesPage['typeLinks'] = [];
+            foreach (ReleaseFixtures::TYPES as $value => $label) {
+                $releasesPage['typeLinks'][$value] = '/prototipo/lancamentos?' . http_build_query(['cenario' => $scenario, 'tipo' => $value], '', '&', PHP_QUERY_RFC3986);
+            }
+            $releasesPage['clearTypeUrl'] = $releasesPage['typeLinks']['todos'];
+            $pageData['releasesPage'] = $releasesPage;
+            $footerQuery = ['tipo' => $type];
         }
 
         return Response::html($this->view->render($page['view'], [
@@ -190,6 +238,7 @@ final class PrototypeController
             'referenceDate' => HomeFixtures::REFERENCE_DATE,
             'referenceDateLabel' => HomeFixtures::REFERENCE_DATE_LABEL,
             'libraryWatchingUrl' => $this->libraryUrl($scenario, 'assistindo', 'todos', 'atividade'),
+            'releaseMoreUrl' => $this->scenarioUrl('/prototipo/lancamentos', $scenario),
             'footerQuery' => $footerQuery,
             ...$pageData,
         ], 'layouts/prototype'));

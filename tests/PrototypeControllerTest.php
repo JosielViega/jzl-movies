@@ -93,7 +93,7 @@ final class PrototypeControllerTest extends TestCase
         self::assertStringContainsString('/assets/js/prototype.js', $body);
         self::assertStringContainsString('role="progressbar"', $body);
         self::assertStringContainsString('data-watch-toggle aria-pressed="false" disabled', $body);
-        self::assertStringContainsString('prototype-release-card__art is-missing', $body);
+        self::assertStringContainsString('Ver mais 1 em Lançamentos', $body);
         self::assertStringContainsString('prototype-poster-card__art is-missing', $body);
         self::assertStringNotContainsString('src=""', $body);
         self::assertStringContainsString('aria-live="polite"', $body);

@@ -3,11 +3,11 @@
 ## Estado estruturado
 
 <!-- project-state:start -->
-current_stage=JZL-05
+current_stage=JZL-06.1
 status=APPROVED
 base_branch=main
-work_branch=feat/jzl-05-library
-last_reviewed_implementation_sha=fbb61b7fa5f30e2a42c322d6e0b00f6ba7347317
+work_branch=feat/jzl-06-discovery-releases
+last_reviewed_implementation_sha=c6cab550e28b75cf008f550fcf67fb9071429730
 manual_validation=APPROVED_BY_USER
 <!-- project-state:end -->
 
@@ -26,5 +26,11 @@ manual_validation=APPROVED_BY_USER
 - CI [49556146109](https://github.com/JosielViega/jzl-movies/actions/runs/49556146109) aprovada em PHP 8.2 Windows/Linux: 215 testes, 1325/1332 assertions e 3/0 skips respectivamente; 65 arquivos de produção, zero não classificados/conflitos e mirror íntegro de 160 arquivos.
 - Usuário confirmou a aprovação da revisão manual em 2026-12-15. O Host revisou código, logs da CI e captura mobile, sem reexecutar testes locais; a verificação automatizada do JavaScript é estrutural, não substitui a homologação de interações.
 - Refinamentos estéticos não bloqueantes para avaliação na JZL-08: reduzir rótulos repetidos de categoria nos pôsteres, compactar ordenação e suavizar barra horizontal das categorias.
-- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo: integrar a branch após os gates e delimitar JZL-06 (Explorar e lançamentos).
+- JZL-05 e JZL-05.1 integradas pelo PR #5 no SHA-base `413085db2e9516be616b0bd0d46889766814407a`; CI pós-merge [49791471919](https://github.com/JosielViega/jzl-movies/actions/runs/49791471919) aprovada antes do início desta tarefa.
+- JZL-06 implementa Explorar com busca/filtros sobre as 12 fixtures e Lançamentos pessoais derivados da mesma fonte estruturada usada pela Home. A implementação original foi revisada pelo Host e refinada na JZL-06.1.
+- O Host confirmou a CI Windows/Linux [49799558882](https://github.com/JosielViega/jzl-movies/actions/runs/49799558882) da JZL-06 no SHA `c0a144b549efdff4c852c816b7bd5e3ae496ba8f` e solicitou a JZL-06.1 para alinhar a grade e os tokens visuais, a ordenação isolada e as projeções temporais de filmes, temporadas e episódios.
+- JZL-06.1 aprovada tecnicamente pelo Host no SHA `c6cab550e28b75cf008f550fcf67fb9071429730`: 23 arquivos no delta e 28 no escopo acumulado, contrato JZL-06 preservado, grade compartilhada, tokens corrigidos, projeções temporais e contagens consistentes.
+- CI [49811243696](https://github.com/JosielViega/jzl-movies/actions/runs/49811243696) aprovada em PHP 8.2 Windows/Linux: 235 testes, 1444/1451 assertions e 3/0 skips respectivamente; 67 arquivos de produção, zero não classificados/conflitos e mirror íntegro de 162 arquivos.
+- Usuário confirmou homologação manual em 2026-12-16. O Host revisou código e logs da CI, sem reexecutar testes locais ou visualizar capturas refinadas.
+- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo: integrar a branch após os gates e delimitar JZL-07 (Perfil e histórico).
 - Nome comercial, marca definitiva, estados funcionais da coleção, MVP detalhado e arquitetura de domínio continuam pendentes. Contratos HD-* são referências históricas inativas.

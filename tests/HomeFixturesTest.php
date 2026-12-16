@@ -6,6 +6,7 @@ namespace Tests;
 
 use App\Prototype\HomeFixtures;
 use App\Prototype\MediaDetailsFixtures;
+use App\Prototype\ReleaseFixtures;
 use PHPUnit\Framework\TestCase;
 
 final class HomeFixturesTest extends TestCase
@@ -33,7 +34,8 @@ final class HomeFixturesTest extends TestCase
 
         self::assertContains('Estreia', array_column($releases, 'detail'));
         self::assertContains('Temporada 2', array_column($releases, 'detail'));
-        self::assertContains('T2 · Episódio 6', array_column($releases, 'detail'));
+        self::assertContains('T1 · Episódio 3', array_column($releases, 'detail'));
+        self::assertSame(1, $this->fixtures->forScenario('ativo')['releaseMoreCount']);
     }
 
     public function testRecentAvailabilityIsNotFutureAndUsesCurrentFixtures(): void
@@ -118,5 +120,13 @@ final class HomeFixturesTest extends TestCase
         $explore = array_column($data['explore'], 'title');
 
         self::assertSame([], array_values(array_intersect($trending, $explore)));
+    }
+
+    public function testUpToDateHomeStillProjectsRecentUnwatchedMovies(): void
+    {
+        $movie = ['id'=>'recent-film','title'=>'Recent Film','type'=>'Filme','year'=>'2026','image'=>null,'inCollection'=>true,'watched'=>false,'releaseState'=>'released','releaseDateIso'=>'2026-12-17','seasons'=>[]];
+        $fixtures = new HomeFixtures(releaseFixtures: new ReleaseFixtures(null, [$movie]));
+
+        self::assertSame(['recent-film'], array_column($fixtures->forScenario('em-dia')['recent'], 'id'));
     }
 }

@@ -139,7 +139,7 @@ final class MediaDetailsFixtures
                 'mare-de-vidro', 'Maré de Vidro', '2026', ['Drama', 'Fantasia'],
                 '/assets/images/prototype/mare-de-vidro.svg',
                 'Uma restauradora atravessa uma costa cristalizada em busca das memórias que o mar devolveu.',
-                'future', 'Estreia em 20 de dezembro de 2026', 'Duração a confirmar', true, false,
+                'future', 'Estreia em 20 de dezembro de 2026', 'Duração a confirmar', true, false, '2026-12-20',
             ),
             'sinal-de-inverno' => $this->episodic(
                 'sinal-de-inverno', 'Sinal de Inverno', 'Série', '2025',
@@ -152,7 +152,7 @@ final class MediaDetailsFixtures
                     ]),
                     $this->season(2, [
                         $this->episode('sinal-de-inverno-t2e1', 1, 'Título não divulgado', null, 'Duração a confirmar', false, 'unknown'),
-                    ], 'Temporada 2 · estreia em 22 de dezembro de 2026'),
+                    ], 'Temporada 2 · estreia em 22 de dezembro de 2026', '2026-12-22'),
                 ],
             ),
             'kintsugi-sete' => $this->episodic(
@@ -169,12 +169,12 @@ final class MediaDetailsFixtures
                 'depois-do-sol', 'Depois do Sol', '2024', ['Drama'],
                 '/assets/images/prototype/depois-do-sol.svg',
                 'Dois irmãos voltam à cidade natal para encerrar um cinema e encontram uma última sessão preparada para eles.',
-                'released', 'Disponível desde 18 de julho de 2024', '1h 47min', true, false,
+                'released', 'Disponível desde 18 de julho de 2024', '1h 47min', true, false, '2024-07-18',
             ),
             'ultimo-fotograma' => $this->movie(
                 'ultimo-fotograma', 'Último Fotograma', '2023', ['Drama', 'Mistério'], null,
                 'Uma montadora encontra, no último rolo de um cinema fechado, a cena que faltava à história de sua família.',
-                'released', 'Disponível desde 12 de maio de 2023', '1h 39min', true, true,
+                'released', 'Disponível desde 12 de maio de 2023', '1h 39min', true, true, '2023-05-12',
             ),
             'farol-de-nevoa' => $this->episodic(
                 'farol-de-nevoa', 'Farol de Névoa', 'Série', '2027',
@@ -241,6 +241,7 @@ final class MediaDetailsFixtures
         string $duration,
         bool $inCollection,
         bool $watched,
+        ?string $releaseDateIso = null,
     ): array {
         return [
             'id' => $id,
@@ -251,6 +252,7 @@ final class MediaDetailsFixtures
             'genres' => $genres,
             'releaseState' => $releaseState,
             'releaseLabel' => $releaseLabel,
+            'releaseDateIso' => $releaseDateIso,
             'image' => $image,
             'backdrop' => $image,
             'synopsis' => $synopsis,
@@ -293,12 +295,13 @@ final class MediaDetailsFixtures
     }
 
     /** @param list<array<string, mixed>> $episodes @return array<string, mixed> */
-    private function season(int $number, array $episodes, ?string $note = null): array
+    private function season(int $number, array $episodes, ?string $note = null, ?string $releaseDateIso = null): array
     {
         return [
             'number' => $number,
             'label' => 'Temporada ' . $number,
             'note' => $note,
+            'releaseDateIso' => $releaseDateIso,
             'episodes' => $episodes,
         ];
     }

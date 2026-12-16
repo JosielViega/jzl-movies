@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "task_id": "JZL-06",
+  "branch": "feat/jzl-06-discovery-releases",
+  "base_commit": "413085db2e9516be616b0bd0d46889766814407a",
+  "allowed_paths": [
+    "app/Controllers/PrototypeController.php", "app/Prototype/HomeFixtures.php", "app/Prototype/MediaDetailsFixtures.php",
+    "app/Prototype/DiscoveryFixtures.php", "app/Prototype/ReleaseFixtures.php", "resources/views/layouts/prototype.php",
+    "resources/views/pages/prototype.php", "resources/views/pages/prototype/explore.php", "resources/views/pages/prototype/releases.php",
+    "resources/views/components/prototype/", "public/assets/css/prototype.css", "public/assets/js/prototype.js",
+    "tests/HomeFixturesTest.php", "tests/MediaDetailsFixturesTest.php", "tests/PrototypeControllerTest.php", "tests/PrototypeNavigationTest.php",
+    "tests/PrototypeMediaDetailsTest.php", "tests/DiscoveryFixturesTest.php", "tests/ReleaseFixturesTest.php", "tests/PrototypeDiscoveryTest.php",
+    "tests/PrototypeReleasesTest.php", "docs/design/DISCOVERY.md", "docs/design/RELEASES.md", "docs/design/HOME.md",
+    "docs/design/MEDIA_DETAILS.md", "docs/design/NAVIGATION.md", "docs/design/VISUAL_FOUNDATION.md", "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md", "docs/project/CODEBASE_MAP.md", "docs/project/DECISIONS.md", "docs/PLANO_DE_ESTUDO_E_REVISAO.md",
+    "docs/workflow/tasks/JZL-06.json", "CHANGELOG.md"
+  ],
+  "required_changes": ["app/Controllers/PrototypeController.php", "app/Prototype/HomeFixtures.php", "resources/views/pages/prototype/explore.php", "resources/views/pages/prototype/releases.php", "docs/project/PROJECT_STATE.md", "docs/project/ROADMAP.md"],
+  "required_files": ["docs/workflow/tasks/JZL-06.json", "docs/design/DISCOVERY.md", "docs/design/RELEASES.md", "app/Prototype/DiscoveryFixtures.php", "app/Prototype/ReleaseFixtures.php", "tests/DiscoveryFixturesTest.php", "tests/ReleaseFixturesTest.php", "tests/PrototypeDiscoveryTest.php", "tests/PrototypeReleasesTest.php"],
+  "required_production_files": ["app/Prototype/DiscoveryFixtures.php", "app/Prototype/ReleaseFixtures.php", "app/Controllers/PrototypeController.php", "resources/views/pages/prototype/explore.php", "resources/views/pages/prototype/releases.php", "public/assets/css/prototype.css"],
+  "checks": {"documentation": true, "deploy_audit": true, "deploy_verify": true}
+}

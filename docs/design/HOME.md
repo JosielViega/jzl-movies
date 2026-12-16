@@ -23,7 +23,7 @@ O parâmetro GET `cenario` aceita somente `ativo`, `novo` e `em-dia`. Ausência,
 
 - `ativo`: coleção preenchida, episódios pendentes, lançamentos pessoais e disponibilidades recentes.
 - `novo`: não renderiza coleção, episódios ou lançamentos pessoais; apresenta um convite curto e prioriza Em alta e Explorar.
-- `em-dia`: substitui a lista de episódios por uma indicação compacta de estado, preserva a coleção e os lançamentos futuros e omite disponibilidades recentes para não sugerir episódios pendentes.
+- `em-dia`: substitui a lista de episódios por uma indicação compacta de estado e preserva coleção, futuros e disponibilidades recentes derivadas dos dados. Episódios disponíveis ficam assistidos, mas filmes recentes não assistidos continuam elegíveis.
 
 O seletor “Controle de demonstração” envia um formulário GET para a página atual e funciona sem JavaScript, sessão ou armazenamento adicional. Links internos preservam o cenário validado; o convite do usuário novo direciona para `/prototipo/explorar`.
 
@@ -39,7 +39,7 @@ Seções vazias são omitidas individualmente na Home. A ausência conhecida de 
 
 ## Referência temporal
 
-As fixtures usam explicitamente **18 de dezembro de 2026** (`2026-12-18`) como data fictícia de referência. Lançamentos futuros usam 20, 22 e 24 de dezembro e estão em ordem crescente. Disponibilidades recentes usam 16 e 14 de dezembro e não representam dados em tempo real.
+As fixtures usam explicitamente **18 de dezembro de 2026** (`2026-12-18`) como data fictícia de referência. Desde a JZL-06, futuros e recentes são projeções de `ReleaseFixtures`: a Home mostra os três primeiros futuros (20, 22 e 23 de dezembro), liga para o excedente e deduplica mídia nos recentes. Esses dados não representam informação em tempo real.
 
 ## Reaproveitamento
 

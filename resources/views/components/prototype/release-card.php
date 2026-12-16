@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-/** @var array{id:string,title:string,type:string,detail:string,dateIso:string,dateLabel:string,image:?string,href:string} $release */
+/** @var array<string,mixed> $release */
 $initial = mb_strtoupper(mb_substr($release['title'], 0, 1));
 ?>
 <article class="prototype-release-card">
@@ -15,6 +15,10 @@ $initial = mb_strtoupper(mb_substr($release['title'], 0, 1));
     <div class="prototype-release-card__copy">
         <p><?= e($release['type']) ?> <span aria-hidden="true">·</span> <?= e($release['detail']) ?></p>
         <h3><a href="<?= e($release['href']) ?>"><?= e($release['title']) ?></a></h3>
-        <time datetime="<?= e($release['dateIso']) ?>"><?= e($release['dateLabel']) ?></time>
+        <?php if ($release['dateIso'] !== null && $release['dateLabel'] !== null): ?>
+            <time datetime="<?= e($release['dateIso']) ?>"><?= e($release['dateLabel']) ?></time>
+        <?php else: ?>
+            <span class="prototype-release-card__status"><?= e($release['statusLabel'] ?? 'Data a confirmar') ?></span>
+        <?php endif; ?>
     </div>
 </article>
