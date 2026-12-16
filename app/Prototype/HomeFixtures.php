@@ -10,15 +10,18 @@ final class HomeFixtures
     public const REFERENCE_DATE_LABEL = '18 de dezembro de 2026';
 
     private readonly MediaDetailsFixtures $mediaFixtures;
+    private readonly LibraryFixtures $libraryFixtures;
 
-    public function __construct(?MediaDetailsFixtures $mediaFixtures = null)
+    public function __construct(?MediaDetailsFixtures $mediaFixtures = null, ?LibraryFixtures $libraryFixtures = null)
     {
         $this->mediaFixtures = $mediaFixtures ?? new MediaDetailsFixtures();
+        $this->libraryFixtures = $libraryFixtures ?? new LibraryFixtures($this->mediaFixtures);
     }
 
     /** @return array<string, mixed> */
     public function forScenario(string $scenario): array
     {
+        $watching = $scenario === 'ativo' ? $this->watching($scenario) : [];
         $editorial = [
             'trending' => $this->trending(),
             'explore' => $this->explore(),
@@ -28,6 +31,7 @@ final class HomeFixtures
             'novo' => [
                 ...$editorial,
                 'watching' => [],
+                'watchingMoreCount' => 0,
                 'watchlist' => [],
                 'releases' => [],
                 'recent' => [],
@@ -35,45 +39,43 @@ final class HomeFixtures
             'em-dia' => [
                 ...$editorial,
                 'watching' => [],
-                'watchlist' => $this->watchlist(),
-                'releases' => $this->releases(),
+                'watchingMoreCount' => 0,
+                'watchlist' => $this->watchlist($scenario),
+                'releases' => $this->releases($scenario),
                 'recent' => [],
             ],
             default => [
                 ...$editorial,
-                'watching' => $this->watching(),
-                'watchlist' => $this->watchlist(),
-                'releases' => $this->releases(),
-                'recent' => $this->recent(),
+                'watching' => array_slice($watching, 0, 3),
+                'watchingMoreCount' => max(0, count($watching) - 3),
+                'watchlist' => $this->watchlist($scenario),
+                'releases' => $this->releases($scenario),
+                'recent' => $this->recent($scenario),
             ],
         };
     }
 
     /** @return list<array<string, int|string>> */
-    private function watching(): array
+    private function watching(string $scenario): array
     {
-        $images = [
-            'orbita-nove' => '/assets/images/prototype/orbita-nove-backdrop.svg',
-            'jardim-neon' => '/assets/images/prototype/jardim-neon-backdrop.svg',
-            'atlas-vermelho' => '/assets/images/prototype/atlas-vermelho-backdrop.svg',
-        ];
         $watching = [];
+        $items = $this->libraryFixtures->forScenario($scenario, 'assistindo', 'todos', 'atividade')['items'];
 
-        foreach ($images as $id => $image) {
-            $media = $this->mediaFixtures->forId($id, 'ativo');
+        foreach ($items as $item) {
+            $media = $this->mediaFixtures->forId($item['id'], $scenario);
             $progress = $media['progress'];
             if ($progress['nextId'] === null) {
                 continue;
             }
 
             $watching[] = [
-                'id' => $id,
+                'id' => $media['id'],
                 'title' => $media['title'],
                 'episode' => sprintf('Temporada %d · Episódio %d', $progress['nextSeason'], $progress['nextEpisode']),
                 'next' => $progress['nextTitle'],
                 'progress' => $progress['percent'],
                 'nextProgress' => $progress['afterPercent'],
-                'image' => $image,
+                'image' => $media['backdrop'],
             ];
         }
 
@@ -81,20 +83,24 @@ final class HomeFixtures
     }
 
     /** @return list<array<string, null|string>> */
-    private function watchlist(): array
+    private function watchlist(string $scenario): array
     {
-        return [
-            ['id' => 'mare-de-vidro', 'title' => 'Maré de Vidro', 'type' => 'Filme', 'year' => '2026', 'image' => '/assets/images/prototype/mare-de-vidro.svg'],
-            ['id' => 'sinal-de-inverno', 'title' => 'Sinal de Inverno', 'type' => 'Série', 'year' => '2025', 'image' => '/assets/images/prototype/sinal-de-inverno.svg'],
-            ['id' => 'kintsugi-sete', 'title' => 'Kintsugi 7', 'type' => 'Anime', 'year' => '2026', 'image' => '/assets/images/prototype/kintsugi-sete.svg'],
-            ['id' => 'depois-do-sol', 'title' => 'Depois do Sol', 'type' => 'Filme', 'year' => '2024', 'image' => '/assets/images/prototype/depois-do-sol.svg'],
-        ];
+        return array_map(
+            static fn (array $item): array => [
+                'id' => $item['id'],
+                'title' => $item['title'],
+                'type' => $item['type'],
+                'year' => $item['year'],
+                'image' => $item['image'],
+            ],
+            $this->libraryFixtures->forScenario($scenario, 'quero-assistir', 'todos', 'atividade')['items'],
+        );
     }
 
     /** @return list<array<string, null|string>> */
-    private function releases(): array
+    private function releases(string $scenario): array
     {
-        return [
+        $releases = [
             [
                 'id' => 'mare-de-vidro',
                 'title' => 'Maré de Vidro',
@@ -123,12 +129,17 @@ final class HomeFixtures
                 'image' => null,
             ],
         ];
+
+        return array_values(array_filter(
+            $releases,
+            fn (array $release): bool => (bool) $this->mediaFixtures->forId($release['id'], $scenario)['inCollection'],
+        ));
     }
 
     /** @return list<array<string, null|string>> */
-    private function recent(): array
+    private function recent(string $scenario): array
     {
-        return [
+        $recent = [
             [
                 'id' => 'kintsugi-sete',
                 'title' => 'Kintsugi 7',
@@ -148,6 +159,12 @@ final class HomeFixtures
                 'contextDate' => '2026-12-14',
             ],
         ];
+
+        return array_values(array_filter($recent, function (array $item) use ($scenario): bool {
+            $media = $this->mediaFixtures->forId($item['id'], $scenario);
+
+            return $media['inCollection'] && $media['progress']['nextId'] !== null;
+        }));
     }
 
     /** @return list<array<string, null|string>> */

@@ -7,6 +7,8 @@ declare(strict_types=1);
 /** @var string $referenceDateLabel */
 /** @var array<string,string> $pageLinks */
 /** @var array<int,array{id:string,title:string,episode:string,next:string,progress:int,nextProgress:int,image:string}> $watching */
+/** @var int $watchingMoreCount */
+/** @var string $libraryWatchingUrl */
 /** @var array<int,array<string,?string>> $watchlist */
 /** @var array<int,array<string,?string>> $releases */
 /** @var array<int,array<string,?string>> $recent */
@@ -36,7 +38,7 @@ $isUpToDate = $scenario === 'em-dia';
         <?php
         $headingId = 'proximos-episodios-heading';
         $heading = 'Próximos episódios';
-        $description = count($watching) . ' séries em andamento';
+        $description = count($watching) . ' ' . (count($watching) === 1 ? 'série em andamento' : 'séries em andamento');
         require __DIR__ . '/../components/prototype/section-header.php';
         ?>
         <div class="prototype-episode-list" aria-label="Próximos episódios">
@@ -44,6 +46,9 @@ $isUpToDate = $scenario === 'em-dia';
                 <?php require __DIR__ . '/../components/prototype/episode-card.php'; ?>
             <?php endforeach; ?>
         </div>
+        <?php if ($watchingMoreCount > 0): ?>
+            <a class="prototype-section__more" href="<?= e($libraryWatchingUrl) ?>">Ver mais <?= e((string) $watchingMoreCount) ?> em Assistindo</a>
+        <?php endif; ?>
     </section>
 <?php endif; ?>
 

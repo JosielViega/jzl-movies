@@ -8,6 +8,7 @@ use App\Core\Request;
 use App\Core\Response;
 use App\Core\View;
 use App\Prototype\HomeFixtures;
+use App\Prototype\LibraryFixtures;
 use App\Prototype\MediaDetailsFixtures;
 
 final class PrototypeController
@@ -58,6 +59,7 @@ final class PrototypeController
     ];
 
     private readonly HomeFixtures $fixtures;
+    private readonly LibraryFixtures $libraryFixtures;
     private readonly MediaDetailsFixtures $mediaFixtures;
 
     public function __construct(
@@ -65,9 +67,11 @@ final class PrototypeController
         private readonly View $view,
         ?HomeFixtures $fixtures = null,
         ?MediaDetailsFixtures $mediaFixtures = null,
+        ?LibraryFixtures $libraryFixtures = null,
     ) {
         $this->mediaFixtures = $mediaFixtures ?? new MediaDetailsFixtures();
-        $this->fixtures = $fixtures ?? new HomeFixtures($this->mediaFixtures);
+        $this->libraryFixtures = $libraryFixtures ?? new LibraryFixtures($this->mediaFixtures);
+        $this->fixtures = $fixtures ?? new HomeFixtures($this->mediaFixtures, $this->libraryFixtures);
     }
 
     public function index(): Response
@@ -129,6 +133,8 @@ final class PrototypeController
             'referenceDate' => MediaDetailsFixtures::REFERENCE_DATE,
             'referenceDateLabel' => HomeFixtures::REFERENCE_DATE_LABEL,
             'media' => $media,
+            'libraryState' => $this->libraryFixtures->project($media),
+            'footerQuery' => [],
         ], 'layouts/prototype'));
     }
 
@@ -140,6 +146,32 @@ final class PrototypeController
 
         foreach (self::PAGES as $key => $destination) {
             $pageLinks[$key] = $this->scenarioUrl($destination['path'], $scenario);
+        }
+
+        $pageData = $this->withDetailLinks($this->fixtures->forScenario($scenario), $scenario);
+        $footerQuery = [];
+
+        if ($pageKey === 'library') {
+            $category = $this->resolveLibraryValue($this->request->query('categoria'), LibraryFixtures::CATEGORIES, 'quero-assistir');
+            $type = $this->resolveLibraryValue($this->request->query('tipo'), LibraryFixtures::TYPES, 'todos');
+            $order = $this->resolveLibraryValue($this->request->query('ordem'), LibraryFixtures::ORDERS, 'atividade');
+            $library = $this->libraryFixtures->forScenario($scenario, $category, $type, $order);
+            foreach ($library['items'] as &$item) {
+                $item['href'] = $this->scenarioUrl('/prototipo/titulo/' . $item['id'], $scenario);
+            }
+            unset($item);
+
+            $library['categoryLinks'] = [];
+            foreach (LibraryFixtures::CATEGORIES as $value => $label) {
+                $library['categoryLinks'][$value] = $this->libraryUrl($scenario, $value, $type, $order);
+            }
+            $library['typeLinks'] = [];
+            foreach (LibraryFixtures::TYPES as $value => $label) {
+                $library['typeLinks'][$value] = $this->libraryUrl($scenario, $category, $value, $order);
+            }
+            $library['clearTypeUrl'] = $this->libraryUrl($scenario, $category, 'todos', $order);
+            $pageData['library'] = $library;
+            $footerQuery = ['categoria' => $category, 'tipo' => $type, 'ordem' => $order];
         }
 
         return Response::html($this->view->render($page['view'], [
@@ -157,7 +189,9 @@ final class PrototypeController
             ],
             'referenceDate' => HomeFixtures::REFERENCE_DATE,
             'referenceDateLabel' => HomeFixtures::REFERENCE_DATE_LABEL,
-            ...$this->withDetailLinks($this->fixtures->forScenario($scenario), $scenario),
+            'libraryWatchingUrl' => $this->libraryUrl($scenario, 'assistindo', 'todos', 'atividade'),
+            'footerQuery' => $footerQuery,
+            ...$pageData,
         ], 'layouts/prototype'));
     }
 
@@ -183,6 +217,16 @@ final class PrototypeController
         return $path . '?cenario=' . rawurlencode($scenario);
     }
 
+    private function libraryUrl(string $scenario, string $category, string $type, string $order): string
+    {
+        return '/prototipo/minha-lista?' . http_build_query([
+            'cenario' => $scenario,
+            'categoria' => $category,
+            'tipo' => $type,
+            'ordem' => $order,
+        ], '', '&', PHP_QUERY_RFC3986);
+    }
+
     /** @param array<string, mixed> $data @return array<string, mixed> */
     private function withDetailLinks(array $data, string $scenario): array
     {
@@ -200,6 +244,16 @@ final class PrototypeController
     {
         if (!is_string($candidate) || !in_array($candidate, self::SCENARIOS, true)) {
             return 'ativo';
+        }
+
+        return $candidate;
+    }
+
+    /** @param array<string, string> $allowed */
+    private function resolveLibraryValue(mixed $candidate, array $allowed, string $default): string
+    {
+        if (!is_string($candidate) || !array_key_exists($candidate, $allowed)) {
+            return $default;
         }
 
         return $candidate;

@@ -38,7 +38,7 @@ final class PrototypeNavigationTest extends TestCase
         self::assertSame(200, $response->status());
         self::assertStringContainsString('<title>' . $documentTitle . '</title>', $body);
         self::assertStringContainsString('<h1>' . $heading . '</h1>', $body);
-        self::assertSame(2, substr_count($body, 'aria-current="page"'));
+        self::assertSame($path === '/prototipo/minha-lista' ? 3 : 2, substr_count($body, 'aria-current="page"'));
         self::assertSame(2, substr_count($body, 'href="' . $path . '?cenario=ativo" aria-current="page"'));
         self::assertStringContainsString('action="' . $path . '"', $body);
     }

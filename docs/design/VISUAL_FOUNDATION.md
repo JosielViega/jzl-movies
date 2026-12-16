@@ -34,6 +34,7 @@ Tipografia `system-ui` com fallbacks nativos, sem fontes externas. Pôsteres usa
 - cabeçalho de seção sem subtítulo decorativo;
 - card compacto de episódio com progresso e ação;
 - card de pôster com tipo, ano e fallback;
+- variação do card de pôster com categoria, progresso e estado para a grade da Minha Lista;
 - feedback temporário em região `aria-live`.
 
 Os cinco destinos são páginas reais do protótipo, renderizadas no servidor. A definição compartilhada alimenta sidebar e navegação inferior, com `aria-current="page"` calculado no servidor e cenário validado preservado nos links.
@@ -45,6 +46,8 @@ Os cinco destinos são páginas reais do protótipo, renderizadas no servidor. A
 - **900 px ou mais:** sidebar fixa, área principal independente e Grid de episódios que cria colunas somente quando cada card mantém largura útil para títulos legíveis.
 
 As trilhas usam `overflow-x: auto`, `overscroll-behavior-inline: contain`, scroll-snap localizado e barras discretas que preservam a indicação de continuidade. O documento bloqueia overflow horizontal global apenas no layout do protótipo.
+
+A Minha Lista usa grade própria em vez de trilha: duas colunas em 320 px, três entre 375 e 559 px e preenchimento progressivo em telas maiores. O mesmo contêiner de imagem esconde o fallback quando a imagem está válida e o restaura para ausência conhecida ou erro de carregamento.
 
 ## Interação demonstrativa
 

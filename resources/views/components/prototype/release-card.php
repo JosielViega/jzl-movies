@@ -6,7 +6,7 @@ declare(strict_types=1);
 $initial = mb_strtoupper(mb_substr($release['title'], 0, 1));
 ?>
 <article class="prototype-release-card">
-    <a class="prototype-release-card__art<?= $release['image'] === null ? ' is-missing' : '' ?>" href="<?= e($release['href']) ?>" aria-label="Ver detalhes de <?= e($release['title']) ?>" data-image-frame>
+    <a class="prototype-release-card__art<?= $release['image'] === null ? ' is-missing' : ' has-image' ?>" href="<?= e($release['href']) ?>" aria-label="Ver detalhes de <?= e($release['title']) ?>" data-image-frame>
         <span class="prototype-image-fallback" aria-hidden="true"><?= e($initial) ?></span>
         <?php if ($release['image'] !== null): ?>
             <img src="<?= e($release['image']) ?>" alt="Ilustração demonstrativa de <?= e($release['title']) ?>" loading="lazy" decoding="async" width="240" height="360" data-prototype-image>

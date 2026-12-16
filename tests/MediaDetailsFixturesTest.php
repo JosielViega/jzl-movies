@@ -22,7 +22,7 @@ final class MediaDetailsFixturesTest extends TestCase
         $ids = $this->fixtures->ids();
         $home = (new HomeFixtures())->forScenario('ativo');
 
-        self::assertCount(10, $ids);
+        self::assertCount(12, $ids);
         self::assertSame($ids, array_values(array_unique($ids)));
 
         foreach (['watching', 'watchlist', 'releases', 'recent', 'trending', 'explore'] as $collection) {
@@ -141,5 +141,17 @@ final class MediaDetailsFixturesTest extends TestCase
         self::assertContains('available', $states);
         self::assertContains('future', $states);
         self::assertContains('unknown', $states);
+    }
+
+    public function testFarolDeNevoaKeepsUnknownAvailabilityWithoutInventedRelease(): void
+    {
+        $media = $this->fixtures->forId('farol-de-nevoa', 'ativo');
+
+        self::assertSame('2027', $media['year']);
+        self::assertSame('unknown', $media['releaseState']);
+        self::assertSame('Disponibilidade não confirmada', $media['releaseLabel']);
+        self::assertSame([], $media['seasons']);
+        self::assertTrue($media['inCollection']);
+        self::assertNull($media['image']);
     }
 }

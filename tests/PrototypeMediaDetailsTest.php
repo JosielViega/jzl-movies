@@ -50,6 +50,7 @@ final class PrototypeMediaDetailsTest extends TestCase
         foreach ($pages as $page) {
             $combined .= $this->dispatch($page, 'ativo')->body();
         }
+        $combined .= $this->dispatch('/prototipo/minha-lista', 'ativo', ['categoria' => 'assistidos'])->body();
 
         foreach ((new MediaDetailsFixtures())->ids() as $id) {
             self::assertStringContainsString('/prototipo/titulo/' . $id . '?cenario=ativo', $combined, $id);
@@ -112,6 +113,38 @@ final class PrototypeMediaDetailsTest extends TestCase
         self::assertStringNotContainsString('src=""', $missing);
     }
 
+    public function testInitialLibraryCategoryMatchesTheSharedProjection(): void
+    {
+        $activeSeries = $this->dispatch('/prototipo/titulo/orbita-nove', 'ativo')->body();
+        $upToDateSeries = $this->dispatch('/prototipo/titulo/orbita-nove', 'em-dia')->body();
+        $completedSeries = $this->dispatch('/prototipo/titulo/atlas-vermelho', 'em-dia')->body();
+        $outsideCollection = $this->dispatch('/prototipo/titulo/cidade-suspensa', 'ativo')->body();
+        $newMovie = $this->dispatch('/prototipo/titulo/depois-do-sol', 'novo')->body();
+
+        self::assertStringContainsString('data-in-collection="true"', $activeSeries);
+        self::assertStringContainsString('Assistindo · 1 episódio pendente', $activeSeries);
+        self::assertStringContainsString('Assistindo · Em dia', $upToDateSeries);
+        self::assertStringContainsString('Assistidos · Concluído', $completedSeries);
+        self::assertStringContainsString('Fora da Minha Lista', $outsideCollection);
+        self::assertStringContainsString('data-in-collection="false"', $newMovie);
+        self::assertStringContainsString('data-movie-watched="false"', $newMovie);
+    }
+
+    public function testJavaScriptClassificationUsesTheSameLabelsAndPriorityAsPhp(): void
+    {
+        $script = (string) file_get_contents(dirname(__DIR__) . '/public/assets/js/prototype.js');
+        $unstartedPosition = strpos($script, "if (watched.length === 0)");
+        $completedPosition = strpos($script, "else if (isCompleted)");
+
+        self::assertNotFalse($unstartedPosition);
+        self::assertNotFalse($completedPosition);
+        self::assertLessThan($completedPosition, $unstartedPosition);
+        self::assertStringContainsString("Assistindo · Em dia", $script);
+        self::assertStringContainsString("Assistindo · Disponibilidade não confirmada", $script);
+        self::assertStringContainsString("Assistidos · Concluído", $script);
+        self::assertStringNotContainsString('Assistindo · 0 episódios pendentes', $script);
+    }
+
     public function testDetailsRemainLocalAndContainNoRatingsOrPersonalReviews(): void
     {
         foreach ((new MediaDetailsFixtures())->ids() as $id) {
@@ -125,10 +158,11 @@ final class PrototypeMediaDetailsTest extends TestCase
         }
     }
 
-    private function dispatch(string $path, mixed $scenario): Response
+    /** @param array<string,mixed> $query */
+    private function dispatch(string $path, mixed $scenario, array $query = []): Response
     {
         $request = new Request(
-            queryParams: ['cenario' => $scenario],
+            queryParams: ['cenario' => $scenario, ...$query],
             server: ['REQUEST_METHOD' => 'GET', 'REQUEST_URI' => $path],
         );
         $session = new Session(false);
