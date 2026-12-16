@@ -49,4 +49,17 @@ final class DiscoveryFixturesTest extends TestCase
         self::assertSame('todos', $data['year']);
         self::assertSame('titulo', $data['order']);
     }
+
+    public function testNonDefaultOrderAloneShowsTheWholeSortedCatalogue(): void
+    {
+        $data = (new DiscoveryFixtures())->search('ativo', '', 'todos', 'todos', 'todos', 'recentes');
+
+        self::assertFalse($data['isDiscovery']);
+        self::assertSame('Ano de lançamento — mais recentes', $data['orders']['recentes']);
+        self::assertCount(12, $data['results']);
+        $years = array_column($data['results'], 'year');
+        $sorted = $years;
+        rsort($sorted, SORT_STRING);
+        self::assertSame($sorted, $years);
+    }
 }

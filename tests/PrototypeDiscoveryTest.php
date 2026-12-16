@@ -16,6 +16,7 @@ final class PrototypeDiscoveryTest extends TestCase
         $body = $this->render(['cenario' => 'ativo']);
         self::assertStringContainsString('role="search"', $body);
         self::assertStringContainsString('Buscar por título', $body);
+        self::assertStringNotContainsString('Encontre sua próxima história.', $body);
         foreach (['Em alta', 'Filmes', 'Séries', 'Animes'] as $heading) {
             self::assertStringContainsString('>' . $heading . '</h2>', $body);
         }
@@ -36,6 +37,15 @@ final class PrototypeDiscoveryTest extends TestCase
         $body = $this->render(['cenario'=>'ativo','q'=>['<script>alert(1)</script>']]);
         self::assertStringContainsString('Use um texto válido para pesquisar.', $body);
         self::assertStringNotContainsString('alert(1)', $body);
+    }
+
+    public function testOrderAloneRendersTheFullCatalogueInTheSharedLibraryGrid(): void
+    {
+        $body = $this->render(['cenario'=>'ativo','ordem'=>'recentes']);
+        self::assertStringContainsString('12 resultados', $body);
+        self::assertStringContainsString('Ano de lançamento — mais recentes', $body);
+        self::assertStringContainsString('class="prototype-library-grid"', $body);
+        self::assertStringNotContainsString('class="prototype-poster-grid"', $body);
     }
 
     /** @param array<string,mixed> $query */

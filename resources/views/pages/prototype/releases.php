@@ -5,11 +5,7 @@ declare(strict_types=1);
 /** @var string $referenceDateLabel */
 /** @var array<string,mixed> $releasesPage */
 ?>
-<section class="prototype-page-intro" aria-labelledby="releases-heading">
-    <p>Agenda pessoal fictícia</p>
-    <h2 id="releases-heading">Lançamentos da sua coleção.</h2>
-    <span>Organizados a partir de <?= e($referenceDateLabel) ?>, com datas conhecidas e pendências confirmadas.</span>
-</section>
+<p class="prototype-release-context"><strong>Agenda pessoal fictícia</strong><span>Referência: <?= e($referenceDateLabel) ?></span></p>
 
 <nav class="prototype-filter-tabs" aria-label="Filtrar lançamentos por tipo">
     <?php foreach ($releasesPage['types'] as $value => $label): ?>
@@ -18,7 +14,11 @@ declare(strict_types=1);
 </nav>
 
 <?php if ($releasesPage['groups'] === []): ?>
-    <section class="prototype-empty-state" aria-labelledby="releases-empty-heading"><div><p>Agenda vazia</p><h2 id="releases-empty-heading">Nenhum lançamento pessoal neste recorte.</h2></div><a href="<?= e($pageLinks['explore']) ?>">Explorar títulos</a></section>
+    <?php if (!$releasesPage['hasPersonalEvents']): ?>
+        <section class="prototype-empty-state" aria-labelledby="releases-empty-heading"><div><p>Agenda vazia</p><h2 id="releases-empty-heading">Sua coleção não tem lançamentos pessoais pertinentes.</h2></div><a href="<?= e($pageLinks['explore']) ?>">Explorar títulos</a></section>
+    <?php else: ?>
+        <section class="prototype-empty-state" aria-labelledby="releases-filter-empty-heading"><div><p>Filtro sem correspondência</p><h2 id="releases-filter-empty-heading">Nenhum lançamento encontrado para <?= e($releasesPage['types'][$releasesPage['type']]) ?>.</h2></div><a href="<?= e($releasesPage['clearTypeUrl']) ?>">Limpar filtro</a></section>
+    <?php endif; ?>
 <?php else: ?>
     <?php foreach ($releasesPage['groups'] as $group): ?>
         <section class="prototype-section" aria-labelledby="release-group-<?= e($group['key']) ?>">

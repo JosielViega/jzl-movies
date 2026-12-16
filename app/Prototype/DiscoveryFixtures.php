@@ -7,7 +7,7 @@ namespace App\Prototype;
 final class DiscoveryFixtures
 {
     public const TYPES = ['todos' => 'Todos', 'filmes' => 'Filmes', 'series' => 'Séries', 'animes' => 'Animes'];
-    public const ORDERS = ['titulo' => 'Título', 'recentes' => 'Mais recentes'];
+    public const ORDERS = ['titulo' => 'Título', 'recentes' => 'Ano de lançamento — mais recentes'];
 
     public function __construct(private readonly MediaDetailsFixtures $mediaFixtures = new MediaDetailsFixtures())
     {
@@ -25,7 +25,7 @@ final class DiscoveryFixtures
         rsort($years, SORT_STRING);
         $genre = is_string($genre) && isset($genres[$genre]) ? $genre : 'todos';
         $year = is_string($year) && in_array($year, $years, true) ? $year : 'todos';
-        $restrictive = $query !== '' || $type !== 'todos' || $genre !== 'todos' || $year !== 'todos';
+        $restrictive = $query !== '' || $type !== 'todos' || $genre !== 'todos' || $year !== 'todos' || $order !== 'titulo';
         $results = $catalogue;
 
         if ($restrictive && $queryError === null) {

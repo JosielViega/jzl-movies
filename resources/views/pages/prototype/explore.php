@@ -5,13 +5,10 @@ declare(strict_types=1);
 /** @var string $scenario */
 /** @var array<string,mixed> $discovery */
 ?>
-<section class="prototype-discovery" aria-labelledby="explore-heading">
-    <header class="prototype-discovery__header">
-        <p>Descoberta no catálogo</p>
-        <h2 id="explore-heading">Encontre sua próxima história.</h2>
-    </header>
+<section class="prototype-discovery" aria-label="Buscar e filtrar o catálogo">
     <form class="prototype-discovery-form" method="get" action="/prototipo/explorar" role="search">
         <input type="hidden" name="cenario" value="<?= e($scenario) ?>">
+        <p class="prototype-discovery-form__kicker">Catálogo fictício</p>
         <label class="prototype-discovery-form__search" for="prototype-catalog-search">
             <span>Buscar por título</span>
             <input id="prototype-catalog-search" name="q" type="search" value="<?= e($discovery['query']) ?>" placeholder="Ex.: Maré de Vidro" minlength="2" maxlength="120" autocomplete="off">
@@ -41,7 +38,7 @@ declare(strict_types=1);
         <?php if ($discovery['results'] === []): ?>
             <div class="prototype-empty-state"><div><p>Nenhum título encontrado</p><h2>Tente outros termos ou remova algum filtro.</h2></div><a href="<?= e($discovery['clearUrl']) ?>">Limpar filtros</a></div>
         <?php else: ?>
-            <div class="prototype-poster-grid" aria-label="Resultados da busca">
+            <div class="prototype-library-grid" aria-label="Resultados da busca">
                 <?php foreach ($discovery['results'] as $poster): ?><?php require __DIR__ . '/../../components/prototype/poster-card.php'; ?><?php endforeach; ?>
             </div>
         <?php endif; ?>

@@ -23,7 +23,7 @@ O parâmetro GET `cenario` aceita somente `ativo`, `novo` e `em-dia`. Ausência,
 
 - `ativo`: coleção preenchida, episódios pendentes, lançamentos pessoais e disponibilidades recentes.
 - `novo`: não renderiza coleção, episódios ou lançamentos pessoais; apresenta um convite curto e prioriza Em alta e Explorar.
-- `em-dia`: substitui a lista de episódios por uma indicação compacta de estado, preserva a coleção e os lançamentos futuros e omite disponibilidades recentes para não sugerir episódios pendentes.
+- `em-dia`: substitui a lista de episódios por uma indicação compacta de estado e preserva coleção, futuros e disponibilidades recentes derivadas dos dados. Episódios disponíveis ficam assistidos, mas filmes recentes não assistidos continuam elegíveis.
 
 O seletor “Controle de demonstração” envia um formulário GET para a página atual e funciona sem JavaScript, sessão ou armazenamento adicional. Links internos preservam o cenário validado; o convite do usuário novo direciona para `/prototipo/explorar`.
 

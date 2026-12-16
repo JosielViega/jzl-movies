@@ -15,6 +15,8 @@ A página combina backdrop com degradê, pôster ou fallback, título principal,
 
 Os IDs estáveis incluem os dez títulos originais e, desde a JZL-05, `ultimo-fotograma` e `farol-de-nevoa`, adicionados para cobrir filme assistido e obra com exibição desconhecida sem alterar os exemplos existentes.
 
+As datas usadas por projeções temporais são campos ISO estruturados, nunca extraídos dos textos localizados exibidos na interface. A JZL-06.1 registrou as datas já existentes de `Depois do Sol` (`2024-07-18`) e `Último Fotograma` (`2023-05-12`); datas de temporadas e episódios continuam independentes e somente são associadas quando há igualdade válida e explícita.
+
 ## Componentes
 
 `poster-card.php`, `release-card.php` e `episode-card.php` expõem links HTML para os detalhes sem transformar os botões de acompanhamento em links aninhados. `media-episode-card.php` representa número, estado, data, duração e ação permitida do episódio; seu fallback compacto 16:9 preserva o ID estável, mas não simula uma rota individual inexistente. A página usa o layout e a navegação compartilhados, mas o título do conteúdo é o único `h1` e nenhuma seção global é marcada como destino atual.

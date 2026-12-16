@@ -217,6 +217,7 @@ final class PrototypeController
             foreach (ReleaseFixtures::TYPES as $value => $label) {
                 $releasesPage['typeLinks'][$value] = '/prototipo/lancamentos?' . http_build_query(['cenario' => $scenario, 'tipo' => $value], '', '&', PHP_QUERY_RFC3986);
             }
+            $releasesPage['clearTypeUrl'] = $releasesPage['typeLinks']['todos'];
             $pageData['releasesPage'] = $releasesPage;
             $footerQuery = ['tipo' => $type];
         }

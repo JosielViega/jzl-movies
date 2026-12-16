@@ -3,11 +3,11 @@
 ## Estado estruturado
 
 <!-- project-state:start -->
-current_stage=JZL-06
+current_stage=JZL-06.1
 status=AUTOMATED_TESTS_PASSED
 base_branch=main
 work_branch=feat/jzl-06-discovery-releases
-last_reviewed_implementation_sha=fbb61b7fa5f30e2a42c322d6e0b00f6ba7347317
+last_reviewed_implementation_sha=c0a144b549efdff4c852c816b7bd5e3ae496ba8f
 manual_validation=PENDING
 <!-- project-state:end -->
 
@@ -28,5 +28,6 @@ manual_validation=PENDING
 - Refinamentos estéticos não bloqueantes para avaliação na JZL-08: reduzir rótulos repetidos de categoria nos pôsteres, compactar ordenação e suavizar barra horizontal das categorias.
 - JZL-05 e JZL-05.1 integradas pelo PR #5 no SHA-base `413085db2e9516be616b0bd0d46889766814407a`; CI pós-merge [49791471919](https://github.com/JosielViega/jzl-movies/actions/runs/49791471919) aprovada antes do início desta tarefa.
 - JZL-06 implementa Explorar com busca/filtros sobre as 12 fixtures e Lançamentos pessoais derivados da mesma fonte estruturada usada pela Home. A implementação está pronta para revisão técnica e homologação manual; este registro não constitui aprovação.
-- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo: revisão do Host e homologação da JZL-06.
+- O Host confirmou a CI Windows/Linux [49799558882](https://github.com/JosielViega/jzl-movies/actions/runs/49799558882) da JZL-06 no SHA `c0a144b549efdff4c852c816b7bd5e3ae496ba8f` e solicitou a JZL-06.1 para alinhar a grade e os tokens visuais, a ordenação isolada e as projeções temporais de filmes, temporadas e episódios.
+- JZL-06.1 preserva o contrato JZL-06 e mantém a homologação manual pendente. Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo: revisão do Host e homologação da JZL-06.1.
 - Nome comercial, marca definitiva, estados funcionais da coleção, MVP detalhado e arquitetura de domínio continuam pendentes. Contratos HD-* são referências históricas inativas.

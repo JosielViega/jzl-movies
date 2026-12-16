@@ -42,6 +42,8 @@ final class MediaDetailsFixturesTest extends TestCase
         $missingImage = $this->fixtures->forId('arquivo-fantasma', 'ativo');
 
         self::assertSame('released', $releasedMovie['releaseState']);
+        self::assertSame('2024-07-18', $releasedMovie['releaseDateIso']);
+        self::assertSame('2023-05-12', $this->fixtures->forId('ultimo-fotograma', 'ativo')['releaseDateIso']);
         self::assertSame('future', $futureMovie['releaseState']);
         self::assertCount(2, $series['seasons']);
         self::assertSame('Anime', $anime['type']);

@@ -47,7 +47,7 @@ final class HomeFixtures
                 'watchlist' => $this->watchlist($scenario),
                 'releases' => $future['items'],
                 'releaseMoreCount' => $future['moreCount'],
-                'recent' => [],
+                'recent' => $this->releaseFixtures->homeRecent($scenario),
             ],
             default => [
                 ...$editorial,

@@ -88,7 +88,7 @@ final class PrototypeNavigationTest extends TestCase
         $upToDateReleases = $this->dispatch('/prototipo/lancamentos', 'em-dia')->body();
         $profile = $this->dispatch('/prototipo/perfil', 'ativo')->body();
 
-        self::assertStringContainsString('Nenhum lançamento pessoal neste recorte.', $newReleases);
+        self::assertStringContainsString('Sua coleção não tem lançamentos pessoais pertinentes.', $newReleases);
         self::assertStringContainsString('Nesta semana', $upToDateReleases);
         self::assertStringNotContainsString('Disponíveis recentemente', $upToDateReleases);
         self::assertStringContainsString('Identidade demonstrativa', $profile);

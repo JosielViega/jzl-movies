@@ -169,12 +169,12 @@ final class MediaDetailsFixtures
                 'depois-do-sol', 'Depois do Sol', '2024', ['Drama'],
                 '/assets/images/prototype/depois-do-sol.svg',
                 'Dois irmãos voltam à cidade natal para encerrar um cinema e encontram uma última sessão preparada para eles.',
-                'released', 'Disponível desde 18 de julho de 2024', '1h 47min', true, false,
+                'released', 'Disponível desde 18 de julho de 2024', '1h 47min', true, false, '2024-07-18',
             ),
             'ultimo-fotograma' => $this->movie(
                 'ultimo-fotograma', 'Último Fotograma', '2023', ['Drama', 'Mistério'], null,
                 'Uma montadora encontra, no último rolo de um cinema fechado, a cena que faltava à história de sua família.',
-                'released', 'Disponível desde 12 de maio de 2023', '1h 39min', true, true,
+                'released', 'Disponível desde 12 de maio de 2023', '1h 39min', true, true, '2023-05-12',
             ),
             'farol-de-nevoa' => $this->episodic(
                 'farol-de-nevoa', 'Farol de Névoa', 'Série', '2027',
