@@ -28,6 +28,7 @@ $router->get('/prototipo/explorar', [$prototype, 'explore']);
 $router->get('/prototipo/minha-lista', [$prototype, 'library']);
 $router->get('/prototipo/lancamentos', [$prototype, 'releases']);
 $router->get('/prototipo/perfil', [$prototype, 'profile']);
+$router->get('/prototipo/perfil/historico', [$prototype, 'history']);
 $router->get('/prototipo/titulo/{id}', [$prototype, 'media']);
 $router->fallback(static function (Request $request) use ($app): Response {
     return Response::html($app['view']->render('pages/404', [

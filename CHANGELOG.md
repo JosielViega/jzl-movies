@@ -6,6 +6,8 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Added
 
+- JZL-07: perfil demonstrativo com identidade fictícia, estatísticas derivadas e obras assistidas recentemente.
+- Histórico cronológico derivado das fixtures, com filtros por tipo, durações estruturadas e estados vazios globais ou filtrados.
 - JZL-06: busca local com filtros combináveis sobre o catálogo fictício e prateleiras editoriais sem duplicação.
 - Agenda pessoal de filmes, temporadas e episódios, com datas ISO estruturadas, grupos cronológicos, filtros e estados sem data.
 - JZL-05: Minha Lista funcional no protótipo, com categorias derivadas, contagens globais, filtros por tipo, ordenação e estados vazios.

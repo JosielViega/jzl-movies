@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "task_id": "JZL-07",
+  "branch": "feat/jzl-07-profile-history",
+  "base_commit": "53932b2034511830b281fa60df588a8b34a2ba5d",
+  "allowed_paths": [
+    "app/Controllers/PrototypeController.php",
+    "app/Prototype/MediaDetailsFixtures.php",
+    "app/Prototype/HistoryFixtures.php",
+    "app/Prototype/ProfileFixtures.php",
+    "routes/web.php",
+    "resources/views/layouts/prototype.php",
+    "resources/views/pages/prototype/profile.php",
+    "resources/views/pages/prototype/history.php",
+    "resources/views/components/prototype/",
+    "public/assets/css/prototype.css",
+    "tests/PrototypeControllerTest.php",
+    "tests/PrototypeNavigationTest.php",
+    "tests/MediaDetailsFixturesTest.php",
+    "tests/PrototypeMediaDetailsTest.php",
+    "tests/HistoryFixturesTest.php",
+    "tests/ProfileFixturesTest.php",
+    "tests/PrototypeHistoryTest.php",
+    "tests/PrototypeProfileTest.php",
+    "docs/design/PROFILE.md",
+    "docs/design/HISTORY.md",
+    "docs/design/NAVIGATION.md",
+    "docs/design/MEDIA_DETAILS.md",
+    "docs/design/VISUAL_FOUNDATION.md",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md",
+    "docs/project/CODEBASE_MAP.md",
+    "docs/project/DECISIONS.md",
+    "docs/PLANO_DE_ESTUDO_E_REVISAO.md",
+    "docs/workflow/tasks/JZL-07.json",
+    "CHANGELOG.md"
+  ],
+  "required_changes": [
+    "app/Controllers/PrototypeController.php",
+    "app/Prototype/MediaDetailsFixtures.php",
+    "routes/web.php",
+    "resources/views/pages/prototype/profile.php",
+    "public/assets/css/prototype.css",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md"
+  ],
+  "required_files": [
+    "docs/workflow/tasks/JZL-07.json",
+    "docs/design/PROFILE.md",
+    "docs/design/HISTORY.md",
+    "app/Prototype/HistoryFixtures.php",
+    "app/Prototype/ProfileFixtures.php",
+    "resources/views/pages/prototype/history.php",
+    "tests/HistoryFixturesTest.php",
+    "tests/ProfileFixturesTest.php",
+    "tests/PrototypeHistoryTest.php",
+    "tests/PrototypeProfileTest.php"
+  ],
+  "required_production_files": [
+    "app/Prototype/HistoryFixtures.php",
+    "app/Prototype/ProfileFixtures.php",
+    "app/Controllers/PrototypeController.php",
+    "resources/views/pages/prototype/profile.php",
+    "resources/views/pages/prototype/history.php",
+    "public/assets/css/prototype.css"
+  ],
+  "checks": {
+    "documentation": true,
+    "deploy_audit": true,
+    "deploy_verify": true
+  }
+}

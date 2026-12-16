@@ -103,17 +103,17 @@ final class MediaDetailsFixtures
                 'Uma tripulação civil rastreia uma cidade que só aparece quando a estação orbital entra na sombra.',
                 [
                     $this->season(1, [
-                        $this->episode('orbita-nove-t1e1', 1, 'Primeiro eclipse', '2026-10-02', '48 min', true),
-                        $this->episode('orbita-nove-t1e2', 2, 'Sinais no casco', '2026-10-09', '46 min', true),
-                        $this->episode('orbita-nove-t1e3', 3, 'Linha de retorno', '2026-10-16', '51 min', true),
+                        $this->episode('orbita-nove-t1e1', 1, 'Primeiro eclipse', '2026-10-02', '48 min', true, 'available', 48, '2026-10-02'),
+                        $this->episode('orbita-nove-t1e2', 2, 'Sinais no casco', '2026-10-09', '46 min', true, 'available', 46, '2026-10-09'),
+                        $this->episode('orbita-nove-t1e3', 3, 'Linha de retorno', '2026-10-16', '51 min', true, 'available', 51, '2026-10-16'),
                     ]),
                     $this->season(2, [
-                        $this->episode('orbita-nove-t2e1', 1, 'Nova aproximação', '2026-11-26', '47 min', true),
-                        $this->episode('orbita-nove-t2e2', 2, 'A segunda luz', '2026-12-03', '49 min', true),
-                        $this->episode('orbita-nove-t2e3', 3, 'Cartografia do silêncio', '2026-12-10', '50 min', true),
-                        $this->episode('orbita-nove-t2e4', 4, 'Margem de erro', '2026-12-17', '45 min', true),
-                        $this->episode('orbita-nove-t2e5', 5, 'A cidade que dorme', '2026-12-18', '52 min', false),
-                        $this->episode('orbita-nove-t2e6', 6, 'Ponto cego', '2026-12-24', 'Duração a confirmar', false, 'future'),
+                        $this->episode('orbita-nove-t2e1', 1, 'Nova aproximação', '2026-11-26', '47 min', true, 'available', 47, '2026-11-26'),
+                        $this->episode('orbita-nove-t2e2', 2, 'A segunda luz', '2026-12-03', '49 min', true, 'available', 49, '2026-12-03'),
+                        $this->episode('orbita-nove-t2e3', 3, 'Cartografia do silêncio', '2026-12-10', '50 min', true, 'available', 50, '2026-12-10'),
+                        $this->episode('orbita-nove-t2e4', 4, 'Margem de erro', '2026-12-17', '45 min', true, 'available', 45, '2026-12-17'),
+                        $this->episode('orbita-nove-t2e5', 5, 'A cidade que dorme', '2026-12-18', '52 min', false, 'available', 52, '2026-12-18'),
+                        $this->episode('orbita-nove-t2e6', 6, 'Ponto cego', '2026-12-24', 'Duração a confirmar', false, 'future', null),
                     ]),
                 ],
             ),
@@ -122,8 +122,8 @@ final class MediaDetailsFixtures
                 ['Drama', 'Mistério'], '/assets/images/prototype/jardim-neon-backdrop.svg',
                 'Num bairro iluminado por estufas noturnas, três vizinhos tentam reconstruir a origem de uma chuva luminosa.',
                 [$this->season(1, [
-                    $this->episode('jardim-neon-t1e7', 7, 'Raízes elétricas', '2026-12-11', '43 min', true),
-                    $this->episode('jardim-neon-t1e8', 8, 'Depois da chuva', '2026-12-18', '44 min', false),
+                    $this->episode('jardim-neon-t1e7', 7, 'Raízes elétricas', '2026-12-11', '43 min', true, 'available', 43, '2026-12-11'),
+                    $this->episode('jardim-neon-t1e8', 8, 'Depois da chuva', '2026-12-18', '44 min', false, 'available', 44, '2026-12-18'),
                 ])],
             ),
             'atlas-vermelho' => $this->episodic(
@@ -131,8 +131,8 @@ final class MediaDetailsFixtures
                 ['Aventura', 'Suspense'], '/assets/images/prototype/atlas-vermelho-backdrop.svg',
                 'Mapas impossíveis conduzem uma pesquisadora por fronteiras que mudam de lugar a cada amanhecer.',
                 [$this->season(3, [
-                    $this->episode('atlas-vermelho-t3e1', 1, 'A dobra', '2026-12-11', '50 min', true),
-                    $this->episode('atlas-vermelho-t3e2', 2, 'O mapa invertido', '2026-12-18', '53 min', false),
+                    $this->episode('atlas-vermelho-t3e1', 1, 'A dobra', '2026-12-11', '50 min', true, 'available', 50, '2026-12-11'),
+                    $this->episode('atlas-vermelho-t3e2', 2, 'O mapa invertido', '2026-12-18', '53 min', false, 'available', 53, '2026-12-18'),
                 ])],
             ),
             'mare-de-vidro' => $this->movie(
@@ -147,11 +147,11 @@ final class MediaDetailsFixtures
                 'Uma rádio isolada recebe transmissões de uma cidade que desapareceu durante o inverno anterior.',
                 [
                     $this->season(1, [
-                        $this->episode('sinal-de-inverno-t1e1', 1, 'Frequência baixa', '2025-08-14', '45 min', true),
-                        $this->episode('sinal-de-inverno-t1e2', 2, 'Ruído branco', '2026-12-14', '47 min', false),
+                        $this->episode('sinal-de-inverno-t1e1', 1, 'Frequência baixa', '2025-08-14', '45 min', true, 'available', 45, '2026-12-13'),
+                        $this->episode('sinal-de-inverno-t1e2', 2, 'Ruído branco', '2026-12-14', '47 min', false, 'available', 47, '2026-12-14'),
                     ]),
                     $this->season(2, [
-                        $this->episode('sinal-de-inverno-t2e1', 1, 'Título não divulgado', null, 'Duração a confirmar', false, 'unknown'),
+                        $this->episode('sinal-de-inverno-t2e1', 1, 'Título não divulgado', null, 'Duração a confirmar', false, 'unknown', null),
                     ], 'Temporada 2 · estreia em 22 de dezembro de 2026', '2026-12-22'),
                 ],
             ),
@@ -160,21 +160,21 @@ final class MediaDetailsFixtures
                 ['Aventura', 'Fantasia'], '/assets/images/prototype/kintsugi-sete.svg',
                 'Sete aprendizes unem fragmentos de um artefato antigo enquanto descobrem as marcas que preferiam esconder.',
                 [$this->season(1, [
-                    $this->episode('kintsugi-sete-t1e1', 1, 'Fragmento dourado', '2026-12-09', '24 min', true),
-                    $this->episode('kintsugi-sete-t1e2', 2, 'A linha visível', '2026-12-16', '24 min', false),
-                    $this->episode('kintsugi-sete-t1e3', 3, 'Próxima emenda', '2026-12-23', '24 min', false, 'future'),
+                    $this->episode('kintsugi-sete-t1e1', 1, 'Fragmento dourado', '2026-12-09', '24 min', true, 'available', 24, '2026-12-09'),
+                    $this->episode('kintsugi-sete-t1e2', 2, 'A linha visível', '2026-12-16', '24 min', false, 'available', 24, '2026-12-16'),
+                    $this->episode('kintsugi-sete-t1e3', 3, 'Próxima emenda', '2026-12-23', '24 min', false, 'future', 24),
                 ])],
             ),
             'depois-do-sol' => $this->movie(
                 'depois-do-sol', 'Depois do Sol', '2024', ['Drama'],
                 '/assets/images/prototype/depois-do-sol.svg',
                 'Dois irmãos voltam à cidade natal para encerrar um cinema e encontram uma última sessão preparada para eles.',
-                'released', 'Disponível desde 18 de julho de 2024', '1h 47min', true, false, '2024-07-18',
+                'released', 'Disponível desde 18 de julho de 2024', '1h 47min', true, false, '2024-07-18', 107,
             ),
             'ultimo-fotograma' => $this->movie(
                 'ultimo-fotograma', 'Último Fotograma', '2023', ['Drama', 'Mistério'], null,
                 'Uma montadora encontra, no último rolo de um cinema fechado, a cena que faltava à história de sua família.',
-                'released', 'Disponível desde 12 de maio de 2023', '1h 39min', true, true, '2023-05-12',
+                'released', 'Disponível desde 12 de maio de 2023', '1h 39min', true, true, '2023-05-12', 99, '2026-12-12',
             ),
             'farol-de-nevoa' => $this->episodic(
                 'farol-de-nevoa', 'Farol de Névoa', 'Série', '2027',
@@ -187,7 +187,7 @@ final class MediaDetailsFixtures
                 ['Ficção científica', 'Aventura'], '/assets/images/prototype/cidade-suspensa.svg',
                 'Mensageiros cruzam pontes móveis para manter conectados os últimos bairros de uma cidade aérea.',
                 [$this->season(1, [
-                    $this->episode('cidade-suspensa-t1e1', 1, 'Ponte leste', '2026-09-04', '41 min', false),
+                    $this->episode('cidade-suspensa-t1e1', 1, 'Ponte leste', '2026-09-04', '41 min', false, 'available', 41),
                 ])], false,
             ),
             'pulsar-azul' => $this->episodic(
@@ -195,7 +195,7 @@ final class MediaDetailsFixtures
                 ['Ficção científica', 'Aventura'], '/assets/images/prototype/pulsar-azul.svg',
                 'Uma piloto novata segue um pulso azul que parece responder às suas lembranças.',
                 [$this->season(1, [
-                    $this->episode('pulsar-azul-t1e1', 1, 'Partida', '2025-06-07', '23 min', false),
+                    $this->episode('pulsar-azul-t1e1', 1, 'Partida', '2025-06-07', '23 min', false, 'available', 23),
                 ])], false,
             ),
             'arquivo-fantasma' => $this->movie(
@@ -242,6 +242,8 @@ final class MediaDetailsFixtures
         bool $inCollection,
         bool $watched,
         ?string $releaseDateIso = null,
+        ?int $durationMinutes = null,
+        ?string $watchedAtIso = null,
     ): array {
         return [
             'id' => $id,
@@ -249,6 +251,7 @@ final class MediaDetailsFixtures
             'type' => 'Filme',
             'year' => $year,
             'duration' => $duration,
+            'durationMinutes' => $durationMinutes,
             'genres' => $genres,
             'releaseState' => $releaseState,
             'releaseLabel' => $releaseLabel,
@@ -258,6 +261,7 @@ final class MediaDetailsFixtures
             'synopsis' => $synopsis,
             'inCollection' => $inCollection,
             'watched' => $watched,
+            'watchedAtIso' => $watchedAtIso,
             'seasons' => [],
         ];
     }
@@ -282,6 +286,7 @@ final class MediaDetailsFixtures
             'type' => $type,
             'year' => $year,
             'duration' => null,
+            'durationMinutes' => null,
             'genres' => $genres,
             'releaseState' => $releaseState,
             'releaseLabel' => $releaseLabel,
@@ -315,6 +320,8 @@ final class MediaDetailsFixtures
         string $duration,
         bool $watched,
         string $availability = 'available',
+        ?int $durationMinutes = null,
+        ?string $watchedAtIso = null,
     ): array {
         return [
             'id' => $id,
@@ -323,8 +330,10 @@ final class MediaDetailsFixtures
             'dateIso' => $date,
             'dateLabel' => $date === null ? 'Exibição não confirmada' : (new \DateTimeImmutable($date))->format('d/m/Y'),
             'duration' => $duration,
+            'durationMinutes' => $durationMinutes,
             'availability' => $availability,
             'watched' => $watched,
+            'watchedAtIso' => $watchedAtIso,
         ];
     }
 }

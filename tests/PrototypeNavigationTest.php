@@ -92,7 +92,20 @@ final class PrototypeNavigationTest extends TestCase
         self::assertStringContainsString('Nesta semana', $upToDateReleases);
         self::assertStringNotContainsString('Disponíveis recentemente', $upToDateReleases);
         self::assertStringContainsString('Identidade demonstrativa', $profile);
-        self::assertStringContainsString('será desenvolvido', $profile);
+        self::assertStringContainsString('Tempo conhecido assistido', $profile);
+        self::assertStringContainsString('Assistidos recentemente', $profile);
+    }
+
+    public function testHistoryIsAProfileSubpageWithoutReplacingTheFiveDestinations(): void
+    {
+        $body = $this->dispatch('/prototipo/perfil/historico', 'ativo')->body();
+
+        self::assertStringContainsString('<h1>Histórico</h1>', $body);
+        self::assertGreaterThanOrEqual(3, substr_count($body, 'href="/prototipo/perfil?cenario=ativo"'));
+        self::assertStringNotContainsString('href="/prototipo/perfil?cenario=ativo" aria-current="page"', $body);
+        foreach (['Início', 'Explorar', 'Minha Lista', 'Lançamentos', 'Perfil'] as $label) {
+            self::assertGreaterThanOrEqual(2, substr_count($body, '<span>' . $label . '</span>'));
+        }
     }
 
     public function testUnknownPrototypeRouteRemainsNotFound(): void

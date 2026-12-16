@@ -3,12 +3,12 @@
 ## Estado estruturado
 
 <!-- project-state:start -->
-current_stage=JZL-06.1
-status=APPROVED
+current_stage=JZL-07
+status=AUTOMATED_TESTS_PASSED
 base_branch=main
-work_branch=feat/jzl-06-discovery-releases
+work_branch=feat/jzl-07-profile-history
 last_reviewed_implementation_sha=c6cab550e28b75cf008f550fcf67fb9071429730
-manual_validation=APPROVED_BY_USER
+manual_validation=PENDING
 <!-- project-state:end -->
 
 - JZL-00 aprovada; JZL-01 e JZL-01.1 integradas pelo PR #1; JZL-02 homologada e integrada pelo PR #2 no SHA `8d3f18253c24bda2e4dc2cfcd92c749a2f818f9a`, com CI pós-merge 49339529381 aprovada.
@@ -32,5 +32,9 @@ manual_validation=APPROVED_BY_USER
 - JZL-06.1 aprovada tecnicamente pelo Host no SHA `c6cab550e28b75cf008f550fcf67fb9071429730`: 23 arquivos no delta e 28 no escopo acumulado, contrato JZL-06 preservado, grade compartilhada, tokens corrigidos, projeções temporais e contagens consistentes.
 - CI [49811243696](https://github.com/JosielViega/jzl-movies/actions/runs/49811243696) aprovada em PHP 8.2 Windows/Linux: 235 testes, 1444/1451 assertions e 3/0 skips respectivamente; 67 arquivos de produção, zero não classificados/conflitos e mirror íntegro de 162 arquivos.
 - Usuário confirmou homologação manual em 2026-12-16. O Host revisou código e logs da CI, sem reexecutar testes locais ou visualizar capturas refinadas.
-- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo: integrar a branch após os gates e delimitar JZL-07 (Perfil e histórico).
+- JZL-06 e JZL-06.1 integradas pelo PR #6 no SHA-base `53932b2034511830b281fa60df588a8b34a2ba5d`; CI pós-merge [49842473524](https://github.com/JosielViega/jzl-movies/actions/runs/49842473524) aprovada antes do início desta tarefa.
+- JZL-07 implementa Perfil e Histórico demonstrativos derivados das mesmas fixtures de detalhes e biblioteca. O cenário ativo contém 1 filme e 11 episódios, totalizando 597 minutos conhecidos; `em-dia` contém 1 filme e 16 episódios, totalizando 817 minutos; `novo` permanece zerado.
+- O histórico usa datas e durações estruturadas, filtros por tipo, agrupamento cronológico e estados vazios distintos. Não introduz banco, autenticação, persistência, avaliações ou recursos sociais.
+- Gates locais concluídos: 254 testes e 1568 assertions, 3 skips esperados; auditoria com 71 arquivos de produção e zero não classificados/conflitos; mirror íntegro com 166 arquivos; contrato JZL-07 aprovado objetivamente. CI da branch, revisão do Host e homologação manual permanecem pendentes neste registro.
+- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo autorizado: concluir os gates da JZL-07 e submetê-la à revisão do Host; a JZL-08 não foi iniciada.
 - Nome comercial, marca definitiva, estados funcionais da coleção, MVP detalhado e arquitetura de domínio continuam pendentes. Contratos HD-* são referências históricas inativas.
