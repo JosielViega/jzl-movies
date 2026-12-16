@@ -7,3 +7,7 @@ Consultas devem ser UTF-8 válido, sem controles, entre 2 e 120 caracteres quand
 O formulário e os links de detalhes preservam o cenário validado. Não há TMDB, recomendação, ranking real, paginação ou persistência nesta etapa.
 
 O campo de busca, a organização dos filtros, o estado vazio e a transição entre descoberta e resultados foram adaptados seletivamente de `resources/views/pages/search.php`, `app/Controllers/SearchController.php` e `app/Discovery/ContentDiscoveryService.php` do Flickary no SHA `ad6abcd93710966014e5d9a25860ea3574ca9deb`, sob licença MIT. Nenhum serviço, integração TMDB ou classe externa foi importado.
+
+## Homologação
+
+JZL-06 e JZL-06.1 aprovadas pelo usuário em 2026-12-16. O Host revisou o SHA `c6cab550e28b75cf008f550fcf67fb9071429730` e confirmou a CI Windows/Linux 49811243696, sem reexecutar testes locais. A aprovação abrange o comportamento demonstrativo, não a integração funcional futura.
