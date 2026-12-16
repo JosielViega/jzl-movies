@@ -139,7 +139,7 @@ final class MediaDetailsFixtures
                 'mare-de-vidro', 'Maré de Vidro', '2026', ['Drama', 'Fantasia'],
                 '/assets/images/prototype/mare-de-vidro.svg',
                 'Uma restauradora atravessa uma costa cristalizada em busca das memórias que o mar devolveu.',
-                'future', 'Estreia em 20 de dezembro de 2026', 'Duração a confirmar', true, false,
+                'future', 'Estreia em 20 de dezembro de 2026', 'Duração a confirmar', true, false, '2026-12-20',
             ),
             'sinal-de-inverno' => $this->episodic(
                 'sinal-de-inverno', 'Sinal de Inverno', 'Série', '2025',
@@ -152,7 +152,7 @@ final class MediaDetailsFixtures
                     ]),
                     $this->season(2, [
                         $this->episode('sinal-de-inverno-t2e1', 1, 'Título não divulgado', null, 'Duração a confirmar', false, 'unknown'),
-                    ], 'Temporada 2 · estreia em 22 de dezembro de 2026'),
+                    ], 'Temporada 2 · estreia em 22 de dezembro de 2026', '2026-12-22'),
                 ],
             ),
             'kintsugi-sete' => $this->episodic(
@@ -241,6 +241,7 @@ final class MediaDetailsFixtures
         string $duration,
         bool $inCollection,
         bool $watched,
+        ?string $releaseDateIso = null,
     ): array {
         return [
             'id' => $id,
@@ -251,6 +252,7 @@ final class MediaDetailsFixtures
             'genres' => $genres,
             'releaseState' => $releaseState,
             'releaseLabel' => $releaseLabel,
+            'releaseDateIso' => $releaseDateIso,
             'image' => $image,
             'backdrop' => $image,
             'synopsis' => $synopsis,
@@ -293,12 +295,13 @@ final class MediaDetailsFixtures
     }
 
     /** @param list<array<string, mixed>> $episodes @return array<string, mixed> */
-    private function season(int $number, array $episodes, ?string $note = null): array
+    private function season(int $number, array $episodes, ?string $note = null, ?string $releaseDateIso = null): array
     {
         return [
             'number' => $number,
             'label' => 'Temporada ' . $number,
             'note' => $note,
+            'releaseDateIso' => $releaseDateIso,
             'episodes' => $episodes,
         ];
     }

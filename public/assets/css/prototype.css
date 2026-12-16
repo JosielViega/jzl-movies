@@ -1620,3 +1620,41 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+/* JZL-06: descoberta e agenda pessoal */
+.prototype-discovery {
+    display: grid;
+    gap: var(--prototype-space-6);
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid var(--prototype-border);
+    border-radius: var(--prototype-radius-large);
+    background: linear-gradient(135deg, rgba(116, 90, 255, .13), transparent 60%), var(--prototype-surface);
+}
+
+.prototype-discovery__header p,
+.prototype-discovery__header h2 { margin: 0; }
+.prototype-discovery__header p { color: var(--prototype-accent); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.prototype-discovery__header h2 { margin-top: 8px; font-size: clamp(1.6rem, 5vw, 2.6rem); }
+.prototype-discovery-form { display: grid; gap: 16px; }
+.prototype-discovery-form label { display: grid; gap: 7px; color: var(--prototype-text-secondary); font-size: .76rem; font-weight: 700; }
+.prototype-discovery-form input,
+.prototype-discovery-form select { width: 100%; min-height: 46px; padding: 0 13px; border: 1px solid var(--prototype-border); border-radius: 10px; background: var(--prototype-background); color: var(--prototype-text); font: inherit; }
+.prototype-discovery-form__search input { min-height: 54px; font-size: 1rem; }
+.prototype-discovery-form__filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.prototype-discovery-form__actions { display: flex; align-items: center; gap: 16px; }
+.prototype-discovery-form__actions button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--prototype-accent); color: #fff; font: inherit; font-weight: 750; cursor: pointer; }
+.prototype-discovery-form__actions a { color: var(--prototype-text-secondary); font-size: .82rem; font-weight: 700; }
+.prototype-poster-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--prototype-space-5); }
+.prototype-filter-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.prototype-filter-tabs a { flex: 0 0 auto; padding: 9px 14px; border: 1px solid var(--prototype-border); border-radius: 999px; color: var(--prototype-text-secondary); font-size: .78rem; font-weight: 750; }
+.prototype-filter-tabs a.is-active { border-color: var(--prototype-accent); background: rgba(116, 90, 255, .14); color: var(--prototype-white); }
+.prototype-release-card__status { color: var(--prototype-text-secondary); font-size: .72rem; font-weight: 700; }
+
+@media (min-width: 700px) {
+    .prototype-discovery-form__filters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .prototype-poster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+    .prototype-poster-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

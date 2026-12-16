@@ -39,7 +39,7 @@ Seções vazias são omitidas individualmente na Home. A ausência conhecida de 
 
 ## Referência temporal
 
-As fixtures usam explicitamente **18 de dezembro de 2026** (`2026-12-18`) como data fictícia de referência. Lançamentos futuros usam 20, 22 e 24 de dezembro e estão em ordem crescente. Disponibilidades recentes usam 16 e 14 de dezembro e não representam dados em tempo real.
+As fixtures usam explicitamente **18 de dezembro de 2026** (`2026-12-18`) como data fictícia de referência. Desde a JZL-06, futuros e recentes são projeções de `ReleaseFixtures`: a Home mostra os três primeiros futuros (20, 22 e 23 de dezembro), liga para o excedente e deduplica mídia nos recentes. Esses dados não representam informação em tempo real.
 
 ## Reaproveitamento
 

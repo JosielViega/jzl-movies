@@ -38,7 +38,7 @@ final class PrototypeNavigationTest extends TestCase
         self::assertSame(200, $response->status());
         self::assertStringContainsString('<title>' . $documentTitle . '</title>', $body);
         self::assertStringContainsString('<h1>' . $heading . '</h1>', $body);
-        self::assertSame($path === '/prototipo/minha-lista' ? 3 : 2, substr_count($body, 'aria-current="page"'));
+        self::assertSame(in_array($path, ['/prototipo/minha-lista', '/prototipo/lancamentos'], true) ? 3 : 2, substr_count($body, 'aria-current="page"'));
         self::assertSame(2, substr_count($body, 'href="' . $path . '?cenario=ativo" aria-current="page"'));
         self::assertStringContainsString('action="' . $path . '"', $body);
     }
@@ -88,9 +88,9 @@ final class PrototypeNavigationTest extends TestCase
         $upToDateReleases = $this->dispatch('/prototipo/lancamentos', 'em-dia')->body();
         $profile = $this->dispatch('/prototipo/perfil', 'ativo')->body();
 
-        self::assertStringContainsString('Nenhum lançamento pessoal neste cenário.', $newReleases);
-        self::assertStringContainsString('Sem pendências recentes', $upToDateReleases);
-        self::assertStringNotContainsString('id="recentes-heading"', $upToDateReleases);
+        self::assertStringContainsString('Nenhum lançamento pessoal neste recorte.', $newReleases);
+        self::assertStringContainsString('Nesta semana', $upToDateReleases);
+        self::assertStringNotContainsString('Disponíveis recentemente', $upToDateReleases);
         self::assertStringContainsString('Identidade demonstrativa', $profile);
         self::assertStringContainsString('será desenvolvido', $profile);
     }

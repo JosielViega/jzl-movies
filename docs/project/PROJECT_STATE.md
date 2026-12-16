@@ -3,12 +3,12 @@
 ## Estado estruturado
 
 <!-- project-state:start -->
-current_stage=JZL-05
-status=APPROVED
+current_stage=JZL-06
+status=AUTOMATED_TESTS_PASSED
 base_branch=main
-work_branch=feat/jzl-05-library
+work_branch=feat/jzl-06-discovery-releases
 last_reviewed_implementation_sha=fbb61b7fa5f30e2a42c322d6e0b00f6ba7347317
-manual_validation=APPROVED_BY_USER
+manual_validation=PENDING
 <!-- project-state:end -->
 
 - JZL-00 aprovada; JZL-01 e JZL-01.1 integradas pelo PR #1; JZL-02 homologada e integrada pelo PR #2 no SHA `8d3f18253c24bda2e4dc2cfcd92c749a2f818f9a`, com CI pós-merge 49339529381 aprovada.
@@ -26,5 +26,7 @@ manual_validation=APPROVED_BY_USER
 - CI [49556146109](https://github.com/JosielViega/jzl-movies/actions/runs/49556146109) aprovada em PHP 8.2 Windows/Linux: 215 testes, 1325/1332 assertions e 3/0 skips respectivamente; 65 arquivos de produção, zero não classificados/conflitos e mirror íntegro de 160 arquivos.
 - Usuário confirmou a aprovação da revisão manual em 2026-12-15. O Host revisou código, logs da CI e captura mobile, sem reexecutar testes locais; a verificação automatizada do JavaScript é estrutural, não substitui a homologação de interações.
 - Refinamentos estéticos não bloqueantes para avaliação na JZL-08: reduzir rótulos repetidos de categoria nos pôsteres, compactar ordenação e suavizar barra horizontal das categorias.
-- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo: integrar a branch após os gates e delimitar JZL-06 (Explorar e lançamentos).
+- JZL-05 e JZL-05.1 integradas pelo PR #5 no SHA-base `413085db2e9516be616b0bd0d46889766814407a`; CI pós-merge [49791471919](https://github.com/JosielViega/jzl-movies/actions/runs/49791471919) aprovada antes do início desta tarefa.
+- JZL-06 implementa Explorar com busca/filtros sobre as 12 fixtures e Lançamentos pessoais derivados da mesma fonte estruturada usada pela Home. A implementação está pronta para revisão técnica e homologação manual; este registro não constitui aprovação.
+- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo: revisão do Host e homologação da JZL-06.
 - Nome comercial, marca definitiva, estados funcionais da coleção, MVP detalhado e arquitetura de domínio continuam pendentes. Contratos HD-* são referências históricas inativas.

@@ -33,7 +33,8 @@ final class HomeFixturesTest extends TestCase
 
         self::assertContains('Estreia', array_column($releases, 'detail'));
         self::assertContains('Temporada 2', array_column($releases, 'detail'));
-        self::assertContains('T2 · Episódio 6', array_column($releases, 'detail'));
+        self::assertContains('T1 · Episódio 3', array_column($releases, 'detail'));
+        self::assertSame(1, $this->fixtures->forScenario('ativo')['releaseMoreCount']);
     }
 
     public function testRecentAvailabilityIsNotFutureAndUsesCurrentFixtures(): void
