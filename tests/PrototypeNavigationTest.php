@@ -91,7 +91,7 @@ final class PrototypeNavigationTest extends TestCase
         self::assertStringContainsString('Sua coleção não tem lançamentos pessoais pertinentes.', $newReleases);
         self::assertStringContainsString('Nesta semana', $upToDateReleases);
         self::assertStringNotContainsString('Disponíveis recentemente', $upToDateReleases);
-        self::assertStringContainsString('Identidade demonstrativa', $profile);
+        self::assertStringContainsString('<p>Perfil</p>', $profile);
         self::assertStringContainsString('Tempo conhecido assistido', $profile);
         self::assertStringContainsString('Assistidos recentemente', $profile);
     }

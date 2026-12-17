@@ -486,9 +486,9 @@ Não invente autenticação/autorização. Use “não aplicável” ou “não 
 - **Validação:** `PrototypeController` aceita por allowlist estrita somente `ativo`, `novo` e `em-dia`; ausência, array ou valor inválido usa `ativo` sem refletir a entrada.
 - **Orquestração:** métodos explícitos de `PrototypeController` selecionam uma página conhecida e compartilham projeções locais. `HistoryFixtures` deriva atividade de `MediaDetailsFixtures`; `ProfileFixtures` deriva estatísticas desse histórico e reutiliza a classificação de `LibraryFixtures`. Não há resolução de view a partir da URL.
 - **Persistência/integração:** nenhuma; imagens, CSS, JavaScript e dados são locais. O banco permanece lazy e não é acessado.
-- **Saída:** experiência multipágina responsiva com Home contextual, descoberta, coleção, agenda, perfil, histórico demonstrativo, navegação adaptativa e fallback de imagem.
+- **Saída:** experiência multipágina responsiva com Home contextual, descoberta, coleção, agenda, perfil, histórico demonstrativo, navegação adaptativa, fallback de imagem e painéis nativos compartilhados de pesquisa/filtros.
 - **Estado no cliente:** marcação de episódio somente em memória; reload restaura o estado inicial.
-- **Cobertura:** testes de Controller e navegação percorrem rotas, destinos ativos, preservação do cenário, estados vazios, assets e 404. Testes específicos de histórico e perfil verificam derivação, filtros, ordenação, datas, durações, totais e apresentação. Qualidade visual permanece manual.
+- **Cobertura:** testes de Controller e navegação percorrem rotas, destinos ativos, preservação do cenário, estados vazios, assets e 404. Testes específicos de histórico, perfil e refinamento mobile verificam derivação, filtros recolhíveis sem JavaScript, resumos validados, ordenação, datas, durações, totais e apresentação estrutural. Qualidade visual permanece manual.
 
 ### Fallback 404
 

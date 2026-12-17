@@ -3,11 +3,11 @@
 ## Estado estruturado
 
 <!-- project-state:start -->
-current_stage=JZL-07.1
+current_stage=JZL-08C
 status=APPROVED
 base_branch=main
-work_branch=feat/jzl-07-profile-history
-last_reviewed_implementation_sha=96bb582b87cd436436738c1124ff7226f90c2665
+work_branch=feat/jzl-08-mobile-refinement
+last_reviewed_implementation_sha=95e760c70527c8f519e2bd777b93e48dbdade9e3
 manual_validation=APPROVED_BY_USER
 <!-- project-state:end -->
 
@@ -41,5 +41,10 @@ manual_validation=APPROVED_BY_USER
 - JZL-07.1 aprovada tecnicamente pelo Host no SHA `96bb582b87cd436436738c1124ff7226f90c2665`: 11 arquivos no delta e 29 no escopo acumulado, contrato JZL-07 preservado, correções de contraste, fallback e duração acumulada confirmadas.
 - CI [50046424728](https://github.com/JosielViega/jzl-movies/actions/runs/50046424728) aprovada em PHP 8.2 Windows/Linux: 256 testes, 1580/1587 assertions e 3/0 skips respectivamente; 71 arquivos de produção, zero não classificados/conflitos e mirror íntegro de 166 arquivos.
 - Usuário confirmou validação manual em 2026-12-17. O Host revisou código e logs da CI, sem reexecutar testes locais. A descrição das cores no relatório do executor estava invertida; o CSS revisado define fundo branco e texto escuro.
-- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo: integrar a branch após os gates e iniciar avaliação global JZL-08A, sem autorizar implementação de refinamentos antes da definição do escopo.
+- JZL-07 e JZL-07.1 integradas pelo PR #7 no SHA-base `ee556547e2c9c0c71fc3c28c4b2d987c5908c59e`; CI pós-merge [50052362668](https://github.com/JosielViega/jzl-movies/actions/runs/50052362668) aprovada antes da JZL-08B.
+- JZL-08A concluiu a avaliação global das interfaces com prioridade mobile e capturas do usuário em 422 × 980 px. A JZL-08B implementa filtros nativos recolhíveis, densidade visual consistente e documentação da estratégia futura de desempenho, sem App Shell, navegação dinâmica ou carregamento progressivo.
+- JZL-08B aprovada tecnicamente pelo Host no SHA `95e760c70527c8f519e2bd777b93e48dbdade9e3`: 32 arquivos no escopo autorizado, contratos anteriores preservados, componente compartilhado de filtros nativos, densidade mobile refinada e documentação da estratégia de desempenho.
+- CI [50104175786](https://github.com/JosielViega/jzl-movies/actions/runs/50104175786) aprovada em PHP 8.2 Windows/Linux: 262 testes, 1619/1626 assertions e 3/0 skips respectivamente; 72 arquivos de produção, zero não classificados/conflitos e mirror íntegro de 167 arquivos.
+- Usuário confirmou a homologação visual final (JZL-08C) em 2026-12-17. Host revisou código e logs da CI, sem reexecutar testes locais ou visualizar novas capturas; baseline quantitativo inválido descartado, sem percentual de ganho alegado. A fundação visual do protótipo fica homologada, sem antecipar marca definitiva ou domínio.
+- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo: integrar a branch após os gates e delimitar JZL-09A (App Shell e navegação dinâmica). JZL-09 ainda não implementada; a estratégia documentada não representa recursos entregues.
 - Nome comercial, marca definitiva, estados funcionais da coleção, MVP detalhado e arquitetura de domínio continuam pendentes. Contratos HD-* são referências históricas inativas.

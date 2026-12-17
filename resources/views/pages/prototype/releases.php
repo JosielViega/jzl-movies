@@ -5,13 +5,25 @@ declare(strict_types=1);
 /** @var string $referenceDateLabel */
 /** @var array<string,mixed> $releasesPage */
 ?>
-<p class="prototype-release-context"><strong>Agenda pessoal fictícia</strong><span>Referência: <?= e($referenceDateLabel) ?></span></p>
+<p class="prototype-release-context"><strong>Agenda pessoal</strong><span>Referência demonstrativa: <?= e($referenceDateLabel) ?></span></p>
 
+<?php ob_start(); ?>
 <nav class="prototype-filter-tabs" aria-label="Filtrar lançamentos por tipo">
     <?php foreach ($releasesPage['types'] as $value => $label): ?>
         <a href="<?= e($releasesPage['typeLinks'][$value]) ?>" class="<?= $releasesPage['type'] === $value ? 'is-active' : '' ?>"<?= $releasesPage['type'] === $value ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
     <?php endforeach; ?>
 </nav>
+<?php
+$filterPanelContent = (string) ob_get_clean();
+$filterPanel = [
+    'id' => 'release-filters',
+    'label' => 'Filtros',
+    'summary' => $releasesPage['types'][$releasesPage['type']],
+    'icon' => 'filter',
+    'activeCount' => $releasesPage['type'] === 'todos' ? 0 : 1,
+];
+require __DIR__ . '/../../components/prototype/filter-panel.php';
+?>
 
 <?php if ($releasesPage['groups'] === []): ?>
     <?php if (!$releasesPage['hasPersonalEvents']): ?>

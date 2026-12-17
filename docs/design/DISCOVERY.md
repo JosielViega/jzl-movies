@@ -11,3 +11,7 @@ O campo de busca, a organização dos filtros, o estado vazio e a transição en
 ## Homologação
 
 JZL-06 e JZL-06.1 aprovadas pelo usuário em 2026-12-16. O Host revisou o SHA `c6cab550e28b75cf008f550fcf67fb9071429730` e confirmou a CI Windows/Linux 49811243696, sem reexecutar testes locais. A aprovação abrange o comportamento demonstrativo, não a integração funcional futura.
+
+## Refinamento JZL-08B
+
+Busca, tipo, gênero, ano e ordenação ficam dentro do painel compartilhado recolhível. O resumo mostra somente valores já validados, inclui o termo seguro e conta controles não padrão; erros de busca abrem o painel para correção. Expandir não submete o formulário, e aplicar ou limpar preserva os fluxos GET existentes.

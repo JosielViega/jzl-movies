@@ -20,7 +20,7 @@ $statistics = $profile['statistics'];
     <div class="prototype-profile-identity">
         <span class="prototype-profile-avatar" aria-label="Avatar demonstrativo de <?= e($identity['name']) ?>"><?= e($identity['initials']) ?></span>
         <div class="prototype-profile-identity__copy">
-            <p>Identidade demonstrativa</p>
+            <p>Perfil</p>
             <h2 id="profile-identity-heading"><?= e($identity['name']) ?></h2>
             <span>@<?= e($identity['username']) ?></span>
         </div>
@@ -29,7 +29,7 @@ $statistics = $profile['statistics'];
             <div><dt>Seguindo</dt><dd><?= e((string) $identity['following']) ?></dd></div>
         </dl>
     </div>
-    <p class="prototype-profile-social-note">Indicadores sociais fictícios; nenhum relacionamento funcional é criado.</p>
+    <p class="prototype-profile-social-note">Indicadores sociais demonstrativos, sem relacionamentos funcionais.</p>
 </article>
 
 <section class="prototype-profile-journey" aria-labelledby="profile-journey-heading">

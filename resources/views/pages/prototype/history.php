@@ -7,14 +7,26 @@ declare(strict_types=1);
 ?>
 <div class="prototype-history-intro">
     <a class="prototype-history-back" href="<?= e($profileUrl) ?>">← Voltar ao Perfil</a>
-    <p>Registros demonstrativos agrupados pela data assistida.</p>
+    <p>Registros agrupados pela data assistida.</p>
 </div>
 
+<?php ob_start(); ?>
 <nav class="prototype-filter-tabs" aria-label="Filtrar histórico por tipo">
     <?php foreach ($history['types'] as $value => $label): ?>
         <a href="<?= e($history['typeLinks'][$value]) ?>" class="<?= $history['type'] === $value ? 'is-active' : '' ?>"<?= $history['type'] === $value ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
     <?php endforeach; ?>
 </nav>
+<?php
+$filterPanelContent = (string) ob_get_clean();
+$filterPanel = [
+    'id' => 'history-filters',
+    'label' => 'Filtros',
+    'summary' => $history['types'][$history['type']],
+    'icon' => 'filter',
+    'activeCount' => $history['type'] === 'todos' ? 0 : 1,
+];
+require __DIR__ . '/../../components/prototype/filter-panel.php';
+?>
 
 <?php if ($history['groups'] === []): ?>
     <?php if (!$history['hasHistory']): ?>

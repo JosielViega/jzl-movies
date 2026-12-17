@@ -27,3 +27,5 @@ Foram consultados seletivamente `history.php`, `WatchDuration.php`, `PersonalSta
 ## Homologação
 
 JZL-07 e JZL-07.1 aprovadas pelo usuário em 2026-12-17. O Host revisou o SHA `96bb582b87cd436436738c1124ff7226f90c2665` e confirmou a CI Windows/Linux 50046424728, sem reexecutar testes locais. A aprovação abrange o comportamento demonstrativo, não a implementação funcional futura.
+
+A JZL-08B aplica o painel compartilhado recolhível ao tipo e prioriza a linha do tempo. O resumo identifica o valor validado, enquanto retorno ao Perfil, agrupamento, datas, durações, estados vazios, cenário e fallback compartilhado permanecem inalterados. Os cards horizontais usam menor espaçamento sem ocultar informação essencial.

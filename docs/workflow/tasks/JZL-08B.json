@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "task_id": "JZL-08B",
+  "branch": "feat/jzl-08-mobile-refinement",
+  "base_commit": "ee556547e2c9c0c71fc3c28c4b2d987c5908c59e",
+  "allowed_paths": [
+    "resources/views/layouts/prototype.php",
+    "resources/views/pages/prototype.php",
+    "resources/views/pages/prototype/",
+    "resources/views/components/prototype/",
+    "public/assets/css/prototype.css",
+    "public/assets/js/prototype.js",
+    "tests/PrototypeControllerTest.php",
+    "tests/PrototypeNavigationTest.php",
+    "tests/PrototypeMediaDetailsTest.php",
+    "tests/PrototypeLibraryTest.php",
+    "tests/PrototypeDiscoveryTest.php",
+    "tests/PrototypeReleasesTest.php",
+    "tests/PrototypeProfileTest.php",
+    "tests/PrototypeHistoryTest.php",
+    "tests/PrototypeMobileRefinementTest.php",
+    "docs/design/VISUAL_FOUNDATION.md",
+    "docs/design/NAVIGATION.md",
+    "docs/design/HOME.md",
+    "docs/design/DISCOVERY.md",
+    "docs/design/LIBRARY.md",
+    "docs/design/RELEASES.md",
+    "docs/design/MEDIA_DETAILS.md",
+    "docs/design/PROFILE.md",
+    "docs/design/HISTORY.md",
+    "docs/design/PERFORMANCE_STRATEGY.md",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md",
+    "docs/project/CODEBASE_MAP.md",
+    "docs/project/DECISIONS.md",
+    "docs/PLANO_DE_ESTUDO_E_REVISAO.md",
+    "docs/workflow/tasks/JZL-08B.json",
+    "CHANGELOG.md"
+  ],
+  "required_changes": [
+    "resources/views/pages/prototype/explore.php",
+    "resources/views/pages/prototype/library.php",
+    "resources/views/pages/prototype/releases.php",
+    "resources/views/pages/prototype/history.php",
+    "resources/views/components/prototype/poster-card.php",
+    "public/assets/css/prototype.css",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md"
+  ],
+  "required_files": [
+    "docs/workflow/tasks/JZL-08B.json",
+    "docs/design/PERFORMANCE_STRATEGY.md",
+    "tests/PrototypeMobileRefinementTest.php"
+  ],
+  "required_production_files": [
+    "resources/views/pages/prototype/explore.php",
+    "resources/views/pages/prototype/library.php",
+    "resources/views/pages/prototype/releases.php",
+    "resources/views/pages/prototype/history.php",
+    "resources/views/components/prototype/poster-card.php",
+    "public/assets/css/prototype.css"
+  ],
+  "checks": {
+    "documentation": true,
+    "deploy_audit": true,
+    "deploy_verify": true
+  }
+}
