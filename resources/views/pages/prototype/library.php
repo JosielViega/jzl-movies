@@ -8,12 +8,9 @@ declare(strict_types=1);
 $category = $library['category'];
 $type = $library['type'];
 $order = $library['order'];
+$activeFilterCount = ($type !== 'todos' ? 1 : 0) + ($order !== 'atividade' ? 1 : 0);
 ?>
 <section class="prototype-library" aria-label="Biblioteca pessoal demonstrativa">
-    <header class="prototype-library__intro">
-        <p>Biblioteca demonstrativa · categorias calculadas pelo acompanhamento local</p>
-    </header>
-
     <nav class="prototype-library-tabs" aria-label="Categorias da Minha Lista">
         <?php foreach ($library['categories'] as $value => $label): ?>
             <a href="<?= e($library['categoryLinks'][$value]) ?>"<?= $category === $value ? ' aria-current="page"' : '' ?>>
@@ -24,6 +21,7 @@ $order = $library['order'];
         <?php endforeach; ?>
     </nav>
 
+    <?php ob_start(); ?>
     <div class="prototype-library-controls">
         <nav class="prototype-library-types" aria-label="Filtrar Minha Lista por tipo">
             <?php foreach ($library['types'] as $value => $label): ?>
@@ -46,6 +44,17 @@ $order = $library['order'];
             </div>
         </form>
     </div>
+    <?php
+    $filterPanelContent = (string) ob_get_clean();
+    $filterPanel = [
+        'id' => 'library-filters',
+        'label' => 'Filtros',
+        'summary' => $library['types'][$type] . ' · ' . $library['orders'][$order],
+        'icon' => 'filter',
+        'activeCount' => $activeFilterCount,
+    ];
+    require __DIR__ . '/../../components/prototype/filter-panel.php';
+    ?>
 
     <?php if ($library['collectionCount'] === 0): ?>
         <section class="prototype-empty-state" aria-labelledby="library-empty-heading">

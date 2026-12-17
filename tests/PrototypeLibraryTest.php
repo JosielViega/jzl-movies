@@ -19,7 +19,9 @@ final class PrototypeLibraryTest extends TestCase
     {
         $body = $this->dispatch(['cenario' => 'ativo'])->body();
 
-        self::assertStringContainsString('Biblioteca demonstrativa · categorias calculadas pelo acompanhamento local', $body);
+        self::assertStringContainsString('<strong>Filtros</strong>', $body);
+        self::assertStringContainsString('<small>Todos · Última atividade</small>', $body);
+        self::assertStringNotContainsString('Biblioteca demonstrativa · categorias calculadas pelo acompanhamento local', $body);
         self::assertStringNotContainsString('Histórias organizadas pelo seu acompanhamento.', $body);
         self::assertStringContainsString('aria-label="3 conteúdos">3</strong>', $body);
         self::assertStringContainsString('aria-label="5 conteúdos">5</strong>', $body);

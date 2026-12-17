@@ -51,3 +51,5 @@ O fallback de pôster separa o aviso de imagem indisponível da etiqueta de tipo
 ## Limitações
 
 As páginas validam navegação e composição, não funcionalidades finais. A JZL-07 acrescenta perfil, histórico e estatísticas estritamente demonstrativos; autenticação, edição, persistência, avaliações e recursos sociais continuam fora do protótipo. O usuário informou execução e aprovação do roteiro manual original mobile/desktop em 2026-12-14. O Host confirmou a CI e revisou o código do SHA `561aaa1b7ecde4879f1ef5bd20129f00bf4d845b`, sem executar testes locais independentes; a extensão JZL-07 ainda requer revisão e homologação próprias.
+
+Na JZL-08B, a navegação permanece multipágina e nativa. Recolher ou expandir filtros não muda URL, não recarrega e não perde valores; aplicar continua submetendo GET. App Shell, retorno contextual, preservação de rolagem e navegação dinâmica pertencem à direção futura da JZL-09.

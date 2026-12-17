@@ -53,3 +53,5 @@ Foi consultada apenas a organização visual de filtros, grade, estado vazio e p
 ## Homologação e refinamentos futuros
 
 JZL-05 e JZL-05.1 aprovadas pelo usuário em 2026-12-15. O Host revisou o SHA `fbb61b7fa5f30e2a42c322d6e0b00f6ba7347317`, confirmou a CI Windows/Linux e avaliou a captura mobile, sem reexecutar testes locais. A homologação abrange a interface e os comportamentos demonstrativos, não regras definitivas de domínio. Avaliar na JZL-08 os refinamentos estéticos não bloqueantes: rótulos repetidos de categoria nos pôsteres, compactação da ordenação e barra horizontal das categorias.
+
+A JZL-08B mantém categorias e contagens sempre visíveis e recolhe tipo e ordenação em um painel compartilhado. O card não repete `Quero assistir` dentro da categoria correspondente nem duplica o mesmo estado acima e abaixo do título; lançamento futuro, disponibilidade não confirmada, Em dia, pendências, progresso e distinção entre filme assistido e obra concluída permanecem explícitos.

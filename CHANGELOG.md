@@ -6,6 +6,8 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Added
 
+- JZL-08B: componente compartilhado de pesquisa e filtros recolhíveis, com resumo validado, indicador de controles ativos e funcionamento sem JavaScript.
+- Estratégia planejada de desempenho para App Shell, cache, carregamento progressivo, prefetch e dados compartilhados, sem antecipar sua implementação.
 - JZL-07: perfil demonstrativo com identidade fictícia, estatísticas derivadas e obras assistidas recentemente.
 - Histórico cronológico derivado das fixtures, com filtros por tipo, durações estruturadas e estados vazios globais ou filtrados.
 - JZL-06: busca local com filtros combináveis sobre o catálogo fictício e prateleiras editoriais sem duplicação.
@@ -31,6 +33,7 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Changed
 
+- JZL-08B: densidade mobile refinada em Home, Explorar, Minha Lista, Lançamentos, detalhes, Perfil e Histórico; rótulos redundantes removidos com estados, progresso, fallback e alvos de toque preservados.
 - JZL-07.1: contraste do acesso ao histórico, fallback compartilhado dos cards e formatação de tempo acumulado refinados sem alterar as fixtures existentes.
 - JZL-06.1: Explorar reutiliza a grade responsiva da Minha Lista e a ordenação isolada mostra o catálogo completo; Lançamentos passa a projetar filmes lançados e estreias de temporada com datas ISO estritas, marcações e contagens visíveis coerentes.
 - Home passa a derivar futuros e recentes da mesma projeção usada pela página de Lançamentos, com limite e link para excedentes.

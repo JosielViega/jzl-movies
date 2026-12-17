@@ -24,6 +24,10 @@ Usar rotas GET explícitas, renderização PHP no servidor e links nativos para 
 
 Derivar histórico e estatísticas das fixtures estruturadas de detalhes e da classificação existente da biblioteca. Data assistida e duração em minutos são metadados explícitos; textos de apresentação nunca são analisados para recuperar domínio. Registros sem data ou duração permanecem visíveis com estado desconhecido, e conclusão não é redefinida fora de `LibraryFixtures`. Esta decisão vale somente para o protótipo e não antecipa banco, autenticação ou modelo de domínio.
 
+## JZL-ADR-007 — Direção de desempenho e navegação futura
+
+Planejar a evolução mobile-first como App Shell progressivo sobre rotas PHP tradicionais, preservando URLs, histórico e fallback sem JavaScript. Priorizar viewport, carregamento sob demanda, cache limitado, prefetch controlado e dados compartilhados antes da integração real com TMDB. A JZL-08B registra essa direção, mas não implementa SPA, navegação dinâmica, cache, prefetch, Service Worker ou infraestrutura especulativa.
+
 ## Decisões pendentes
 
 - Nome comercial definitivo.

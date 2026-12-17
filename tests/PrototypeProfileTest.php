@@ -62,7 +62,7 @@ final class PrototypeProfileTest extends TestCase
         self::assertStringNotContainsString('http://', $body);
         self::assertStringNotContainsString('Editar perfil', $body);
         self::assertStringNotContainsString('>Seguir</button>', $body);
-        self::assertStringContainsString('Indicadores sociais fictícios', $body);
+        self::assertStringContainsString('Indicadores sociais demonstrativos, sem relacionamentos funcionais.', $body);
         self::assertLessThanOrEqual(4, substr_count($body, 'prototype-profile-cover__posters') === 1 ? substr_count(explode('</div>', explode('prototype-profile-cover__posters', $body, 2)[1], 2)[0], '<img') : 0);
     }
 

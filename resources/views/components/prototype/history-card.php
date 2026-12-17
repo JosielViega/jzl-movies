@@ -18,7 +18,7 @@ $historyInitial = mb_strtoupper(mb_substr($historyItem['title'], 0, 1));
         <?php if ($historyItem['entryType'] === 'episode'): ?>
             <span>T<?= e((string) $historyItem['seasonNumber']) ?> · E<?= e((string) $historyItem['episodeNumber']) ?> — <?= e($historyItem['episodeTitle']) ?></span>
         <?php else: ?>
-            <span><?= e($historyItem['year']) ?> · Fictício</span>
+            <span><?= e($historyItem['year']) ?></span>
         <?php endif; ?>
         <small><?= e($historyItem['durationLabel']) ?></small>
     </div>

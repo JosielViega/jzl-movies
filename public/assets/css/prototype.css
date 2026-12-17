@@ -1792,3 +1792,266 @@
     .prototype-profile-journey { grid-template-columns: minmax(210px, .7fr) minmax(0, 1.6fr); align-items: center; }
     .prototype-profile-history-link { grid-column: 1 / -1; }
 }
+
+/* JZL-08B: densidade mobile e filtros progressivos compartilhados */
+.prototype-filter-panel {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--prototype-border);
+    border-radius: var(--prototype-radius-lg);
+    background: var(--prototype-surface);
+}
+
+.prototype-filter-panel__summary {
+    display: grid;
+    min-height: 52px;
+    grid-template-columns: 22px minmax(0, 1fr) auto 20px;
+    align-items: center;
+    gap: var(--prototype-space-3);
+    padding: var(--prototype-space-2) var(--prototype-space-3);
+    cursor: pointer;
+    list-style: none;
+}
+
+.prototype-filter-panel__summary::-webkit-details-marker {
+    display: none;
+}
+
+.prototype-filter-panel__summary > svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.prototype-filter-panel__copy {
+    display: grid;
+    min-width: 0;
+    gap: 1px;
+}
+
+.prototype-filter-panel__copy strong,
+.prototype-filter-panel__copy small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.prototype-filter-panel__copy strong {
+    font-size: .8rem;
+}
+
+.prototype-filter-panel__copy small {
+    color: var(--prototype-text-secondary);
+    font-size: .68rem;
+}
+
+.prototype-filter-panel__count {
+    display: grid;
+    min-width: 24px;
+    height: 24px;
+    place-items: center;
+    border-radius: var(--prototype-radius-pill);
+    background: var(--prototype-white);
+    color: var(--prototype-background);
+    font-size: .66rem;
+    font-weight: 850;
+}
+
+.prototype-filter-panel__chevron {
+    transition: transform var(--prototype-transition);
+}
+
+.prototype-filter-panel[open] .prototype-filter-panel__chevron {
+    transform: rotate(180deg);
+}
+
+.prototype-filter-panel__content {
+    min-width: 0;
+    padding: 0 var(--prototype-space-3) var(--prototype-space-3);
+    border-top: 1px solid var(--prototype-border);
+}
+
+.prototype-filter-panel__content > :first-child {
+    margin-top: var(--prototype-space-3);
+}
+
+.prototype-discovery-form,
+.prototype-discovery-form__filters,
+.prototype-discovery-form label,
+.prototype-library-controls,
+.prototype-library-tabs,
+.prototype-library-types,
+.prototype-filter-tabs {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.prototype-discovery-form__filters > label,
+.prototype-discovery-form input,
+.prototype-discovery-form select {
+    min-width: 0;
+}
+
+.prototype-filter-panel .prototype-library-controls {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.prototype-filter-panel .prototype-filter-tabs,
+.prototype-filter-panel .prototype-library-types {
+    scrollbar-color: #454750 transparent;
+    scrollbar-width: thin;
+}
+
+.prototype-filter-panel .prototype-filter-tabs::-webkit-scrollbar,
+.prototype-filter-panel .prototype-library-types::-webkit-scrollbar {
+    height: 4px;
+}
+
+.prototype-filter-panel .prototype-filter-tabs::-webkit-scrollbar-thumb,
+.prototype-filter-panel .prototype-library-types::-webkit-scrollbar-thumb {
+    border-radius: var(--prototype-radius-pill);
+    background: #454750;
+}
+
+.prototype-horizontal-track {
+    scrollbar-color: #454750 transparent;
+}
+
+.prototype-horizontal-track::-webkit-scrollbar {
+    height: 4px;
+}
+
+.prototype-page,
+.prototype-library,
+.prototype-history-timeline,
+.prototype-history-group,
+.prototype-history-list,
+.media-detail {
+    min-width: 0;
+}
+
+@media (max-width: 559px) {
+    .prototype-page {
+        gap: var(--prototype-space-6);
+    }
+
+    .prototype-section {
+        gap: var(--prototype-space-3);
+    }
+
+    .prototype-section-heading h2 {
+        font-size: clamp(1.25rem, 5vw, 1.65rem);
+    }
+
+    .prototype-horizontal-track {
+        gap: var(--prototype-space-2);
+        padding-bottom: var(--prototype-space-3);
+    }
+
+    .prototype-library {
+        gap: var(--prototype-space-3);
+    }
+
+    .prototype-library-tabs {
+        gap: var(--prototype-space-1);
+        padding: 0 0 var(--prototype-space-1);
+    }
+
+    .prototype-library-tabs a {
+        padding-inline: var(--prototype-space-2);
+        font-size: .64rem;
+    }
+
+    .prototype-discovery-form {
+        gap: var(--prototype-space-3);
+    }
+
+    .prototype-discovery-form__filters {
+        gap: var(--prototype-space-2);
+    }
+
+    .prototype-discovery-form input,
+    .prototype-discovery-form select,
+    .prototype-discovery-form__search input {
+        min-height: 44px;
+    }
+
+    .prototype-episode-card {
+        grid-template-columns: 92px minmax(0, 1fr);
+        border-radius: var(--prototype-radius-md);
+    }
+
+    .prototype-episode-card__body {
+        gap: var(--prototype-space-1) var(--prototype-space-2);
+        padding: var(--prototype-space-2);
+    }
+
+    .prototype-release-list,
+    .prototype-history-timeline,
+    .prototype-history-group,
+    .prototype-history-list {
+        gap: var(--prototype-space-2);
+    }
+
+    .prototype-release-card,
+    .prototype-history-card {
+        grid-template-columns: 64px minmax(0, 1fr);
+    }
+
+    .prototype-release-card__art {
+        width: 64px;
+    }
+
+    .prototype-history-card__art {
+        min-height: 96px;
+    }
+
+    .prototype-release-card__copy,
+    .prototype-history-card__copy {
+        padding: var(--prototype-space-2) var(--prototype-space-3);
+    }
+
+    .prototype-profile-cover {
+        min-height: 104px;
+    }
+
+    .prototype-profile-journey {
+        gap: var(--prototype-space-3);
+        padding: var(--prototype-space-3);
+    }
+
+    .prototype-profile-stats div {
+        padding: var(--prototype-space-2);
+    }
+
+    .media-detail {
+        gap: var(--prototype-space-4);
+    }
+
+    .media-detail__identity,
+    .media-detail__synopsis,
+    .media-seasons {
+        padding: var(--prototype-space-4);
+    }
+
+    .media-detail__intro h1 {
+        font-size: clamp(2.15rem, 11vw, 3.2rem);
+    }
+}
+
+@media (min-width: 560px) {
+    .prototype-filter-panel__summary {
+        min-height: 56px;
+        padding-inline: var(--prototype-space-4);
+    }
+
+    .prototype-filter-panel__content {
+        padding: 0 var(--prototype-space-4) var(--prototype-space-4);
+    }
+}

@@ -11,3 +11,5 @@ A organização cronológica, o card compacto e o tratamento explícito de datas
 ## Homologação
 
 JZL-06 e JZL-06.1 aprovadas pelo usuário em 2026-12-16. O Host revisou o SHA `c6cab550e28b75cf008f550fcf67fb9071429730` e confirmou a CI Windows/Linux 49811243696, sem reexecutar testes locais. A aprovação abrange o comportamento demonstrativo, não a integração funcional futura.
+
+Na JZL-08B, o filtro de tipo começa recolhido e seu valor validado permanece no resumo. Grupos, contagens, eventos, estados vazios e referência temporal são preservados, com cards horizontais mais densos no mobile.

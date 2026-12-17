@@ -84,3 +84,7 @@ Na JZL-02, as referências autorizadas `home-editorial-shelf.php` e `pages/home.
 - a fundação e a paleta de trabalho estão homologadas para o protótipo; nome comercial e identidade de marca definitiva continuam pendentes;
 - não há catálogo externo, TMDB, persistência, autenticação, edição de perfil ou recursos sociais;
 - a homologação do usuário abrange a fundação visual; ajustes de legibilidade/responsividade podem ser necessários conforme evoluam as telas. O Host não executou homologação local independente.
+
+## Refinamento mobile JZL-08B
+
+A direção Cinematic Minimal passa a usar um painel compartilhado em `details/summary` para pesquisa e filtros. Os controles começam recolhidos, preservam resumo textual, indicador de valores não padrão, foco visível e alvo mínimo de 44 px. Espaçamentos, cards horizontais e barras de rolagem foram compactados sem mudar paleta, proporções, cinco destinos ou mecanismos GET.
