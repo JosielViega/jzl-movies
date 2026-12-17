@@ -23,3 +23,7 @@ O histórico não implementa paginação, busca, exclusão, edição, avaliaçã
 ## Reaproveitamento do Flickary
 
 Foram consultados seletivamente `history.php`, `WatchDuration.php`, `PersonalStatistics.php` e `PersonalStatisticsRepository.php` do Flickary no SHA `ad6abcd93710966014e5d9a25860ea3574ca9deb`, sob licença MIT. Foram adaptados os padrões de agrupamento cronológico, card compacto e normalização de duração; SQL, repositórios, autenticação e domínio persistente não foram importados.
+
+## Homologação
+
+JZL-07 e JZL-07.1 aprovadas pelo usuário em 2026-12-17. O Host revisou o SHA `96bb582b87cd436436738c1124ff7226f90c2665` e confirmou a CI Windows/Linux 50046424728, sem reexecutar testes locais. A aprovação abrange o comportamento demonstrativo, não a implementação funcional futura.

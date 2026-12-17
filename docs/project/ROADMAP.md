@@ -9,11 +9,11 @@
 | JZL-04 | Detalhes de conteúdos | APPROVED |
 | JZL-05 | Minha Lista e acompanhamento | APPROVED |
 | JZL-06 | Explorar e lançamentos | APPROVED |
-| JZL-07 | Perfil e histórico | AUTOMATED_TESTS_PASSED |
-| JZL-07.1 | Refinamentos de perfil e histórico | AUTOMATED_TESTS_PASSED |
-| JZL-08 | Homologação do protótipo | PRELIMINAR |
+| JZL-07 | Perfil e histórico | APPROVED |
+| JZL-07.1 | Refinamentos de perfil e histórico | APPROVED |
+| JZL-08 | Homologação do protótipo | PLANNED |
 | JZL-09+ | Desenvolvimento funcional incremental | PRELIMINAR |
 
-JZL-00 aprovada pelo Host e pelo usuário em 2026-12-14. JZL-01 e JZL-01.1 aprovadas, homologadas e integradas pelo PR #1 no SHA `f4db03f2469bd2ce2a0af817fc557fb8a7688e38`. JZL-02 aprovada, homologada e integrada pelo PR #2 no SHA `8d3f18253c24bda2e4dc2cfcd92c749a2f818f9a`. JZL-03 aprovada, homologada e integrada pelo PR #3 no SHA `89339404273548ef9c0e847da49a6857783b9dd2`. JZL-04 e JZL-04.1 foram integradas no SHA `d96cb3eb91b41ca7c6adc95ef77a8c5e00699f46`, com CI pós-merge aprovada. JZL-05 e JZL-05.1 foram integradas pelo PR #5 no SHA `413085db2e9516be616b0bd0d46889766814407a`, com CI pós-merge aprovada. JZL-06 e JZL-06.1 foram integradas pelo PR #6 no SHA `53932b2034511830b281fa60df588a8b34a2ba5d`, com CI pós-merge aprovada. O Host revisou a JZL-07 e confirmou sua CI Windows/Linux; a JZL-07.1 passou pelos gates automatizados locais e ainda depende de CI da branch, revisão do Host e homologação manual. As etapas posteriores continuam preliminares. Este roadmap registra intenção e estado factual, não aprovação antecipada.
+JZL-00 aprovada pelo Host e pelo usuário em 2026-12-14. JZL-01 e JZL-01.1 aprovadas, homologadas e integradas pelo PR #1 no SHA `f4db03f2469bd2ce2a0af817fc557fb8a7688e38`. JZL-02 aprovada, homologada e integrada pelo PR #2 no SHA `8d3f18253c24bda2e4dc2cfcd92c749a2f818f9a`. JZL-03 aprovada, homologada e integrada pelo PR #3 no SHA `89339404273548ef9c0e847da49a6857783b9dd2`. JZL-04 e JZL-04.1 foram integradas no SHA `d96cb3eb91b41ca7c6adc95ef77a8c5e00699f46`, com CI pós-merge aprovada. JZL-05 e JZL-05.1 foram integradas pelo PR #5 no SHA `413085db2e9516be616b0bd0d46889766814407a`, com CI pós-merge aprovada. JZL-06 e JZL-06.1 foram integradas pelo PR #6 no SHA `53932b2034511830b281fa60df588a8b34a2ba5d`, com CI pós-merge aprovada. JZL-07 e JZL-07.1 aprovadas tecnicamente pelo Host e homologadas pelo usuário em 2026-12-17; integração pendente. JZL-08 inicia pela avaliação global, com refinamentos a delimitar em contrato próprio após integração. As etapas posteriores continuam preliminares. Este roadmap registra intenção e estado factual, não aprovação antecipada.
 
 As etapas `HD-01` a `HD-06` pertencem ao histórico do ModeloPHP e não constituem etapas, aprovações ou estado do JZL Movies.

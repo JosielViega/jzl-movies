@@ -27,3 +27,7 @@ A página mantém um único `h1`, landmarks existentes, texto além da cor, foco
 ## Reaproveitamento do Flickary
 
 Foram consultados seletivamente `profile.php`, `public-profile.php` e `PersonalStatistics.php` do Flickary no SHA `ad6abcd93710966014e5d9a25860ea3574ca9deb`, sob licença MIT. Foram adaptadas apenas a hierarquia compacta de identidade, estatísticas e obras recentes; autenticação, repositórios, banco, relações sociais e regras de domínio não foram importados.
+
+## Homologação
+
+JZL-07 e JZL-07.1 aprovadas pelo usuário em 2026-12-17. O Host revisou o SHA `96bb582b87cd436436738c1124ff7226f90c2665` e confirmou a CI Windows/Linux 50046424728, sem reexecutar testes locais. A aprovação abrange o comportamento demonstrativo, não a implementação funcional futura.
