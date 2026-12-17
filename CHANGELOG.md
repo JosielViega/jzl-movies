@@ -36,6 +36,8 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Changed
 
+- JZL-09A.1: concorrência e histórico da navegação dinâmica estabilizados com deduplicação de destino pendente, cancelamento ao retornar ao conteúdo visível, identidade por entrada e rolagens independentes para URLs repetidas.
+- Indicador de navegação adiado por 200 ms, sem redução de opacidade ou sucesso visual automático; âncoras nativas, feedback de ações e recuperação de falhas permanecem preservados.
 - As cinco áreas, Histórico e detalhes preservam o shell visual durante navegações elegíveis, sem introduzir cache, prefetch ou persistência.
 - JZL-08B: densidade mobile refinada em Home, Explorar, Minha Lista, Lançamentos, detalhes, Perfil e Histórico; rótulos redundantes removidos com estados, progresso, fallback e alvos de toque preservados.
 - JZL-07.1: contraste do acesso ao histórico, fallback compartilhado dos cards e formatação de tempo acumulado refinados sem alterar as fixtures existentes.

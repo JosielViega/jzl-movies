@@ -106,10 +106,6 @@
     display: contents;
 }
 
-.prototype-main.is-navigating .prototype-page__content > * {
-    opacity: .72;
-}
-
 @keyframes prototype-navigation-pulse {
     50% { transform: scale(1.35); }
 }
@@ -1096,6 +1092,14 @@
     border-width: 1px;
     opacity: 1;
     transform: translateY(0);
+}
+
+.prototype-feedback.is-navigation-announcement {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .prototype-feedback.is-error {

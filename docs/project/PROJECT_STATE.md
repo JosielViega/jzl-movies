@@ -3,11 +3,11 @@
 ## Estado estruturado
 
 <!-- project-state:start -->
-current_stage=JZL-09A
+current_stage=JZL-09A.1
 status=IMPLEMENTED
 base_branch=main
 work_branch=feat/jzl-09a-app-shell
-last_reviewed_implementation_sha=95e760c70527c8f519e2bd777b93e48dbdade9e3
+last_reviewed_implementation_sha=07e273b2a111439cc7b55568dd57cc9ad08cb31d
 manual_validation=PENDING
 <!-- project-state:end -->
 
@@ -48,5 +48,7 @@ manual_validation=PENDING
 - Usuário confirmou a homologação visual final (JZL-08C) em 2026-12-17. Host revisou código e logs da CI, sem reexecutar testes locais ou visualizar novas capturas; baseline quantitativo inválido descartado, sem percentual de ganho alegado. A fundação visual do protótipo fica homologada, sem antecipar marca definitiva ou domínio.
 - JZL-08B/JZL-08C integradas pelo PR #8 no SHA-base `854bc792277ba36c26930020b533e51882009666`; CI pós-merge [50109684278](https://github.com/JosielViega/jzl-movies/actions/runs/50109684278) concluída com sucesso antes da JZL-09A.
 - JZL-09A implementa App Shell progressivo, contrato JSON de fragmentos, navegação dinâmica cancelável, histórico/rolagem, recuperação nativa e ciclo de vida idempotente. As rotas PHP completas permanecem como fallback; não há cache, prefetch, Service Worker, TMDB ou persistência.
-- A implementação JZL-09A aguarda revisão do Host, CI da branch e homologação manual. As medições locais são diagnósticas e não representam garantia de produção.
+- O Host revisou a JZL-09A no SHA `07e273b2a111439cc7b55568dd57cc9ad08cb31d` e confirmou a CI Windows/Linux [50120067548](https://github.com/JosielViega/jzl-movies/actions/runs/50120067548), solicitando os refinamentos de estabilidade da JZL-09A.1 antes de qualquer cache de páginas.
+- JZL-09A.1 separa conteúdo renderizado, URL, entrada e operação pendente; deduplica intenções idênticas; invalida concorrência; associa rolagem a entradas estáveis; preserva âncoras; e atrasa o indicador visual por 200 ms sem ocultar conteúdo. Cache, prefetch e JZL-09B permanecem fora do escopo.
+- A implementação JZL-09A.1 aguarda revisão do Host, CI da branch e homologação manual. As medições locais são diagnósticas e não representam garantia de produção.
 - Nome comercial, marca definitiva, estados funcionais da coleção, MVP detalhado e arquitetura de domínio continuam pendentes. Contratos HD-* são referências históricas inativas.

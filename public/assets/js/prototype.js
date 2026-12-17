@@ -26,7 +26,7 @@ document.documentElement.classList.add('prototype-js');
             return;
         }
         region.replaceChildren();
-        region.classList.remove('is-visible', 'is-error');
+        region.classList.remove('is-visible', 'is-error', 'is-navigation-announcement');
     };
 
     const announce = (message) => {
@@ -39,6 +39,18 @@ document.documentElement.classList.add('prototype-js');
         region.textContent = message;
         region.classList.add('is-visible');
         feedbackTimer = window.setTimeout(clearFeedback, 3200);
+    };
+
+    const announceNavigation = (message) => {
+        const region = feedback();
+        if (!region) {
+            return;
+        }
+
+        clearFeedback();
+        region.textContent = message;
+        region.classList.add('is-navigation-announcement');
+        feedbackTimer = window.setTimeout(clearFeedback, 1600);
     };
 
     const initializeImages = (root) => {
@@ -318,6 +330,11 @@ document.documentElement.classList.add('prototype-js');
     document.addEventListener('jzl:announce', (event) => {
         if (typeof event.detail?.message === 'string') {
             announce(event.detail.message);
+        }
+    });
+    document.addEventListener('jzl:navigation-announcement', (event) => {
+        if (typeof event.detail?.message === 'string') {
+            announceNavigation(event.detail.message);
         }
     });
     document.addEventListener('jzl:clear-feedback', clearFeedback);

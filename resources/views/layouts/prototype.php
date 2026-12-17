@@ -14,9 +14,9 @@ declare(strict_types=1);
     <meta name="theme-color" content="#0C0D10">
     <meta name="description" content="Experimento visual local e sem persistência do JZL Movies.">
     <title><?= e($title ?? 'JZL Movies') ?></title>
-    <link rel="stylesheet" href="/assets/css/prototype.css?v=jzl09a">
-    <script src="/assets/js/prototype.js?v=jzl09a" defer></script>
-    <script src="/assets/js/prototype-navigation.js?v=jzl09a" defer></script>
+    <link rel="stylesheet" href="/assets/css/prototype.css?v=jzl09a1">
+    <script src="/assets/js/prototype.js?v=jzl09a1" defer></script>
+    <script src="/assets/js/prototype-navigation.js?v=jzl09a1" defer></script>
 </head>
 <body class="prototype-body">
     <a class="prototype-skip-link" href="#conteudo-prototipo">Ir para o conteúdo</a>

@@ -16,6 +16,8 @@ Este documento registra a direção arquitetural definida na JZL-08A e detalhada
 
 O App Shell mantém identificação, cabeçalho, navegações, feedback, CSS e scripts, substituindo somente a região de conteúdo por uma resposta parcial validada. URLs individuais, voltar, avançar, posição de rolagem, foco e fallback tradicional são preservados. Requisições obsoletas são canceladas e respostas tardias não podem sobrescrever a navegação atual. O contrato e as evidências estão em `APP_SHELL.md`.
 
+A JZL-09A.1 deduplica somente a operação pendente idêntica; isso não constitui cache. O estado de rolagem é limitado por entrada de histórico e não mantém páginas ou carrosséis ocultos. A percepção de espera usa limiar de 200 ms sem atraso mínimo: respostas rápidas não mostram indicador e respostas lentas preservam o conteúdo com sua aparência normal.
+
 Não existe cache de páginas nesta etapa. Uma navegação dinâmica sempre consulta a rota PHP; páginas previamente visitadas não são mantidas ocultas nem reaproveitadas como documento.
 
 ## Carregamento inicial e progressivo

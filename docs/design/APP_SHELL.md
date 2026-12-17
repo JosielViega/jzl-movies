@@ -33,13 +33,19 @@ version, title, heading, contentOwnsHeading, scenario, navigation, html
 
 Antes de aplicar uma resposta, o cliente valida status, tipo de conteúdo, ausência de redirecionamento, caminho esperado, versão, campos, cinco destinos e HTML sem elementos de shell ou scripts. A inserção é atômica: conteúdo, título, cabeçalho, navegações e identificação são sincronizados somente depois que o contrato inteiro é aceito.
 
-Navegações iniciadas pelo usuário usam `pushState`; voltar e avançar reutilizam `popstate` sem criar nova entrada. A posição de rolagem da entrada atual é registrada antes da saída e restaurada após duas etapas de renderização. A URL exibida nunca contém o marcador interno de fragmento.
+Navegações iniciadas pelo usuário usam `pushState`; voltar e avançar reutilizam `popstate` sem criar nova entrada. A URL exibida nunca contém o marcador interno de fragmento nem identificadores do shell.
+
+Desde a JZL-09A.1, cada entrada gerenciada recebe um identificador estável dentro de `history.state.jzl`. O estado separa a entrada renderizada, a URL selecionada pelo navegador e o destino pendente. Propriedades de `history.state` que não pertencem ao JZL são preservadas ao atualizar a entrada selecionada. A posição vertical é associada ao identificador, permitindo duas visitas à mesma URL com rolagens independentes; um mapa limitado às 40 entradas mais recentes evita crescimento ilimitado e o próprio estado mantém o fallback da posição.
+
+`replaceState` só registra a rolagem quando URL, identificador selecionado e conteúdo renderizado correspondem. Durante `popstate`, a rolagem da página abandonada pode ser lembrada em memória, mas os dados dela nunca sobrescrevem a entrada que o navegador acabou de selecionar. Fragmentos de âncora legítimos permanecem na URL e navegações exclusivamente por âncora continuam nativas, incluindo o skip link.
 
 ## Concorrência e recuperação
 
-Cada nova navegação cancela a requisição anterior com `AbortController`, possui timeout de 12 segundos e um número sequencial que impede respostas obsoletas de alterar a tela. O conteúdo atual permanece visível durante o carregamento, com `aria-busy` e indicação visual discreta.
+Cada operação registra destino, identificador, modo `push`/`pop`, sequência e `AbortController`. Uma intenção diferente cancela e invalida a anterior; uma repetição para o mesmo destino e contexto reutiliza a promessa pendente, sem nova requisição, timer ou entrada de histórico. Retornar ao conteúdo já visível cancela a navegação concorrente antes de qualquer retorno antecipado. Respostas obsoletas não podem alterar conteúdo, metadados, feedback, URL ou rolagem.
 
-Em falha de rede, timeout, JSON inválido ou contrato incompatível, a URL e o conteúdo permanecem coerentes. A região permanente de feedback oferece um link real para abrir o destino pelo carregamento tradicional. Se a falha ocorrer ao responder a voltar/avançar, o navegador abre a URL histórica de forma nativa.
+O timeout permanece em 12 segundos. `aria-busy` é aplicado imediatamente, mas a aparência da página não muda. Somente após 200 ms o ponto de estado existente recebe uma animação discreta; respostas mais rápidas cancelam o timer sem mostrar indicador. Não há atraso artificial, redução de opacidade nem mensagem visual de sucesso. O anúncio de conclusão permanece disponível ao leitor de tela em modo visualmente oculto. Indicadores são removidos em sucesso, falha e cancelamento, respeitando `prefers-reduced-motion`.
+
+Em falha de rede, timeout, JSON inválido ou contrato incompatível durante uma navegação comum e coerente, o conteúdo atual permanece e a região permanente de feedback oferece um link real para abrir o destino tradicionalmente. Se a URL já tiver mudado por `popstate`, ou uma nova intenção tiver começado nesse intervalo, a recuperação usa carregamento tradicional para o destino pretendido. Isso evita manter URL e conteúdo divergentes sem criar entradas artificiais ou ciclos de fallback.
 
 ## Ciclo de vida e acessibilidade
 
@@ -65,7 +71,13 @@ O QA em navegador confirmou CSS e JavaScript corretos, URL pública, um único `
 
 Em uma sequência aquecida de seis alternâncias entre Home e Explorar a 422 px, os tempos observados foram 18,1; 28,2; 23,8; 30,2; 29,1 e 29,5 ms, com mediana de 28,7 ms e uma única carga completa. Em cinco pares HTTP locais equivalentes de Explorar, a mediana foi 38,1 ms para documento completo e 28,9 ms para fragmento. São medições locais diagnósticas, sem percentual de melhoria ou garantia de produção.
 
-O ambiente de automação disponível não permitiu desabilitar JavaScript nem interceptar rede para impor atraso, resposta inválida ou falha. O fallback sem JavaScript e os ramos de concorrência/erro são cobertos pelo HTML do servidor, testes estruturais e revisão do código; a homologação manual permanece pendente.
+A JZL-09A.1 acrescenta um teste comportamental executado pelo PHPUnit em Node.js, sem dependências externas. O runtime simula DOM, fetch, timers e History API e cobre 14 cenários: A→B→A pendente, A→B→C com B tardio, deduplicação de B, popstate concorrente, nova intenção durante popstate, falha nesse intervalo, duas entradas da mesma URL com rolagens independentes, falhas normal e em popstate, timeout, JSON inválido, origem inesperada e respostas rápida/demorada. Também confirma preservação dos nós permanentes e uma única reinicialização por navegação aplicada.
+
+O navegador local continua sendo usado para os fluxos integrados reais. Quando sua superfície não oferece interceptação ou atraso de rede, esses casos permanecem exercitados pelo runtime determinístico e devem ser repetidos manualmente em DevTools na homologação. Desabilitar JavaScript também permanece parte do roteiro manual; o documento HTML completo continua coberto pelos testes HTTP. A homologação manual permanece pendente.
+
+No QA integrado da JZL-09A.1, a superfície disponível permaneceu fixa em largura efetiva de 1265 px e não expôs alteração de viewport. Foram confirmados os cinco destinos, detalhes e ação de coleção, cenário `novo`, filtros GET, voltar/avançar, restauração de 496 px, skip link com âncora preservada, ausência de overflow, uma única carga completa e ausência de sucesso visual automático. O ciclo mobile desta revisão não foi observado novamente no navegador; a matriz 320/375/422/430 px da JZL-09A permanece como evidência anterior, não como reexecução da JZL-09A.1.
+
+Roteiro manual restante: em 375 ou 422 px, usar throttling para manter B pendente e executar A→B→A, A→B→C e clique repetido em B; repetir durante Voltar/Avançar; visitar a mesma URL duas vezes com rolagens distintas; testar offline em navegação comum e popstate; confirmar indicador apenas após cerca de 200 ms; e desabilitar JavaScript para validar links, formulários, recarga, acesso direto e skip link nativos.
 
 ## Evolução delimitada
 
