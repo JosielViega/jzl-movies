@@ -37,3 +37,7 @@ A integração real com TMDB deve ocorrer somente após a validação da fundaç
 ## Restrições
 
 Permanecem PHP, MySQL e JavaScript puro, compatibilidade com HostGator e ausência de framework frontend obrigatório. Redis não é requisito inicial. IndexedDB e Service Worker dependem de avaliação posterior. Nenhuma infraestrutura especulativa, App Shell, cache de páginas, prefetch ou renderização progressiva foi implementada pela JZL-08B.
+
+## Transição para a fundação de desempenho
+
+Com a homologação visual JZL-08C em 2026-12-17, a próxima etapa planejada é JZL-09A, condicionada à integração e à CI da base. A estratégia permanece planejada. Cada implementação exige escopo e critérios de aceitação próprios, preservando a fundação visual homologada e as rotas PHP como fallback. Nenhum resultado de desempenho da arquitetura futura foi medido ou garantido nesta homologação.

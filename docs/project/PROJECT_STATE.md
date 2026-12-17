@@ -3,12 +3,12 @@
 ## Estado estruturado
 
 <!-- project-state:start -->
-current_stage=JZL-08B
-status=IMPLEMENTED
+current_stage=JZL-08C
+status=APPROVED
 base_branch=main
 work_branch=feat/jzl-08-mobile-refinement
-last_reviewed_implementation_sha=96bb582b87cd436436738c1124ff7226f90c2665
-manual_validation=PENDING
+last_reviewed_implementation_sha=95e760c70527c8f519e2bd777b93e48dbdade9e3
+manual_validation=APPROVED_BY_USER
 <!-- project-state:end -->
 
 - JZL-00 aprovada; JZL-01 e JZL-01.1 integradas pelo PR #1; JZL-02 homologada e integrada pelo PR #2 no SHA `8d3f18253c24bda2e4dc2cfcd92c749a2f818f9a`, com CI pós-merge 49339529381 aprovada.
@@ -43,5 +43,8 @@ manual_validation=PENDING
 - Usuário confirmou validação manual em 2026-12-17. O Host revisou código e logs da CI, sem reexecutar testes locais. A descrição das cores no relatório do executor estava invertida; o CSS revisado define fundo branco e texto escuro.
 - JZL-07 e JZL-07.1 integradas pelo PR #7 no SHA-base `ee556547e2c9c0c71fc3c28c4b2d987c5908c59e`; CI pós-merge [50052362668](https://github.com/JosielViega/jzl-movies/actions/runs/50052362668) aprovada antes da JZL-08B.
 - JZL-08A concluiu a avaliação global das interfaces com prioridade mobile e capturas do usuário em 422 × 980 px. A JZL-08B implementa filtros nativos recolhíveis, densidade visual consistente e documentação da estratégia futura de desempenho, sem App Shell, navegação dinâmica ou carregamento progressivo.
-- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. A implementação JZL-08B aguarda revisão do Host, CI e homologação manual; o último SHA efetivamente revisado permanece o da JZL-07.1.
+- JZL-08B aprovada tecnicamente pelo Host no SHA `95e760c70527c8f519e2bd777b93e48dbdade9e3`: 32 arquivos no escopo autorizado, contratos anteriores preservados, componente compartilhado de filtros nativos, densidade mobile refinada e documentação da estratégia de desempenho.
+- CI [50104175786](https://github.com/JosielViega/jzl-movies/actions/runs/50104175786) aprovada em PHP 8.2 Windows/Linux: 262 testes, 1619/1626 assertions e 3/0 skips respectivamente; 72 arquivos de produção, zero não classificados/conflitos e mirror íntegro de 167 arquivos.
+- Usuário confirmou a homologação visual final (JZL-08C) em 2026-12-17. Host revisou código e logs da CI, sem reexecutar testes locais ou visualizar novas capturas; baseline quantitativo inválido descartado, sem percentual de ganho alegado. A fundação visual do protótipo fica homologada, sem antecipar marca definitiva ou domínio.
+- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo: integrar a branch após os gates e delimitar JZL-09A (App Shell e navegação dinâmica). JZL-09 ainda não implementada; a estratégia documentada não representa recursos entregues.
 - Nome comercial, marca definitiva, estados funcionais da coleção, MVP detalhado e arquitetura de domínio continuam pendentes. Contratos HD-* são referências históricas inativas.
