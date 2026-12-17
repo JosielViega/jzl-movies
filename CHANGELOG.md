@@ -6,6 +6,8 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Added
 
+- JZL-07: perfil demonstrativo com identidade fictícia, estatísticas derivadas e obras assistidas recentemente.
+- Histórico cronológico derivado das fixtures, com filtros por tipo, durações estruturadas e estados vazios globais ou filtrados.
 - JZL-06: busca local com filtros combináveis sobre o catálogo fictício e prateleiras editoriais sem duplicação.
 - Agenda pessoal de filmes, temporadas e episódios, com datas ISO estruturadas, grupos cronológicos, filtros e estados sem data.
 - JZL-05: Minha Lista funcional no protótipo, com categorias derivadas, contagens globais, filtros por tipo, ordenação e estados vazios.
@@ -29,6 +31,7 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Changed
 
+- JZL-07.1: contraste do acesso ao histórico, fallback compartilhado dos cards e formatação de tempo acumulado refinados sem alterar as fixtures existentes.
 - JZL-06.1: Explorar reutiliza a grade responsiva da Minha Lista e a ordenação isolada mostra o catálogo completo; Lançamentos passa a projetar filmes lançados e estreias de temporada com datas ISO estritas, marcações e contagens visíveis coerentes.
 - Home passa a derivar futuros e recentes da mesma projeção usada pela página de Lançamentos, com limite e link para excedentes.
 - JZL-05.1: precedência e rótulos da coleção alinhados entre PHP e JavaScript, disponibilidade de Farol de Névoa corrigida e introdução da Minha Lista compactada.

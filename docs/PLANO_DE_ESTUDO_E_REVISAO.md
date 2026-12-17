@@ -480,15 +480,15 @@ Não invente autenticação/autorização. Use “não aplicável” ou “não 
 - **Saída:** JSON `{"status":"ok"}`, Content-Type JSON UTF-8 e 200.
 - **Lacuna:** sem teste específico; explicitar contrato antes de ampliá-lo.
 
-### `GET /prototipo{, /explorar, /minha-lista, /lancamentos, /perfil}?cenario={ativo|novo|em-dia}`
+### `GET /prototipo{, /explorar, /minha-lista, /lancamentos, /perfil, /perfil/historico}?cenario={ativo|novo|em-dia}`
 
 - **Ator/entrada:** navegador; `cenario` é um parâmetro GET opcional e não confiável.
 - **Validação:** `PrototypeController` aceita por allowlist estrita somente `ativo`, `novo` e `em-dia`; ausência, array ou valor inválido usa `ativo` sem refletir a entrada.
-- **Orquestração:** cinco métodos explícitos de `PrototypeController` selecionam uma página conhecida, compartilham fixtures locais de `HomeFixtures` e renderizam layout, navegação e componentes reutilizáveis. Não há resolução de view a partir da URL.
+- **Orquestração:** métodos explícitos de `PrototypeController` selecionam uma página conhecida e compartilham projeções locais. `HistoryFixtures` deriva atividade de `MediaDetailsFixtures`; `ProfileFixtures` deriva estatísticas desse histórico e reutiliza a classificação de `LibraryFixtures`. Não há resolução de view a partir da URL.
 - **Persistência/integração:** nenhuma; imagens, CSS, JavaScript e dados são locais. O banco permanece lazy e não é acessado.
-- **Saída:** experiência multipágina responsiva com Home contextual, descoberta, coleção, agenda, perfil demonstrativo, navegação adaptativa e fallback de imagem.
+- **Saída:** experiência multipágina responsiva com Home contextual, descoberta, coleção, agenda, perfil, histórico demonstrativo, navegação adaptativa e fallback de imagem.
 - **Estado no cliente:** marcação de episódio somente em memória; reload restaura o estado inicial.
-- **Cobertura:** `PrototypeControllerTest` verifica a Home e seus cenários; `PrototypeNavigationTest` percorre rotas, destino ativo, preservação do cenário, estados vazios, assets e 404; `HomeFixturesTest` verifica datas, estados e separação editorial. Qualidade visual permanece manual.
+- **Cobertura:** testes de Controller e navegação percorrem rotas, destinos ativos, preservação do cenário, estados vazios, assets e 404. Testes específicos de histórico e perfil verificam derivação, filtros, ordenação, datas, durações, totais e apresentação. Qualidade visual permanece manual.
 
 ### Fallback 404
 

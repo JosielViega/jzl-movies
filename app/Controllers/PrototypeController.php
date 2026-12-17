@@ -9,8 +9,10 @@ use App\Core\Response;
 use App\Core\View;
 use App\Prototype\HomeFixtures;
 use App\Prototype\DiscoveryFixtures;
+use App\Prototype\HistoryFixtures;
 use App\Prototype\LibraryFixtures;
 use App\Prototype\MediaDetailsFixtures;
+use App\Prototype\ProfileFixtures;
 use App\Prototype\ReleaseFixtures;
 
 final class PrototypeController
@@ -65,6 +67,8 @@ final class PrototypeController
     private readonly MediaDetailsFixtures $mediaFixtures;
     private readonly DiscoveryFixtures $discoveryFixtures;
     private readonly ReleaseFixtures $releaseFixtures;
+    private readonly HistoryFixtures $historyFixtures;
+    private readonly ProfileFixtures $profileFixtures;
 
     public function __construct(
         private readonly Request $request,
@@ -74,11 +78,15 @@ final class PrototypeController
         ?LibraryFixtures $libraryFixtures = null,
         ?DiscoveryFixtures $discoveryFixtures = null,
         ?ReleaseFixtures $releaseFixtures = null,
+        ?HistoryFixtures $historyFixtures = null,
+        ?ProfileFixtures $profileFixtures = null,
     ) {
         $this->mediaFixtures = $mediaFixtures ?? new MediaDetailsFixtures();
         $this->libraryFixtures = $libraryFixtures ?? new LibraryFixtures($this->mediaFixtures);
         $this->discoveryFixtures = $discoveryFixtures ?? new DiscoveryFixtures($this->mediaFixtures);
         $this->releaseFixtures = $releaseFixtures ?? new ReleaseFixtures($this->mediaFixtures);
+        $this->historyFixtures = $historyFixtures ?? new HistoryFixtures($this->mediaFixtures);
+        $this->profileFixtures = $profileFixtures ?? new ProfileFixtures($this->historyFixtures, $this->libraryFixtures);
         $this->fixtures = $fixtures ?? new HomeFixtures($this->mediaFixtures, $this->libraryFixtures, $this->releaseFixtures);
     }
 
@@ -105,6 +113,50 @@ final class PrototypeController
     public function profile(): Response
     {
         return $this->renderPage('profile');
+    }
+
+    public function history(): Response
+    {
+        $scenario = $this->resolveScenario($this->request->query('cenario'));
+        $type = $this->resolveLibraryValue($this->request->query('tipo'), HistoryFixtures::TYPES, 'todos');
+        $history = $this->historyFixtures->forScenario($scenario, $type);
+        foreach ($history['items'] as &$item) {
+            $item['href'] = $this->scenarioUrl('/prototipo/titulo/' . $item['mediaId'], $scenario);
+        }
+        unset($item);
+        foreach ($history['groups'] as &$group) {
+            foreach ($group['items'] as &$item) {
+                $item['href'] = $this->scenarioUrl('/prototipo/titulo/' . $item['mediaId'], $scenario);
+            }
+            unset($item);
+        }
+        unset($group);
+        $history['typeLinks'] = [];
+        foreach (HistoryFixtures::TYPES as $value => $label) {
+            $history['typeLinks'][$value] = $this->historyUrl($scenario, $value);
+        }
+        $history['clearTypeUrl'] = $history['typeLinks']['todos'];
+
+        $pageLinks = [];
+        foreach (self::PAGES as $key => $destination) {
+            $pageLinks[$key] = $this->scenarioUrl($destination['path'], $scenario);
+        }
+
+        return Response::html($this->view->render('pages/prototype/history', [
+            'title' => 'Histórico demonstrativo — JZL Movies',
+            'pageHeading' => 'Histórico',
+            'activePage' => 'profile',
+            'currentPath' => '/prototipo/perfil/historico',
+            'pageLinks' => $pageLinks,
+            'navigationItems' => $this->navigationItems('profile', $scenario, false),
+            'scenario' => $scenario,
+            'scenarioLabels' => $this->scenarioLabels(),
+            'referenceDate' => HistoryFixtures::REFERENCE_DATE,
+            'referenceDateLabel' => HomeFixtures::REFERENCE_DATE_LABEL,
+            'history' => $history,
+            'profileUrl' => $pageLinks['profile'],
+            'footerQuery' => ['tipo' => $type],
+        ], 'layouts/prototype'));
     }
 
     public function media(string $id): Response
@@ -220,6 +272,14 @@ final class PrototypeController
             $releasesPage['clearTypeUrl'] = $releasesPage['typeLinks']['todos'];
             $pageData['releasesPage'] = $releasesPage;
             $footerQuery = ['tipo' => $type];
+        } elseif ($pageKey === 'profile') {
+            $profile = $this->profileFixtures->forScenario($scenario);
+            foreach ($profile['recent'] as &$item) {
+                $item['href'] = $this->scenarioUrl('/prototipo/titulo/' . $item['id'], $scenario);
+            }
+            unset($item);
+            $pageData['profile'] = $profile;
+            $pageData['historyUrl'] = $this->historyUrl($scenario, 'todos');
         }
 
         return Response::html($this->view->render($page['view'], [
@@ -230,11 +290,7 @@ final class PrototypeController
             'pageLinks' => $pageLinks,
             'navigationItems' => $this->navigationItems($pageKey, $scenario),
             'scenario' => $scenario,
-            'scenarioLabels' => [
-                'ativo' => 'Usuário ativo',
-                'novo' => 'Usuário novo',
-                'em-dia' => 'Usuário em dia',
-            ],
+            'scenarioLabels' => $this->scenarioLabels(),
             'referenceDate' => HomeFixtures::REFERENCE_DATE,
             'referenceDateLabel' => HomeFixtures::REFERENCE_DATE_LABEL,
             'libraryWatchingUrl' => $this->libraryUrl($scenario, 'assistindo', 'todos', 'atividade'),
@@ -244,8 +300,8 @@ final class PrototypeController
         ], 'layouts/prototype'));
     }
 
-    /** @return list<array{label:string,icon:string,href:string,active:bool}> */
-    private function navigationItems(?string $activePage, string $scenario): array
+    /** @return list<array{label:string,icon:string,href:string,active:bool,current:bool}> */
+    private function navigationItems(?string $activePage, string $scenario, bool $markCurrent = true): array
     {
         $items = [];
 
@@ -255,6 +311,7 @@ final class PrototypeController
                 'icon' => $page['icon'],
                 'href' => $this->scenarioUrl($page['path'], $scenario),
                 'active' => $key === $activePage,
+                'current' => $markCurrent && $key === $activePage,
             ];
         }
 
@@ -274,6 +331,24 @@ final class PrototypeController
             'tipo' => $type,
             'ordem' => $order,
         ], '', '&', PHP_QUERY_RFC3986);
+    }
+
+    private function historyUrl(string $scenario, string $type): string
+    {
+        return '/prototipo/perfil/historico?' . http_build_query([
+            'cenario' => $scenario,
+            'tipo' => $type,
+        ], '', '&', PHP_QUERY_RFC3986);
+    }
+
+    /** @return array<string, string> */
+    private function scenarioLabels(): array
+    {
+        return [
+            'ativo' => 'Usuário ativo',
+            'novo' => 'Usuário novo',
+            'em-dia' => 'Usuário em dia',
+        ];
     }
 
     /** @param array<string, mixed> $data @return array<string, mixed> */

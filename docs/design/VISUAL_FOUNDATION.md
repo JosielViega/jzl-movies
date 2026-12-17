@@ -36,6 +36,8 @@ Tipografia `system-ui` com fallbacks nativos, sem fontes externas. Pôsteres usa
 - card de pôster com tipo, ano e fallback;
 - variação do card de pôster com categoria, progresso e estado para a grade da Minha Lista;
 - feedback temporário em região `aria-live`.
+- cabeçalho compacto de perfil com capa de pôsteres, identidade e resumo estatístico;
+- card horizontal de histórico com imagem 2:3, metadados e duração explícita.
 
 Os cinco destinos são páginas reais do protótipo, renderizadas no servidor. A definição compartilhada alimenta sidebar e navegação inferior, com `aria-current="page"` calculado no servidor e cenário validado preservado nos links.
 
@@ -48,6 +50,8 @@ Os cinco destinos são páginas reais do protótipo, renderizadas no servidor. A
 As trilhas usam `overflow-x: auto`, `overscroll-behavior-inline: contain`, scroll-snap localizado e barras discretas que preservam a indicação de continuidade. O documento bloqueia overflow horizontal global apenas no layout do protótipo.
 
 A Minha Lista usa grade própria em vez de trilha: duas colunas em 320 px, três entre 375 e 559 px e preenchimento progressivo em telas maiores. O mesmo contêiner de imagem esconde o fallback quando a imagem está válida e o restaura para ausência conhecida ou erro de carregamento.
+
+Perfil e histórico mantêm a mesma escala e os mesmos tokens: o resumo estatístico passa de duas para quatro colunas quando há espaço, e o histórico passa de uma para duas colunas somente no desktop. Verde continua reservado ao tempo assistido e demais estados positivos; filtros, datas e superfícies permanecem neutros.
 
 ## Interação demonstrativa
 
@@ -76,7 +80,7 @@ Na JZL-02, as referências autorizadas `home-editorial-shelf.php` e `pages/home.
 
 ## Limitações e pendências
 
-- conteúdo, progresso e identidade de perfil são demonstrativos; a navegação entre páginas é real, mas não representa domínio funcional;
+- conteúdo, progresso, identidade, histórico e estatísticas de perfil são demonstrativos; a navegação entre páginas é real, mas não representa domínio funcional;
 - a fundação e a paleta de trabalho estão homologadas para o protótipo; nome comercial e identidade de marca definitiva continuam pendentes;
-- não há catálogo, TMDB, persistência, busca, autenticação ou perfil;
+- não há catálogo externo, TMDB, persistência, autenticação, edição de perfil ou recursos sociais;
 - a homologação do usuário abrange a fundação visual; ajustes de legibilidade/responsividade podem ser necessários conforme evoluam as telas. O Host não executou homologação local independente.

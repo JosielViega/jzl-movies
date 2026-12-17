@@ -3,11 +3,11 @@
 ## Estado estruturado
 
 <!-- project-state:start -->
-current_stage=JZL-06.1
+current_stage=JZL-07.1
 status=APPROVED
 base_branch=main
-work_branch=feat/jzl-06-discovery-releases
-last_reviewed_implementation_sha=c6cab550e28b75cf008f550fcf67fb9071429730
+work_branch=feat/jzl-07-profile-history
+last_reviewed_implementation_sha=96bb582b87cd436436738c1124ff7226f90c2665
 manual_validation=APPROVED_BY_USER
 <!-- project-state:end -->
 
@@ -32,5 +32,14 @@ manual_validation=APPROVED_BY_USER
 - JZL-06.1 aprovada tecnicamente pelo Host no SHA `c6cab550e28b75cf008f550fcf67fb9071429730`: 23 arquivos no delta e 28 no escopo acumulado, contrato JZL-06 preservado, grade compartilhada, tokens corrigidos, projeções temporais e contagens consistentes.
 - CI [49811243696](https://github.com/JosielViega/jzl-movies/actions/runs/49811243696) aprovada em PHP 8.2 Windows/Linux: 235 testes, 1444/1451 assertions e 3/0 skips respectivamente; 67 arquivos de produção, zero não classificados/conflitos e mirror íntegro de 162 arquivos.
 - Usuário confirmou homologação manual em 2026-12-16. O Host revisou código e logs da CI, sem reexecutar testes locais ou visualizar capturas refinadas.
-- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo: integrar a branch após os gates e delimitar JZL-07 (Perfil e histórico).
+- JZL-06 e JZL-06.1 integradas pelo PR #6 no SHA-base `53932b2034511830b281fa60df588a8b34a2ba5d`; CI pós-merge [49842473524](https://github.com/JosielViega/jzl-movies/actions/runs/49842473524) aprovada antes do início desta tarefa.
+- JZL-07 implementa Perfil e Histórico demonstrativos derivados das mesmas fixtures de detalhes e biblioteca. O cenário ativo contém 1 filme e 11 episódios, totalizando 597 minutos conhecidos; `em-dia` contém 1 filme e 16 episódios, totalizando 817 minutos; `novo` permanece zerado.
+- O histórico usa datas e durações estruturadas, filtros por tipo, agrupamento cronológico e estados vazios distintos. Não introduz banco, autenticação, persistência, avaliações ou recursos sociais.
+- O Host revisou a JZL-07 no SHA `ede12c93f9f95fbe639f4bb65e386b78f2c15cd8` e confirmou a CI Windows/Linux [49872980098](https://github.com/JosielViega/jzl-movies/actions/runs/49872980098), solicitando exclusivamente os três refinamentos da JZL-07.1.
+- JZL-07.1 corrige a especificidade do acesso ao histórico, alinha os cards ao fallback compartilhado e separa duração individual de tempo acumulado sem alterar catálogo, marcações, datas ou contrato.
+- Gates locais da JZL-07.1 concluídos: 256 testes e 1580 assertions, 3 skips esperados; auditoria com 71 arquivos de produção e zero não classificados/conflitos; mirror íntegro com 166 arquivos; contrato JZL-07 preservado e aprovado objetivamente.
+- JZL-07.1 aprovada tecnicamente pelo Host no SHA `96bb582b87cd436436738c1124ff7226f90c2665`: 11 arquivos no delta e 29 no escopo acumulado, contrato JZL-07 preservado, correções de contraste, fallback e duração acumulada confirmadas.
+- CI [50046424728](https://github.com/JosielViega/jzl-movies/actions/runs/50046424728) aprovada em PHP 8.2 Windows/Linux: 256 testes, 1580/1587 assertions e 3/0 skips respectivamente; 71 arquivos de produção, zero não classificados/conflitos e mirror íntegro de 166 arquivos.
+- Usuário confirmou validação manual em 2026-12-17. O Host revisou código e logs da CI, sem reexecutar testes locais. A descrição das cores no relatório do executor estava invertida; o CSS revisado define fundo branco e texto escuro.
+- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo: integrar a branch após os gates e iniciar avaliação global JZL-08A, sem autorizar implementação de refinamentos antes da definição do escopo.
 - Nome comercial, marca definitiva, estados funcionais da coleção, MVP detalhado e arquitetura de domínio continuam pendentes. Contratos HD-* são referências históricas inativas.

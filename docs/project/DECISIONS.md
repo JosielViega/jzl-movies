@@ -20,6 +20,10 @@ Adotar a direção Cinematic Minimal, mobile-first, visual e minimalista como fu
 
 Usar rotas GET explícitas, renderização PHP no servidor e links nativos para as cinco páginas demonstrativas. O cenário validado via query string acompanha os links e o seletor, sem sessão adicional, SPA, AJAX ou persistência. Esta decisão valida a composição compartilhada e não define arquitetura de domínio futura.
 
+## JZL-ADR-006 — Perfil e histórico como projeções demonstrativas
+
+Derivar histórico e estatísticas das fixtures estruturadas de detalhes e da classificação existente da biblioteca. Data assistida e duração em minutos são metadados explícitos; textos de apresentação nunca são analisados para recuperar domínio. Registros sem data ou duração permanecem visíveis com estado desconhecido, e conclusão não é redefinida fora de `LibraryFixtures`. Esta decisão vale somente para o protótipo e não antecipa banco, autenticação ou modelo de domínio.
+
 ## Decisões pendentes
 
 - Nome comercial definitivo.

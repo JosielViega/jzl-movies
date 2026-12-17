@@ -11,14 +11,17 @@ A JZL-03 transforma o protótipo homologado em uma experiência multipágina tra
 | Minha Lista | `/prototipo/minha-lista` | Episódios e coleção demonstrativa |
 | Lançamentos | `/prototipo/lancamentos` | Agenda futura e disponibilidades recentes |
 | Perfil | `/prototipo/perfil` | Identidade demonstrativa e escopo futuro |
+| Histórico | `/prototipo/perfil/historico` | Atividade demonstrativa derivada das fixtures |
 
-As cinco rotas são GET explícitos no Router existente. Não há rota genérica, SPA, AJAX ou interceptação de links; histórico, voltar, avançar, teclado e acesso direto permanecem nativos do navegador.
+As rotas são GET explícitos no Router existente. Não há rota genérica, SPA, AJAX ou interceptação de links; histórico do navegador, voltar, avançar, teclado e acesso direto permanecem nativos.
 
 ## Layout e destinos ativos
 
 `layouts/prototype.php` reúne cabeçalho, identificação provisória JZL Movies, navegação lateral, navegação inferior, conteúdo, seletor de cenário, nota de dados fictícios e feedback acessível. Uma única definição de destinos no `PrototypeController` alimenta ambas as navegações.
 
 O Controller determina a página ativa. Cada navegação aplica `aria-current="page"` somente ao link correspondente; o logotipo sempre aponta para Início. Todos os destinos permanecem links reais nos três cenários.
+
+Na subpágina de histórico, Perfil recebe apenas o estilo de seção associada. O link não usa `aria-current="page"`, pois seu destino não corresponde à URL atual; uma ação contextual retorna ao perfil.
 
 ## Preservação dos cenários
 
@@ -27,6 +30,8 @@ Os únicos cenários aceitos continuam sendo `ativo`, `novo` e `em-dia`. Cada li
 Não há sessão adicional, cookie, `localStorage` ou persistência. A marcação demonstrativa de episódio continua existindo somente durante a vida da página.
 
 Na Minha Lista, `categoria`, `tipo` e `ordem` são parâmetros GET independentes com allowlists estritas. Categorias, filtros, ordenação, seletor de cenário e links para detalhes preservam somente valores já validados. O seletor de cenário também preserva os filtros válidos da biblioteca; entrada inválida ou em formato de array retorna aos padrões sem reflexão.
+
+No histórico, `tipo` aceita apenas `todos`, `filmes`, `series` e `animes`. Filtros, seletor de cenário, retorno ao perfil e links para detalhes preservam somente o cenário e o tipo já validados.
 
 ## Componentes e estados vazios
 
@@ -45,4 +50,4 @@ O fallback de pôster separa o aviso de imagem indisponível da etiqueta de tipo
 
 ## Limitações
 
-As páginas validam navegação e composição, não funcionalidades finais. Busca, filtros, detalhes, calendário completo, notificações, autenticação, edição de perfil, histórico, estatísticas e recursos sociais permanecem fora da JZL-03. O usuário informou execução e aprovação do roteiro manual mobile/desktop em 2026-12-14. O Host confirmou a CI e revisou o código do SHA `561aaa1b7ecde4879f1ef5bd20129f00bf4d845b`, sem executar testes locais independentes.
+As páginas validam navegação e composição, não funcionalidades finais. A JZL-07 acrescenta perfil, histórico e estatísticas estritamente demonstrativos; autenticação, edição, persistência, avaliações e recursos sociais continuam fora do protótipo. O usuário informou execução e aprovação do roteiro manual original mobile/desktop em 2026-12-14. O Host confirmou a CI e revisou o código do SHA `561aaa1b7ecde4879f1ef5bd20129f00bf4d845b`, sem executar testes locais independentes; a extensão JZL-07 ainda requer revisão e homologação próprias.

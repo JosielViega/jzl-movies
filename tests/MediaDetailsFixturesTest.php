@@ -44,6 +44,9 @@ final class MediaDetailsFixturesTest extends TestCase
         self::assertSame('released', $releasedMovie['releaseState']);
         self::assertSame('2024-07-18', $releasedMovie['releaseDateIso']);
         self::assertSame('2023-05-12', $this->fixtures->forId('ultimo-fotograma', 'ativo')['releaseDateIso']);
+        self::assertSame(107, $releasedMovie['durationMinutes']);
+        self::assertSame(99, $this->fixtures->forId('ultimo-fotograma', 'ativo')['durationMinutes']);
+        self::assertSame('2026-12-12', $this->fixtures->forId('ultimo-fotograma', 'ativo')['watchedAtIso']);
         self::assertSame('future', $futureMovie['releaseState']);
         self::assertCount(2, $series['seasons']);
         self::assertSame('Anime', $anime['type']);
@@ -143,6 +146,19 @@ final class MediaDetailsFixturesTest extends TestCase
         self::assertContains('available', $states);
         self::assertContains('future', $states);
         self::assertContains('unknown', $states);
+    }
+
+    public function testStructuredDurationsAndWatchedDatesMatchExistingLabels(): void
+    {
+        $episode = $this->fixtures->forId('orbita-nove', 'ativo')['seasons'][0]['episodes'][0];
+        $unknown = $this->fixtures->forId('sinal-de-inverno', 'ativo')['seasons'][1]['episodes'][0];
+
+        self::assertSame('48 min', $episode['duration']);
+        self::assertSame(48, $episode['durationMinutes']);
+        self::assertSame('2026-10-02', $episode['watchedAtIso']);
+        self::assertSame('Duração a confirmar', $unknown['duration']);
+        self::assertNull($unknown['durationMinutes']);
+        self::assertNull($unknown['watchedAtIso']);
     }
 
     public function testFarolDeNevoaKeepsUnknownAvailabilityWithoutInventedRelease(): void
