@@ -8,7 +8,7 @@
 
 Datas ISO são validadas como calendário, não podem superar **18 de dezembro de 2026** nem anteceder a disponibilidade conhecida. Datas ausentes ou inválidas não apagam o registro: ele aparece no grupo `Data não informada`, depois dos grupos datados. A ordenação é data decrescente e ID estável como desempate. Os grupos recentes usam `Hoje` e `Ontem`; os demais usam data localizada em português.
 
-Duração aceita somente minutos inteiros positivos dentro do limite da fixture. Valores ausentes ou inválidos são exibidos como `Duração não informada` e não entram na soma de tempo do perfil. Não há inferência a partir de rótulos textuais.
+Duração individual aceita somente minutos inteiros positivos até 65.535. Valores ausentes ou inválidos são exibidos como `Duração não informada` e não entram na soma de tempo do perfil. A formatação do total acumulado é separada, aceita inteiros não negativos sem o limite individual e usa aritmética de horas e minutos, nunca `DateTime`. Não há inferência a partir de rótulos textuais.
 
 ## Filtros e estados vazios
 
@@ -16,7 +16,7 @@ Os filtros alteram somente a projeção visível, preservando cenário e rota. S
 
 ## Acessibilidade, responsividade e limites
 
-Os filtros são links reais com estado atual textual, foco visível e alvos mínimos. A lista usa uma coluna no mobile e duas no desktop quando os cards preservam largura legível; a imagem mantém proporção 2:3 e fallback local. A navegação destaca Perfil como seção associada, mas não aplica `aria-current="page"` ao link de Perfil enquanto o histórico está aberto.
+Os filtros são links reais com estado atual textual, foco visível e alvos mínimos. A lista usa uma coluna no mobile e duas no desktop quando os cards preservam largura legível; a imagem mantém proporção 2:3 e fallback local. O mecanismo compartilhado oculta o fallback somente quando a imagem carrega e o restaura com `is-missing` em falha real, sem tratamento paralelo no componente. A navegação destaca Perfil como seção associada, mas não aplica `aria-current="page"` ao link de Perfil enquanto o histórico está aberto.
 
 O histórico não implementa paginação, busca, exclusão, edição, avaliação, sincronização, API, banco ou persistência. Recarregar apenas recalcula as mesmas fixtures locais.
 

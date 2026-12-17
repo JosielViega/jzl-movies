@@ -3,11 +3,11 @@
 ## Estado estruturado
 
 <!-- project-state:start -->
-current_stage=JZL-07
+current_stage=JZL-07.1
 status=AUTOMATED_TESTS_PASSED
 base_branch=main
 work_branch=feat/jzl-07-profile-history
-last_reviewed_implementation_sha=c6cab550e28b75cf008f550fcf67fb9071429730
+last_reviewed_implementation_sha=ede12c93f9f95fbe639f4bb65e386b78f2c15cd8
 manual_validation=PENDING
 <!-- project-state:end -->
 
@@ -35,6 +35,8 @@ manual_validation=PENDING
 - JZL-06 e JZL-06.1 integradas pelo PR #6 no SHA-base `53932b2034511830b281fa60df588a8b34a2ba5d`; CI pós-merge [49842473524](https://github.com/JosielViega/jzl-movies/actions/runs/49842473524) aprovada antes do início desta tarefa.
 - JZL-07 implementa Perfil e Histórico demonstrativos derivados das mesmas fixtures de detalhes e biblioteca. O cenário ativo contém 1 filme e 11 episódios, totalizando 597 minutos conhecidos; `em-dia` contém 1 filme e 16 episódios, totalizando 817 minutos; `novo` permanece zerado.
 - O histórico usa datas e durações estruturadas, filtros por tipo, agrupamento cronológico e estados vazios distintos. Não introduz banco, autenticação, persistência, avaliações ou recursos sociais.
-- Gates locais concluídos: 254 testes e 1568 assertions, 3 skips esperados; auditoria com 71 arquivos de produção e zero não classificados/conflitos; mirror íntegro com 166 arquivos; contrato JZL-07 aprovado objetivamente. CI da branch, revisão do Host e homologação manual permanecem pendentes neste registro.
-- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo autorizado: concluir os gates da JZL-07 e submetê-la à revisão do Host; a JZL-08 não foi iniciada.
+- O Host revisou a JZL-07 no SHA `ede12c93f9f95fbe639f4bb65e386b78f2c15cd8` e confirmou a CI Windows/Linux [49872980098](https://github.com/JosielViega/jzl-movies/actions/runs/49872980098), solicitando exclusivamente os três refinamentos da JZL-07.1.
+- JZL-07.1 corrige a especificidade do acesso ao histórico, alinha os cards ao fallback compartilhado e separa duração individual de tempo acumulado sem alterar catálogo, marcações, datas ou contrato.
+- Gates locais da JZL-07.1 concluídos: 256 testes e 1580 assertions, 3 skips esperados; auditoria com 71 arquivos de produção e zero não classificados/conflitos; mirror íntegro com 166 arquivos; contrato JZL-07 preservado e aprovado objetivamente.
+- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo autorizado: submeter a JZL-07.1 à revisão do Host e manter a homologação manual pendente; a JZL-08 não foi iniciada.
 - Nome comercial, marca definitiva, estados funcionais da coleção, MVP detalhado e arquitetura de domínio continuam pendentes. Contratos HD-* são referências históricas inativas.

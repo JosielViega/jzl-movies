@@ -10,7 +10,7 @@ Até seis obras distintas assistidas recentemente reutilizam `poster-section.php
 
 ## Derivação das estatísticas
 
-`ProfileFixtures` consome a projeção de `HistoryFixtures` e a classificação de `LibraryFixtures`, sem manter uma segunda fonte de progresso. Filmes e episódios são contados a partir de registros válidos do histórico. O total de tempo soma somente durações estruturadas conhecidas; registros sem duração continuam contabilizados e tornam explícita a parcialidade do total. Séries e animes concluídos reutilizam a categoria `assistidos` da biblioteca, evitando redefinir conclusão.
+`ProfileFixtures` consome a projeção de `HistoryFixtures` e a classificação de `LibraryFixtures`, sem manter uma segunda fonte de progresso. Filmes e episódios são contados a partir de registros válidos do histórico. O total de tempo soma somente durações estruturadas conhecidas e pode ultrapassar o limite de uma duração individual; registros sem duração continuam contabilizados e tornam explícita a parcialidade do total. Séries e animes concluídos reutilizam a categoria `assistidos` da biblioteca, evitando redefinir conclusão.
 
 Com a referência fixa em **18 de dezembro de 2026**, as fixtures produzem:
 
@@ -22,7 +22,7 @@ Com a referência fixa em **18 de dezembro de 2026**, as fixtures produzem:
 
 ## Acessibilidade, responsividade e limites
 
-A página mantém um único `h1`, landmarks existentes, texto além da cor, foco visível e alvos mínimos. O resumo usa duas colunas nas menores larguras e quatro quando há espaço; a capa e as prateleiras permanecem compactas de 320 px ao desktop. Não há avaliações, gráficos, metas, edição, compartilhamento ou recursos sociais. Os números são projeções demonstrativas e não definem o futuro modelo de domínio.
+A página mantém um único `h1`, landmarks existentes, texto além da cor, foco visível e alvos mínimos. O acesso ao histórico usa fundo branco e texto escuro com especificidade local, sem alterar globalmente os links. O resumo usa duas colunas nas menores larguras e quatro quando há espaço; a capa e as prateleiras permanecem compactas de 320 px ao desktop. Não há avaliações, gráficos, metas, edição, compartilhamento ou recursos sociais. Os números são projeções demonstrativas e não definem o futuro modelo de domínio.
 
 ## Reaproveitamento do Flickary
 

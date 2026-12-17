@@ -128,6 +128,21 @@ final class HistoryFixtures
         if ($minutes === null) {
             return 'Duração não informada';
         }
+
+        return self::formatMinutes($minutes);
+    }
+
+    public static function formatAccumulatedDuration(int $minutes): string
+    {
+        if ($minutes < 0) {
+            throw new \InvalidArgumentException('Accumulated duration cannot be negative.');
+        }
+
+        return self::formatMinutes($minutes);
+    }
+
+    private static function formatMinutes(int $minutes): string
+    {
         if ($minutes < 60) {
             return $minutes . ' min';
         }

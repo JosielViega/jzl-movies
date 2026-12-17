@@ -73,7 +73,7 @@ final class ProfileFixtures
                 'animeCompleted' => count(array_filter($completed, static fn (array $item): bool => $item['type'] === 'Anime')),
                 'totalRecords' => count($records),
                 'knownMinutes' => $knownMinutes,
-                'knownTimeLabel' => $knownMinutes === 0 ? '0 min' : HistoryFixtures::formatDuration($knownMinutes),
+                'knownTimeLabel' => HistoryFixtures::formatAccumulatedDuration($knownMinutes),
                 'unknownDurationRecords' => $unknownDuration,
                 'isPartialTime' => $unknownDuration > 0,
             ],

@@ -63,4 +63,31 @@ final class ProfileFixturesTest extends TestCase
         self::assertSame(1, $statistics['unknownDurationRecords']);
         self::assertTrue($statistics['isPartialTime']);
     }
+
+    public function testMultipleValidRecordsCanAccumulateBeyondIndividualLimit(): void
+    {
+        $media = [
+            $this->syntheticMovie('long-one', 60000),
+            $this->syntheticMovie('long-two', 60000),
+            $this->syntheticMovie('unknown', 66000),
+        ];
+        $statistics = (new ProfileFixtures(new HistoryFixtures(mediaOverride: $media)))
+            ->forScenario('ativo')['statistics'];
+
+        self::assertSame(3, $statistics['totalRecords']);
+        self::assertSame(120000, $statistics['knownMinutes']);
+        self::assertSame('2000 h', $statistics['knownTimeLabel']);
+        self::assertSame(1, $statistics['unknownDurationRecords']);
+        self::assertTrue($statistics['isPartialTime']);
+    }
+
+    /** @return array<string, mixed> */
+    private function syntheticMovie(string $id, mixed $duration): array
+    {
+        return [
+            'id'=>$id,'title'=>$id,'type'=>'Filme','year'=>'2026','image'=>null,
+            'releaseState'=>'released','releaseDateIso'=>'2026-01-01','watched'=>true,
+            'watchedAtIso'=>'2026-12-18','durationMinutes'=>$duration,'seasons'=>[],
+        ];
+    }
 }

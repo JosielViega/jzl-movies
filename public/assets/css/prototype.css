@@ -1742,7 +1742,7 @@
 .prototype-profile-stats small { display: block; margin-top: var(--prototype-space-1); color: var(--prototype-text-secondary); font-size: .58rem; }
 .prototype-profile-history-link,
 .prototype-history-back { display: inline-flex; min-height: 44px; align-items: center; width: fit-content; font-size: .78rem; font-weight: 800; }
-.prototype-profile-history-link { padding: 0 var(--prototype-space-4); border-radius: var(--prototype-radius-pill); background: var(--prototype-white); color: var(--prototype-background); }
+.prototype-body a.prototype-profile-history-link { padding: 0 var(--prototype-space-4); border-radius: var(--prototype-radius-pill); background: var(--prototype-white); color: var(--prototype-background); }
 
 .prototype-history-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--prototype-space-2) var(--prototype-space-4); }
 .prototype-history-intro p { margin: 0; color: var(--prototype-text-secondary); font-size: .76rem; }
@@ -1765,7 +1765,6 @@
 .prototype-history-card__art { position: relative; display: block; min-height: 108px; overflow: hidden; background: var(--prototype-surface-raised); }
 .prototype-history-card__art img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; }
 .prototype-history-card__art .prototype-image-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--prototype-text-secondary); font-size: 1.5rem; font-weight: 850; }
-.prototype-history-card__art.has-image .prototype-image-fallback { visibility: hidden; }
 .prototype-history-card__copy { display: grid; min-width: 0; align-content: center; gap: var(--prototype-space-1); padding: var(--prototype-space-3); }
 .prototype-history-card__copy p,
 .prototype-history-card__copy h3 { margin: 0; }

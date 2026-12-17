@@ -72,6 +72,17 @@ final class HistoryFixturesTest extends TestCase
         self::assertSame('Duração não informada', HistoryFixtures::formatDuration(null));
     }
 
+    public function testAccumulatedDurationFormattingDoesNotUseIndividualLimit(): void
+    {
+        self::assertSame('0 min', HistoryFixtures::formatAccumulatedDuration(0));
+        self::assertSame('48 min', HistoryFixtures::formatAccumulatedDuration(48));
+        self::assertSame('9 h 57 min', HistoryFixtures::formatAccumulatedDuration(597));
+        self::assertSame('13 h 37 min', HistoryFixtures::formatAccumulatedDuration(817));
+        self::assertSame('1000 h', HistoryFixtures::formatAccumulatedDuration(60000));
+        self::assertSame('1100 h', HistoryFixtures::formatAccumulatedDuration(66000));
+        self::assertSame('2000 h 1 min', HistoryFixtures::formatAccumulatedDuration(120001));
+    }
+
     public function testFiltersSeparateSeriesAndAnimeAndKeepDeterministicTies(): void
     {
         $fixtures = new HistoryFixtures();
