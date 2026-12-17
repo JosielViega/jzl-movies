@@ -59,4 +59,6 @@ As ações se perdem ao recarregar ou trocar de cenário. Rotas individuais de e
 
 A implementação original da JZL-04 recebeu homologação manual do usuário. A revisão técnica posterior do Host solicitou os refinamentos de consistência, acessibilidade e apresentação documentados na JZL-04.1; o Host confirmou a CI e revisou o SHA `458960ef0c52256227b7dbe8d0d4ae2074388b33`, e o usuário aprovou os refinamentos em 2026-12-15. O Host não reexecutou testes locais. Os refinamentos de fallback e singular foram incorporados pela JZL-05; a JZL-05.1 alinhou os casos extremos de classificação e recebeu homologação manual do usuário em 2026-12-15.
 
-A JZL-08B reduz apenas espaçamentos e escala do título no mobile. A identidade, ações locais, temporadas, episódios, progresso, próximo episódio, disponibilidade e sinopse continuam com o mesmo comportamento; navegação dinâmica e retorno contextual não foram implementados.
+A JZL-08B reduz apenas espaçamentos e escala do título no mobile. A identidade, ações locais, temporadas, episódios, progresso, próximo episódio, disponibilidade e sinopse continuam com o mesmo comportamento.
+
+A JZL-09A passa a carregar detalhes elegíveis pelo App Shell. O título do conteúdo continua sendo o único `h1`; imagens, coleção, marcação de filme/episódio e temporadas são reinicializadas de forma idempotente após cada inserção. Ações permanecem locais à renderização atual e o 404 de identificador desconhecido tem resposta parcial própria, sem eliminar o 404 HTML tradicional.

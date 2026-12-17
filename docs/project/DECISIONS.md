@@ -28,6 +28,10 @@ Derivar histórico e estatísticas das fixtures estruturadas de detalhes e da cl
 
 Planejar a evolução mobile-first como App Shell progressivo sobre rotas PHP tradicionais, preservando URLs, histórico e fallback sem JavaScript. Priorizar viewport, carregamento sob demanda, cache limitado, prefetch controlado e dados compartilhados antes da integração real com TMDB. A JZL-08B registra essa direção, mas não implementa SPA, navegação dinâmica, cache, prefetch, Service Worker ou infraestrutura especulativa.
 
+## JZL-ADR-008 — App Shell como aprimoramento progressivo
+
+Manter cada rota do protótipo como documento PHP completo e adicionar um contrato parcial versionado somente para navegações elegíveis. O cliente preserva shell, URL, histórico, foco e rolagem, valida integralmente a resposta antes da troca e oferece recuperação por carregamento nativo. Inicializações JavaScript devem ser repetíveis e sem listeners duplicados. Cache, prefetch, Service Worker e dados compartilhados não fazem parte desta decisão e dependem de contratos posteriores. A JZL-ADR-005 permanece como fundamento do fallback e da renderização no servidor; sua exclusão de AJAX descreve a fase JZL-03, superada apenas pelo aprimoramento progressivo delimitado aqui.
+
 ## Decisões pendentes
 
 - Nome comercial definitivo.

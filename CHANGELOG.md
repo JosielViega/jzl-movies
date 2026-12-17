@@ -6,6 +6,9 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Added
 
+- JZL-09A: App Shell progressivo sobre as rotas PHP, com contrato JSON versionado, região de página compartilhada e fallback de documento completo.
+- Navegação dinâmica com cancelamento, validação antes da troca, History API, restauração de rolagem, foco, recuperação nativa e métricas diagnósticas locais.
+- Ciclo de vida JavaScript idempotente para imagens, Home e detalhes inseridos dinamicamente.
 - JZL-08B: componente compartilhado de pesquisa e filtros recolhíveis, com resumo validado, indicador de controles ativos e funcionamento sem JavaScript.
 - Estratégia planejada de desempenho para App Shell, cache, carregamento progressivo, prefetch e dados compartilhados, sem antecipar sua implementação.
 - JZL-07: perfil demonstrativo com identidade fictícia, estatísticas derivadas e obras assistidas recentemente.
@@ -33,6 +36,7 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Changed
 
+- As cinco áreas, Histórico e detalhes preservam o shell visual durante navegações elegíveis, sem introduzir cache, prefetch ou persistência.
 - JZL-08B: densidade mobile refinada em Home, Explorar, Minha Lista, Lançamentos, detalhes, Perfil e Histórico; rótulos redundantes removidos com estados, progresso, fallback e alvos de toque preservados.
 - JZL-07.1: contraste do acesso ao histórico, fallback compartilhado dos cards e formatação de tempo acumulado refinados sem alterar as fixtures existentes.
 - JZL-06.1: Explorar reutiliza a grade responsiva da Minha Lista e a ordenação isolada mostra o catálogo completo; Lançamentos passa a projetar filmes lançados e estreias de temporada com datas ISO estritas, marcações e contagens visíveis coerentes.

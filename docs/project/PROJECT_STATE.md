@@ -3,12 +3,12 @@
 ## Estado estruturado
 
 <!-- project-state:start -->
-current_stage=JZL-08C
-status=APPROVED
+current_stage=JZL-09A
+status=IMPLEMENTED
 base_branch=main
-work_branch=feat/jzl-08-mobile-refinement
+work_branch=feat/jzl-09a-app-shell
 last_reviewed_implementation_sha=95e760c70527c8f519e2bd777b93e48dbdade9e3
-manual_validation=APPROVED_BY_USER
+manual_validation=PENDING
 <!-- project-state:end -->
 
 - JZL-00 aprovada; JZL-01 e JZL-01.1 integradas pelo PR #1; JZL-02 homologada e integrada pelo PR #2 no SHA `8d3f18253c24bda2e4dc2cfcd92c749a2f818f9a`, com CI pós-merge 49339529381 aprovada.
@@ -46,5 +46,7 @@ manual_validation=APPROVED_BY_USER
 - JZL-08B aprovada tecnicamente pelo Host no SHA `95e760c70527c8f519e2bd777b93e48dbdade9e3`: 32 arquivos no escopo autorizado, contratos anteriores preservados, componente compartilhado de filtros nativos, densidade mobile refinada e documentação da estratégia de desempenho.
 - CI [50104175786](https://github.com/JosielViega/jzl-movies/actions/runs/50104175786) aprovada em PHP 8.2 Windows/Linux: 262 testes, 1619/1626 assertions e 3/0 skips respectivamente; 72 arquivos de produção, zero não classificados/conflitos e mirror íntegro de 167 arquivos.
 - Usuário confirmou a homologação visual final (JZL-08C) em 2026-12-17. Host revisou código e logs da CI, sem reexecutar testes locais ou visualizar novas capturas; baseline quantitativo inválido descartado, sem percentual de ganho alegado. A fundação visual do protótipo fica homologada, sem antecipar marca definitiva ou domínio.
-- Protótipo multipágina sob `/prototipo`, sem banco, TMDB ou persistência. Próximo passo: integrar a branch após os gates e delimitar JZL-09A (App Shell e navegação dinâmica). JZL-09 ainda não implementada; a estratégia documentada não representa recursos entregues.
+- JZL-08B/JZL-08C integradas pelo PR #8 no SHA-base `854bc792277ba36c26930020b533e51882009666`; CI pós-merge [50109684278](https://github.com/JosielViega/jzl-movies/actions/runs/50109684278) concluída com sucesso antes da JZL-09A.
+- JZL-09A implementa App Shell progressivo, contrato JSON de fragmentos, navegação dinâmica cancelável, histórico/rolagem, recuperação nativa e ciclo de vida idempotente. As rotas PHP completas permanecem como fallback; não há cache, prefetch, Service Worker, TMDB ou persistência.
+- A implementação JZL-09A aguarda revisão do Host, CI da branch e homologação manual. As medições locais são diagnósticas e não representam garantia de produção.
 - Nome comercial, marca definitiva, estados funcionais da coleção, MVP detalhado e arquitetura de domínio continuam pendentes. Contratos HD-* são referências históricas inativas.

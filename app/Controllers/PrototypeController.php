@@ -17,6 +17,8 @@ use App\Prototype\ReleaseFixtures;
 
 final class PrototypeController
 {
+    private const FRAGMENT_VERSION = 1;
+
     private const SCENARIOS = ['ativo', 'novo', 'em-dia'];
 
     private const PAGES = [
@@ -142,7 +144,7 @@ final class PrototypeController
             $pageLinks[$key] = $this->scenarioUrl($destination['path'], $scenario);
         }
 
-        return Response::html($this->view->render('pages/prototype/history', [
+        return $this->respond('pages/prototype/history', [
             'title' => 'Histórico demonstrativo — JZL Movies',
             'pageHeading' => 'Histórico',
             'activePage' => 'profile',
@@ -156,7 +158,7 @@ final class PrototypeController
             'history' => $history,
             'profileUrl' => $pageLinks['profile'],
             'footerQuery' => ['tipo' => $type],
-        ], 'layouts/prototype'));
+        ]);
     }
 
     public function media(string $id): Response
@@ -165,6 +167,10 @@ final class PrototypeController
         $media = $this->mediaFixtures->forId($id, $scenario);
 
         if ($media === null) {
+            if ($this->isFragmentRequest()) {
+                return $this->fragmentError('not_found', 404);
+            }
+
             return Response::html($this->view->render('pages/404', [
                 'title' => 'Título não encontrado',
                 'path' => $this->request->path(),
@@ -176,7 +182,7 @@ final class PrototypeController
             $pageLinks[$key] = $this->scenarioUrl($destination['path'], $scenario);
         }
 
-        return Response::html($this->view->render('pages/prototype/media-detail', [
+        return $this->respond('pages/prototype/media-detail', [
             'title' => $media['title'] . ' — JZL Movies',
             'pageHeading' => 'Detalhes',
             'contentOwnsHeading' => true,
@@ -195,7 +201,7 @@ final class PrototypeController
             'media' => $media,
             'libraryState' => $this->libraryFixtures->project($media),
             'footerQuery' => [],
-        ], 'layouts/prototype'));
+        ]);
     }
 
     private function renderPage(string $pageKey): Response
@@ -208,10 +214,12 @@ final class PrototypeController
             $pageLinks[$key] = $this->scenarioUrl($destination['path'], $scenario);
         }
 
-        $pageData = $this->withDetailLinks($this->fixtures->forScenario($scenario), $scenario);
+        $pageData = [];
         $footerQuery = [];
 
-        if ($pageKey === 'library') {
+        if ($pageKey === 'home') {
+            $pageData = $this->withDetailLinks($this->fixtures->forScenario($scenario), $scenario);
+        } elseif ($pageKey === 'library') {
             $category = $this->resolveLibraryValue($this->request->query('categoria'), LibraryFixtures::CATEGORIES, 'quero-assistir');
             $type = $this->resolveLibraryValue($this->request->query('tipo'), LibraryFixtures::TYPES, 'todos');
             $order = $this->resolveLibraryValue($this->request->query('ordem'), LibraryFixtures::ORDERS, 'atividade');
@@ -282,7 +290,7 @@ final class PrototypeController
             $pageData['historyUrl'] = $this->historyUrl($scenario, 'todos');
         }
 
-        return Response::html($this->view->render($page['view'], [
+        return $this->respond($page['view'], [
             'title' => $page['title'],
             'pageHeading' => $page['heading'],
             'activePage' => $pageKey,
@@ -297,16 +305,17 @@ final class PrototypeController
             'releaseMoreUrl' => $this->scenarioUrl('/prototipo/lancamentos', $scenario),
             'footerQuery' => $footerQuery,
             ...$pageData,
-        ], 'layouts/prototype'));
+        ]);
     }
 
-    /** @return list<array{label:string,icon:string,href:string,active:bool,current:bool}> */
+    /** @return list<array{key:string,label:string,icon:string,href:string,active:bool,current:bool}> */
     private function navigationItems(?string $activePage, string $scenario, bool $markCurrent = true): array
     {
         $items = [];
 
         foreach (self::PAGES as $key => $page) {
             $items[] = [
+                'key' => $key,
                 'label' => $page['label'],
                 'icon' => $page['icon'],
                 'href' => $this->scenarioUrl($page['path'], $scenario),
@@ -316,6 +325,50 @@ final class PrototypeController
         }
 
         return $items;
+    }
+
+    /** @param array<string, mixed> $data */
+    private function respond(string $view, array $data): Response
+    {
+        if (!$this->isFragmentRequest()) {
+            return Response::html($this->view->render($view, $data, 'layouts/prototype'));
+        }
+
+        $html = $this->view->render($view, $data, 'layouts/prototype-fragment');
+
+        return $this->fragmentResponse([
+            'version' => self::FRAGMENT_VERSION,
+            'title' => (string) $data['title'],
+            'heading' => (string) $data['pageHeading'],
+            'contentOwnsHeading' => (bool) ($data['contentOwnsHeading'] ?? false),
+            'scenario' => (string) $data['scenario'],
+            'navigation' => $data['navigationItems'],
+            'html' => $html,
+        ]);
+    }
+
+    private function isFragmentRequest(): bool
+    {
+        return $this->request->query('__jzl_fragment') === '1';
+    }
+
+    private function fragmentError(string $code, int $status): Response
+    {
+        return $this->fragmentResponse([
+            'version' => self::FRAGMENT_VERSION,
+            'error' => $code,
+        ], $status);
+    }
+
+    /** @param array<string, mixed> $payload */
+    private function fragmentResponse(array $payload, int $status = 200): Response
+    {
+        $body = json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+        return new Response($body, $status, [
+            'Content-Type' => 'application/json; charset=UTF-8',
+            'Cache-Control' => 'private, no-store',
+        ]);
     }
 
     private function scenarioUrl(string $path, string $scenario): string

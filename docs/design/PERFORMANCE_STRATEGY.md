@@ -1,6 +1,6 @@
-# Estratégia de desempenho planejada
+# Estratégia de desempenho
 
-Este documento registra a direção arquitetural definida na JZL-08A e detalhada na JZL-08B. Ele não descreve recursos já implementados: o protótipo continua multipágina, renderizado em PHP e com navegação HTML nativa.
+Este documento registra a direção arquitetural definida na JZL-08A e detalhada na JZL-08B. A JZL-09A implementa a primeira fundação: App Shell progressivo e navegação dinâmica sobre as rotas PHP tradicionais. Cache de páginas, prefetch, renderização por viewport e dados compartilhados continuam planejados.
 
 ## Princípios
 
@@ -12,9 +12,11 @@ Este documento registra a direção arquitetural definida na JZL-08A e detalhada
 - **Cache First:** reaproveitar respostas e dados válidos antes de repetir trabalho.
 - **Optimistic UI:** refletir ações pessoais imediatamente, com confirmação e recuperação de falha.
 
-## Navegação futura
+## Navegação implementada na JZL-09A
 
-A JZL-09 poderá introduzir um App Shell permanente e navegação JavaScript com sensação de aplicativo nativo. Páginas previamente carregadas poderão ser reaproveitadas em um cache limitado, com preservação de rolagem, URLs individuais e compatibilidade com voltar e avançar. As rotas PHP tradicionais permanecem como fallback e fonte da renderização inicial.
+O App Shell mantém identificação, cabeçalho, navegações, feedback, CSS e scripts, substituindo somente a região de conteúdo por uma resposta parcial validada. URLs individuais, voltar, avançar, posição de rolagem, foco e fallback tradicional são preservados. Requisições obsoletas são canceladas e respostas tardias não podem sobrescrever a navegação atual. O contrato e as evidências estão em `APP_SHELL.md`.
+
+Não existe cache de páginas nesta etapa. Uma navegação dinâmica sempre consulta a rota PHP; páginas previamente visitadas não são mantidas ocultas nem reaproveitadas como documento.
 
 ## Carregamento inicial e progressivo
 
@@ -36,8 +38,8 @@ A integração real com TMDB deve ocorrer somente após a validação da fundaç
 
 ## Restrições
 
-Permanecem PHP, MySQL e JavaScript puro, compatibilidade com HostGator e ausência de framework frontend obrigatório. Redis não é requisito inicial. IndexedDB e Service Worker dependem de avaliação posterior. Nenhuma infraestrutura especulativa, App Shell, cache de páginas, prefetch ou renderização progressiva foi implementada pela JZL-08B.
+Permanecem PHP, MySQL e JavaScript puro, compatibilidade com HostGator e ausência de framework frontend obrigatório. Redis não é requisito inicial. IndexedDB e Service Worker dependem de avaliação posterior. A JZL-09A não implementa cache de páginas, prefetch, Service Worker, renderização progressiva por área visível ou infraestrutura especulativa.
 
 ## Transição para a fundação de desempenho
 
-Com a homologação visual JZL-08C em 2026-12-17, a próxima etapa planejada é JZL-09A, condicionada à integração e à CI da base. A estratégia permanece planejada. Cada implementação exige escopo e critérios de aceitação próprios, preservando a fundação visual homologada e as rotas PHP como fallback. Nenhum resultado de desempenho da arquitetura futura foi medido ou garantido nesta homologação.
+Com a homologação visual JZL-08C e a integração pelo PR #8, a JZL-09A estabelece o transporte parcial e o ciclo de navegação. As demais etapas continuam sujeitas a escopo e critérios próprios. As medições locais da JZL-09A são diagnósticas e não garantem desempenho de produção.

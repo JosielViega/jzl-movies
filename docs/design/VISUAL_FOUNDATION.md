@@ -92,3 +92,7 @@ A direção Cinematic Minimal passa a usar um painel compartilhado em `details/s
 ## Homologação visual final — JZL-08C
 
 O usuário aprovou a fundação visual refinada em 2026-12-17. O Host revisou a implementação `95e760c70527c8f519e2bd777b93e48dbdade9e3` e confirmou a CI Windows/Linux 50104175786. A referência visual mobile fica homologada para a evolução incremental; responsividade desktop permanece exigida, sem layout exclusivo. A aprovação não implica que a marca, o domínio ou o desempenho funcional estejam concluídos. O baseline quantitativo coletado sem CSS foi descartado; não há percentual de melhoria medido pelo Host.
+
+## Preservação visual no App Shell
+
+A JZL-09A preserva tokens, proporções, breakpoints e composição homologados. Durante a navegação dinâmica, o conteúdo atual permanece visível com redução discreta de opacidade e indicação de atividade; não há skeleton, tela intermediária nem atraso mínimo. Falhas usam a região de feedback existente e oferecem recuperação por link nativo. A validação responsiva continua cobrindo 320, 375, 422, 430 e 1200 px sem overflow global.

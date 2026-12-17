@@ -13,7 +13,7 @@ A JZL-03 transforma o protótipo homologado em uma experiência multipágina tra
 | Perfil | `/prototipo/perfil` | Identidade demonstrativa e escopo futuro |
 | Histórico | `/prototipo/perfil/historico` | Atividade demonstrativa derivada das fixtures |
 
-As rotas são GET explícitos no Router existente. Não há rota genérica, SPA, AJAX ou interceptação de links; histórico do navegador, voltar, avançar, teclado e acesso direto permanecem nativos.
+As rotas são GET explícitos no Router existente. Desde a JZL-09A, links elegíveis e formulários GET podem usar uma resposta parcial interna, mas cada destino continua sendo um link real e uma página completa renderizada pelo servidor. Histórico, voltar, avançar, teclado, acesso direto e funcionamento sem JavaScript permanecem disponíveis.
 
 ## Layout e destinos ativos
 
@@ -52,4 +52,4 @@ O fallback de pôster separa o aviso de imagem indisponível da etiqueta de tipo
 
 As páginas validam navegação e composição, não funcionalidades finais. A JZL-07 acrescenta perfil, histórico e estatísticas estritamente demonstrativos; autenticação, edição, persistência, avaliações e recursos sociais continuam fora do protótipo. O usuário informou execução e aprovação do roteiro manual original mobile/desktop em 2026-12-14. O Host confirmou a CI e revisou o código do SHA `561aaa1b7ecde4879f1ef5bd20129f00bf4d845b`, sem executar testes locais independentes; a extensão JZL-07 ainda requer revisão e homologação próprias.
 
-Na JZL-08B, a navegação permanece multipágina e nativa. Recolher ou expandir filtros não muda URL, não recarrega e não perde valores; aplicar continua submetendo GET. App Shell, retorno contextual, preservação de rolagem e navegação dinâmica pertencem à direção futura da JZL-09.
+Na JZL-08B, a navegação ainda era exclusivamente multipágina. A JZL-09A acrescenta App Shell progressivo, preservação de rolagem e respostas parciais validadas, mantendo o envio GET, as URLs públicas e o fallback nativo. Recolher ou expandir filtros não muda URL nem perde valores; aplicar pode atualizar a região pelo shell. O contrato detalhado está em `APP_SHELL.md`.
