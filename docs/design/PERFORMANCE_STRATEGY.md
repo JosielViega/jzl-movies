@@ -44,4 +44,4 @@ Permanecem PHP, MySQL e JavaScript puro, compatibilidade com HostGator e ausênc
 
 ## Transição para a fundação de desempenho
 
-Com a homologação visual JZL-08C e a integração pelo PR #8, a JZL-09A estabelece o transporte parcial e o ciclo de navegação. As demais etapas continuam sujeitas a escopo e critérios próprios. As medições locais da JZL-09A são diagnósticas e não garantem desempenho de produção.
+Com a homologação visual JZL-08C e a integração pelo PR #8, a JZL-09A estabelece o transporte parcial e o ciclo de navegação. As demais etapas continuam sujeitas a escopo e critérios próprios. As medições locais da JZL-09A são diagnósticas e não garantem desempenho de produção. A JZL-09A.1 foi aprovada tecnicamente e homologada pelo usuário em 2026-12-18. A JZL-09B deverá também limitar a frequência de gravação no histórico durante a rolagem, preservando a identidade por entrada e a restauração da posição.

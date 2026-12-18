@@ -4,11 +4,11 @@
 
 <!-- project-state:start -->
 current_stage=JZL-09A.1
-status=IMPLEMENTED
+status=APPROVED
 base_branch=main
 work_branch=feat/jzl-09a-app-shell
-last_reviewed_implementation_sha=07e273b2a111439cc7b55568dd57cc9ad08cb31d
-manual_validation=PENDING
+last_reviewed_implementation_sha=1e8f665bcad0d992815bfe5042283d3abba5e001
+manual_validation=APPROVED_BY_USER
 <!-- project-state:end -->
 
 - JZL-00 aprovada; JZL-01 e JZL-01.1 integradas pelo PR #1; JZL-02 homologada e integrada pelo PR #2 no SHA `8d3f18253c24bda2e4dc2cfcd92c749a2f818f9a`, com CI pós-merge 49339529381 aprovada.
@@ -50,5 +50,8 @@ manual_validation=PENDING
 - JZL-09A implementa App Shell progressivo, contrato JSON de fragmentos, navegação dinâmica cancelável, histórico/rolagem, recuperação nativa e ciclo de vida idempotente. As rotas PHP completas permanecem como fallback; não há cache, prefetch, Service Worker, TMDB ou persistência.
 - O Host revisou a JZL-09A no SHA `07e273b2a111439cc7b55568dd57cc9ad08cb31d` e confirmou a CI Windows/Linux [50120067548](https://github.com/JosielViega/jzl-movies/actions/runs/50120067548), solicitando os refinamentos de estabilidade da JZL-09A.1 antes de qualquer cache de páginas.
 - JZL-09A.1 separa conteúdo renderizado, URL, entrada e operação pendente; deduplica intenções idênticas; invalida concorrência; associa rolagem a entradas estáveis; preserva âncoras; e atrasa o indicador visual por 200 ms sem ocultar conteúdo. Cache, prefetch e JZL-09B permanecem fora do escopo.
-- A implementação JZL-09A.1 aguarda revisão do Host, CI da branch e homologação manual. As medições locais são diagnósticas e não representam garantia de produção.
+- JZL-09A.1 aprovada tecnicamente pelo Host no SHA `1e8f665bcad0d992815bfe5042283d3abba5e001`: 11 arquivos no delta e 27 arquivos acumulados no escopo, contrato JZL-09A inalterado, teste comportamental Node com 14 cenários e revisão do código de concorrência e histórico.
+- CI [50135776261](https://github.com/JosielViega/jzl-movies/actions/runs/50135776261) aprovada em PHP 8.2 Windows/Linux: 282 testes, 1886/1893 assertions e 3/0 skips respectivamente; 76 arquivos da aplicação, 95 de vendor, mirror íntegro de 171 arquivos, zero não classificados/conflitos/ausentes/modificados/inesperados.
+- Usuário confirmou homologação manual em 2026-12-18. O Host revisou código e logs da CI, sem reexecutar testes locais; a revisão automatizada no navegador da JZL-09A.1 ficou limitada a 1265 px, sem throttling/offline. A aprovação manual foi informada pelo usuário sem evidências adicionais detalhadas. As medições locais são diagnósticas, sem garantia de produção.
+- Refinamento não bloqueante para JZL-09B: limitar gravações no histórico durante a rolagem. JZL-09B e etapas seguintes ainda não iniciadas.
 - Nome comercial, marca definitiva, estados funcionais da coleção, MVP detalhado e arquitetura de domínio continuam pendentes. Contratos HD-* são referências históricas inativas.
