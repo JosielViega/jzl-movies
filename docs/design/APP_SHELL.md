@@ -31,7 +31,7 @@ version, title, heading, contentOwnsHeading, scenario, navigation, html
 
 `prototype-navigation.js` intercepta somente cliques primários e formulários GET das rotas conhecidas, na mesma origem. Links externos, downloads, destinos especiais, modificadores de teclado, âncoras e URLs não reconhecidas permanecem nativos.
 
-Antes de aplicar uma resposta, o cliente valida status, tipo de conteúdo, ausência de redirecionamento, caminho esperado, versão, campos, cinco destinos e HTML sem elementos de shell ou scripts. A inserção é atômica: conteúdo, título, cabeçalho, navegações e identificação são sincronizados somente depois que o contrato inteiro é aceito.
+Antes de aplicar uma resposta, o cliente valida status, tipo de conteúdo, ausência de redirecionamento e a URL interna efetivamente solicitada — origem, caminho, parâmetros e marcador de fragmento — além de versão, campos, cinco destinos e HTML sem elementos de shell ou scripts. A comparação usa a serialização enviada pelo cliente, sem confundi-la com a URL pública pretendida. A inserção é atômica: conteúdo, título, cabeçalho, navegações e identificação são sincronizados somente depois que o contrato inteiro é aceito.
 
 Navegações iniciadas pelo usuário usam `pushState`; voltar e avançar reutilizam `popstate` sem criar nova entrada. A URL exibida nunca contém o marcador interno de fragmento nem identificadores do shell.
 
@@ -51,7 +51,7 @@ Em falha de rede, timeout, JSON inválido ou contrato incompatível durante uma 
 
 `prototype.js` expõe inicialização repetível por meio do evento `jzl:initialize`. `WeakSet` impede listeners duplicados para imagens, ações da Home e detalhes. Conteúdo novo é inicializado após a troca; hits da JZL-09B recolocam os mesmos nós DOM sem nova inicialização, preservando listeners e estados locais da página visitada.
 
-O cache inclui a página HTML inicial sem requisição extra, mantém somente a página ativa no documento e guarda até seis páginas inativas como DOM desacoplado por cinco minutos. Identidade considera caminho e parâmetros GET canônicos; expiração e LRU removem referências descartadas. Hits não usam `fetch`, `aria-busy` ou indicador visual. Misses preservam o fluxo de rede, contrato e recuperação descritos acima.
+O cache inclui a página HTML inicial sem requisição extra, mantém somente a página ativa no documento e guarda até seis páginas inativas como DOM desacoplado por cinco minutos. Identidade equipara com segurança o cenário ativo implícito e explícito, ordena apenas escalares únicos conhecidos e preserva a ordem de queries ambíguas. Expiração e LRU removem referências descartadas; revisitas à página ativa também respeitam o TTL sem apagar o conteúdo visível. Hits não usam `fetch`, `aria-busy` ou indicador visual. Misses preservam o fluxo de rede, contrato e recuperação descritos acima.
 
 O shell preserva um único `h1`: páginas comuns usam o cabeçalho permanente, enquanto detalhes mantêm o título dentro do conteúdo. Após a navegação, o foco vai para a área principal, o destino atual é atualizado nas duas navegações e mensagens usam a região `aria-live`. A preferência por movimento reduzido também elimina a animação de carregamento.
 

@@ -38,6 +38,7 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Changed
 
+- JZL-09B.1: identidade do cache alinhada à semântica PHP para cenário padrão, escalares, arrays e duplicados; TTL da página ativa e validação estrita da URL interna corrigidos sem alterar URL pública, capacidade ou prazo.
 - Rolagem do App Shell passa a manter posições em memória e limitar gravações em `history.replaceState` a 250 ms, consolidando o estado nas transições.
 - Voltar, avançar e revisitar URLs válidas podem restaurar imediatamente a página desacoplada, preservando foco, histórico, listeners e estado local sem novo GET de fragmento.
 - JZL-09A.1: concorrência e histórico da navegação dinâmica estabilizados com deduplicação de destino pendente, cancelamento ao retornar ao conteúdo visível, identidade por entrada e rolagens independentes para URLs repetidas.

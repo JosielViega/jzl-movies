@@ -43,7 +43,7 @@ final class PrototypeAppShellTest extends TestCase
         self::assertStringStartsWith('<!doctype html>', $body);
         self::assertStringContainsString('<title>' . $title . '</title>', $body);
         self::assertStringContainsString('data-prototype-page-region', $body);
-        self::assertStringContainsString('/assets/js/prototype-navigation.js?v=jzl09b', $body);
+        self::assertStringContainsString('/assets/js/prototype-navigation.js?v=jzl09b1', $body);
         self::assertStringContainsString('data-prototype-initial-scenario="ativo"', $body);
         self::assertSame(1, substr_count($body, 'data-prototype-feedback'));
         self::assertSame(1, substr_count($body, '<h1'));
@@ -123,6 +123,52 @@ final class PrototypeAppShellTest extends TestCase
         ]));
         self::assertStringNotContainsString('<script>alert(1)</script>', $escaped['html']);
         self::assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', $escaped['html']);
+    }
+
+    public function testPhpQuerySemanticsKeepScalarArraysAndDuplicatesOrderSensitive(): void
+    {
+        parse_str('q=sinal&q%5B%5D=outro', $scalarThenArray);
+        parse_str('q%5B%5D=outro&q=sinal', $arrayThenScalar);
+        self::assertIsArray($scalarThenArray['q']);
+        self::assertSame(['outro'], $scalarThenArray['q']);
+        self::assertSame('sinal', $arrayThenScalar['q']);
+        self::assertNotSame($scalarThenArray, $arrayThenScalar);
+
+        parse_str('q=um&q=dois', $firstDuplicateOrder);
+        parse_str('q=dois&q=um', $secondDuplicateOrder);
+        self::assertSame('dois', $firstDuplicateOrder['q']);
+        self::assertSame('um', $secondDuplicateOrder['q']);
+
+        $arrayPayload = $this->decode($this->dispatch('/prototipo/explorar', array_merge($scalarThenArray, [
+            'cenario' => 'ativo',
+            '__jzl_fragment' => '1',
+        ])));
+        $scalarPayload = $this->decode($this->dispatch('/prototipo/explorar', array_merge($arrayThenScalar, [
+            'cenario' => 'ativo',
+            '__jzl_fragment' => '1',
+        ])));
+        self::assertStringNotContainsString('value="sinal"', $arrayPayload['html']);
+        self::assertStringContainsString('value="sinal"', $scalarPayload['html']);
+
+        $firstDuplicatePayload = $this->decode($this->dispatch('/prototipo/explorar', array_merge($firstDuplicateOrder, [
+            'cenario' => 'ativo',
+            '__jzl_fragment' => '1',
+        ])));
+        $secondDuplicatePayload = $this->decode($this->dispatch('/prototipo/explorar', array_merge($secondDuplicateOrder, [
+            'cenario' => 'ativo',
+            '__jzl_fragment' => '1',
+        ])));
+        self::assertStringContainsString('value="dois"', $firstDuplicatePayload['html']);
+        self::assertStringContainsString('value="um"', $secondDuplicatePayload['html']);
+    }
+
+    public function testInitialHomeWithoutScenarioLinksToTheExplicitActiveScenario(): void
+    {
+        $body = $this->dispatch('/prototipo', [])->body();
+
+        self::assertStringContainsString('data-prototype-initial-scenario="ativo"', $body);
+        self::assertStringContainsString('href="/prototipo?cenario=ativo"', $body);
+        self::assertStringContainsString('href="/prototipo/explorar?cenario=ativo"', $body);
     }
 
     public function testDetailsAndHistoryExposeCorrectHeadingAndNavigationSemantics(): void
@@ -322,7 +368,7 @@ function createEnvironment() {
         first.dataset.prototypeNavigationKey = key;
         second.dataset.prototypeNavigationKey = key;
         const path = key === 'home' ? '/prototipo' : `/prototipo/${key === 'library' ? 'minha-lista' : key === 'releases' ? 'lancamentos' : key === 'profile' ? 'perfil' : 'explorar'}`;
-        first.href = `http://127.0.0.1:8015${path}`;
+        first.href = `http://127.0.0.1:8015${path}?cenario=ativo`;
         second.href = first.href;
         if (key === 'home') {
             first.classList.add('is-active');
@@ -467,7 +513,7 @@ function createEnvironment() {
         key,
         label: key,
         icon: key,
-        href: `http://127.0.0.1:8015${key === 'home' ? '/prototipo' : `/prototipo/${key === 'library' ? 'minha-lista' : key === 'releases' ? 'lancamentos' : key === 'profile' ? 'perfil' : 'explorar'}`}`,
+        href: `http://127.0.0.1:8015${key === 'home' ? '/prototipo' : `/prototipo/${key === 'library' ? 'minha-lista' : key === 'releases' ? 'lancamentos' : key === 'profile' ? 'perfil' : 'explorar'}`}?cenario=ativo`,
         active: key === active,
         current: key === active,
     }));
@@ -724,6 +770,18 @@ async function scenario(name, callback) {
         assert.equal(env.metrics().loadingIndicatorsShown, 0);
     });
 
+    await scenario('implicit initial scenario matches real explicit navigation links', async (env) => {
+        const initialNode = env.homeNode;
+        env.click('/prototipo/explorar?cenario=ativo');
+        await complete(env, env.requests[0], 'Explorar', { active: 'explore' });
+        env.click('/prototipo?cenario=ativo');
+        await env.flush();
+        assert.equal(env.requests.length, 1);
+        assert.equal(env.region.childNodes[0], initialNode);
+        assert.equal(new URL(env.location.href).search, '?cenario=ativo');
+        assert.equal(env.history.stack.length, 3);
+    });
+
     await scenario('cache hit cancels a pending miss', async (env) => {
         env.click('/prototipo/perfil');
         await complete(env, env.requests[0], 'Perfil', { active: 'profile' });
@@ -784,6 +842,30 @@ async function scenario(name, callback) {
         assert.equal(env.metrics().cacheMisses, 4);
     });
 
+    await scenario('scalar and array parameter order keeps conservative identities', async (env) => {
+        env.click('/prototipo/explorar?q=sinal&q%5B%5D=outro');
+        await complete(env, env.requests[0], 'Escalar antes do array', { active: 'explore' });
+        const firstNode = env.region.childNodes[0];
+        env.click('/prototipo');
+        await env.flush();
+        env.click('/prototipo/explorar?q%5B%5D=outro&q=sinal');
+        assert.equal(env.requests.length, 2);
+        await complete(env, env.requests[1], 'Array antes do escalar', { active: 'explore' });
+        assert.notEqual(env.region.childNodes[0], firstNode);
+    });
+
+    await scenario('duplicate parameter order keeps conservative identities', async (env) => {
+        env.click('/prototipo/explorar?q=um&q=dois');
+        await complete(env, env.requests[0], 'Duplicados um dois', { active: 'explore' });
+        const firstNode = env.region.childNodes[0];
+        env.click('/prototipo');
+        await env.flush();
+        env.click('/prototipo/explorar?q=dois&q=um');
+        assert.equal(env.requests.length, 2);
+        await complete(env, env.requests[1], 'Duplicados dois um', { active: 'explore' });
+        assert.notEqual(env.region.childNodes[0], firstNode);
+    });
+
     await scenario('expired entry is discarded and fetched again', async (env) => {
         env.click('/prototipo/explorar');
         await complete(env, env.requests[0], 'Explorar', { active: 'explore' });
@@ -797,6 +879,63 @@ async function scenario(name, callback) {
         assert.notEqual(env.region.childNodes[0], firstExploreNode);
         assert.equal(env.metrics().expiredCacheEntries >= 1, true);
         assert.equal(env.metrics().releasedNodeReferences >= 1, true);
+    });
+
+    await scenario('expired active page remains visible but a new representation is fetched', async (env) => {
+        const initialNode = env.homeNode;
+        await env.advance(300001);
+        env.click('/prototipo');
+        await env.flush();
+        assert.equal(env.requests.length, 0);
+        assert.equal(env.region.childNodes[0], initialNode);
+        env.click('/prototipo?cenario=ativo');
+        assert.equal(env.requests.length, 1);
+        assert.equal(env.region.childNodes[0], initialNode);
+        await complete(env, env.requests[0], 'Início atualizado', { active: 'home' });
+        assert.notEqual(env.region.childNodes[0], initialNode);
+        assert.equal(env.metrics().cacheMisses, 1);
+    });
+
+    await scenario('expired active page is fetched for another history entry', async (env) => {
+        const initialNode = env.homeNode;
+        env.click('/prototipo?cenario=ativo');
+        await env.flush();
+        assert.equal(env.requests.length, 0);
+        await env.advance(300001);
+        env.history.back();
+        assert.equal(env.requests.length, 1);
+        assert.equal(env.region.childNodes[0], initialNode);
+        await complete(env, env.requests[0], 'Início restaurado', { active: 'home' });
+        assert.notEqual(env.region.childNodes[0], initialNode);
+    });
+
+    await scenario('response URL uses the exact requested serialization for spaces', async (env) => {
+        env.click('/prototipo/explorar?q=dois%20filmes');
+        assert.match(env.requests[0].url, /q=dois\+filmes/);
+        await complete(env, env.requests[0], 'Dois filmes', { active: 'explore' });
+        assert.match(env.region.content, /Dois filmes/);
+        assert.match(env.location.href, /q=dois%20filmes/);
+        assert.equal(env.feedback.classList.contains('is-error'), false);
+    });
+
+    await scenario('unexpected response path is rejected', async (env) => {
+        env.click('/prototipo/explorar?q=sinal');
+        env.requests[0].pending.resolve(env.response(env.requests[0], env.payload('Explorar', 'explore'), {
+            url: 'http://127.0.0.1:8015/prototipo/perfil?q=sinal&__jzl_fragment=1',
+        }));
+        await env.flush();
+        assert.equal(env.region.content, 'HOME');
+        assert.equal(env.feedback.classList.contains('is-error'), true);
+    });
+
+    await scenario('unexpected response query is rejected', async (env) => {
+        env.click('/prototipo/explorar?q=sinal');
+        env.requests[0].pending.resolve(env.response(env.requests[0], env.payload('Explorar', 'explore'), {
+            url: 'http://127.0.0.1:8015/prototipo/explorar?q=outro&__jzl_fragment=1',
+        }));
+        await env.flush();
+        assert.equal(env.region.content, 'HOME');
+        assert.equal(env.feedback.classList.contains('is-error'), true);
     });
 
     await scenario('LRU keeps six inactive pages and releases the oldest', async (env) => {
@@ -819,6 +958,34 @@ async function scenario(name, callback) {
         env.click('/prototipo');
         assert.equal(env.requests.length, 8);
         assert.equal(env.metrics().cacheMisses, 8);
+    });
+
+    await scenario('LRU promotes a recently reused page', async (env) => {
+        const paths = [
+            ['/prototipo/explorar', 'Explorar', 'explore'],
+            ['/prototipo/minha-lista', 'Lista', 'library'],
+            ['/prototipo/lancamentos', 'Lançamentos', 'releases'],
+            ['/prototipo/perfil', 'Perfil', 'profile'],
+            ['/prototipo/perfil/historico', 'Histórico', 'profile'],
+            ['/prototipo/titulo/um', 'Título um', 'home'],
+        ];
+        let exploreNode = null;
+        for (const [path, name, active] of paths) {
+            env.click(path);
+            await complete(env, env.requests.at(-1), name, { active });
+            if (path === '/prototipo/explorar') exploreNode = env.region.childNodes[0];
+        }
+        env.click('/prototipo/explorar');
+        await env.flush();
+        assert.equal(env.region.childNodes[0], exploreNode);
+        assert.equal(env.requests.length, 6);
+        env.click('/prototipo/titulo/dois');
+        await complete(env, env.requests.at(-1), 'Título dois', { active: 'home' });
+        assert.equal(env.metrics().capacityEvictions, 1);
+        env.click('/prototipo/explorar');
+        await env.flush();
+        assert.equal(env.requests.length, 7);
+        assert.equal(env.region.childNodes[0], exploreNode);
     });
 
     await scenario('back and forward reuse visited pages', async (env) => {
@@ -904,11 +1071,15 @@ JS;
 
         self::assertSame(0, $exitCode, $stderr);
         $scenarios = json_decode($stdout, true, 512, JSON_THROW_ON_ERROR);
-        self::assertCount(23, $scenarios);
+        self::assertCount(32, $scenarios);
         self::assertContains('A-B-A cancels the pending request', $scenarios);
         self::assertContains('same URL entries keep independent scroll positions', $scenarios);
         self::assertContains('slow response shows and then removes the discrete indicator', $scenarios);
         self::assertContains('LRU keeps six inactive pages and releases the oldest', $scenarios);
+        self::assertContains('LRU promotes a recently reused page', $scenarios);
+        self::assertContains('implicit initial scenario matches real explicit navigation links', $scenarios);
+        self::assertContains('expired active page remains visible but a new representation is fetched', $scenarios);
+        self::assertContains('response URL uses the exact requested serialization for spaces', $scenarios);
         self::assertContains('scroll writes are throttled and consolidated before transition', $scenarios);
     }
 

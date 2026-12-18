@@ -18,7 +18,7 @@ O App Shell mantém identificação, cabeçalho, navegações, feedback, CSS e s
 
 A JZL-09A.1 deduplica a operação pendente idêntica e estabiliza concorrência. A percepção de espera usa limiar de 200 ms sem atraso mínimo: respostas rápidas não mostram indicador e respostas lentas preservam o conteúdo com sua aparência normal.
 
-Na JZL-09B, a página inicial e fragmentos validados já aplicados podem ser reaproveitados como os mesmos nós DOM. Somente a página ativa permanece no documento; até seis inativas ficam desacopladas, expiram após cinco minutos e usam LRU. Hits não consultam PHP nem mostram carregamento. Misses mantêm o fluxo anterior e respostas inválidas ou canceladas não são armazenadas. Limites, identidade e métricas estão documentados em `PAGE_CACHE.md`.
+Na JZL-09B, a página inicial e fragmentos validados já aplicados podem ser reaproveitados como os mesmos nós DOM. Somente a página ativa permanece no documento; até seis inativas ficam desacopladas, expiram após cinco minutos e usam LRU. A JZL-09B.1 alinha a identidade à semântica PHP: equipara apenas o cenário padrão implícito/expresso e parâmetros escalares únicos reconhecidos, preservando a ordem em queries ambíguas; revisitas à página ativa respeitam o TTL e respostas são validadas contra a URL interna solicitada. Hits não consultam PHP nem mostram carregamento. Misses mantêm o fluxo anterior e respostas inválidas ou canceladas não são armazenadas. Limites, identidade e métricas estão documentados em `PAGE_CACHE.md`.
 
 ## Carregamento inicial e progressivo
 

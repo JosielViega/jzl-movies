@@ -3,7 +3,7 @@
 ## Estado estruturado
 
 <!-- project-state:start -->
-current_stage=JZL-09B
+current_stage=JZL-09B.1
 status=IMPLEMENTED
 base_branch=main
 work_branch=feat/jzl-09b-page-cache
@@ -56,5 +56,9 @@ manual_validation=PENDING
 - JZL-09B implementa cache em memória das páginas visitadas, incluindo a página HTML inicial, com seis entradas inativas, TTL de cinco minutos, LRU, identidade por rota e parâmetros GET, métricas locais e reaproveitamento dos mesmos nós DOM. Não há prefetch, persistência ou sincronização de domínio.
 - A gravação de rolagem no histórico foi limitada a 250 ms e consolidada nas transições, mantendo o mapa de 40 entradas e posições distintas para visitas repetidas. Os testes comportamentais executam o JavaScript real e preservam os 14 cenários da JZL-09A.1, acrescentando cobertura de cache, expiração, capacidade, identidade e frequência de escrita.
 - Gates locais da JZL-09B concluídos: 282 testes, 1.908 assertions e 3 skips esperados; 76 arquivos da aplicação e 95 de vendor no mirror íntegro de 171 arquivos, sem ausentes, modificados ou inesperados. O QA em 375, 422 e 1200 px confirmou assets, responsividade, filtros, detalhes, Perfil/Histórico, estado local, voltar/avançar e rolagem, sem overflow ou erros no console.
+- O Host revisou a JZL-09B no SHA `8df56d915abce997342ef5e975e56d38017eb4d3`, confirmou a CI Windows/Linux 50294513306 e solicitou a JZL-09B.1 para corrigir identidade do cenário padrão, queries ambíguas, TTL da página ativa e validação da URL de resposta, preservando o contrato original.
+- JZL-09B.1 equipara com segurança `/prototipo` e `?cenario=ativo`, restringe a ordenação a escalares únicos conhecidos, mantém a ordem de arrays/duplicados/desconhecidos, exige validade da página ativa em novas navegações e compara a resposta à URL interna realmente solicitada. Limites, histórico público, nós DOM e fallback tradicional permanecem preservados.
+- Gates locais da JZL-09B.1 concluídos: 284 testes, 1.925 assertions e 3 skips esperados; 32 cenários do JavaScript real, sintaxe, smoke HTTP, contrato JZL-09B e documentação aprovados. O mirror permanece íntegro com 76 arquivos da aplicação e 95 de vendor, sem ausentes, modificados ou inesperados.
+- O QA em navegador abriu `/prototipo` sem parâmetros e retornou pelo link real com `cenario=ativo` usando apenas um GET de fragmento; estado local em 100%, shell permanente, CSS/JS, responsividade e ausência de overflow foram confirmados em 375 e 1200 px. TTL, queries ambíguas, espaço codificado e LRU foram validados no harness por limitação de tempo virtual e interceptação do navegador.
 - Homologação manual da JZL-09B permanece PENDING. JZL-09C e etapas posteriores não foram iniciadas.
 - Nome comercial, marca definitiva, estados funcionais da coleção, MVP detalhado e arquitetura de domínio continuam pendentes. Contratos HD-* são referências históricas inativas.

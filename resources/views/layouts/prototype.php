@@ -16,7 +16,7 @@ declare(strict_types=1);
     <title><?= e($title ?? 'JZL Movies') ?></title>
     <link rel="stylesheet" href="/assets/css/prototype.css?v=jzl09a1">
     <script src="/assets/js/prototype.js?v=jzl09a1" defer></script>
-    <script src="/assets/js/prototype-navigation.js?v=jzl09b" defer></script>
+    <script src="/assets/js/prototype-navigation.js?v=jzl09b1" defer></script>
 </head>
 <body
     class="prototype-body"

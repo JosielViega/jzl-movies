@@ -14,6 +14,15 @@
     const pageCacheInactiveLimit = 6;
     const pageCacheTtl = 5 * 60 * 1000;
     const timingSampleLimit = 20;
+    const safelyOrderableParameters = new Map([
+        ['/prototipo', new Set(['cenario'])],
+        ['/prototipo/explorar', new Set(['cenario', 'q', 'tipo', 'genero', 'ano', 'ordem'])],
+        ['/prototipo/minha-lista', new Set(['cenario', 'categoria', 'tipo', 'ordem'])],
+        ['/prototipo/lancamentos', new Set(['cenario', 'tipo'])],
+        ['/prototipo/perfil', new Set(['cenario'])],
+        ['/prototipo/perfil/historico', new Set(['cenario', 'tipo'])],
+    ]);
+    const detailParameters = new Set(['cenario']);
 
     if (!region || !main || !header || !window.fetch || !window.AbortController || !window.history?.pushState) {
         return;
@@ -110,17 +119,48 @@
     };
 
     const publicUrl = (input) => normalizedUrl(input, false);
-    const responseUrl = (input) => normalizedUrl(input, true);
+    const validFragmentResponseUrl = (input, requestedUrl) => {
+        let url;
+        try {
+            url = new URL(input, window.location.href);
+        } catch {
+            return false;
+        }
+
+        const fragmentValues = url.searchParams.getAll(fragmentParameter);
+        return url.origin === window.location.origin
+            && isAuthorizedPath(url.pathname)
+            && url.hash === ''
+            && fragmentValues.length === 1
+            && fragmentValues[0] === '1'
+            && url.href === requestedUrl.href;
+    };
     const pageIdentity = (input) => {
         const url = publicUrl(input);
         if (!url) {
             return null;
         }
 
-        const parameters = [...url.searchParams.entries()]
-            .sort(([leftName], [rightName]) => leftName.localeCompare(rightName));
+        const parameters = [...url.searchParams.entries()];
+        const scenarioValues = parameters.filter(([name]) => name === 'cenario');
+        const hasScenarioArray = parameters.some(([name]) => name.startsWith('cenario['));
+        const normalizedParameters = scenarioValues.length === 1
+            && scenarioValues[0][1] === 'ativo'
+            && !hasScenarioArray
+            ? parameters.filter(([name]) => name !== 'cenario')
+            : parameters;
+        const allowed = /^\/prototipo\/titulo\/[a-z0-9-]+$/.test(url.pathname)
+            ? detailParameters
+            : safelyOrderableParameters.get(url.pathname);
+        const counts = new Map();
+        normalizedParameters.forEach(([name]) => counts.set(name, (counts.get(name) || 0) + 1));
+        const canOrderSafely = Boolean(allowed)
+            && normalizedParameters.every(([name]) => allowed.has(name) && counts.get(name) === 1);
+        const identityParameters = canOrderSafely
+            ? [...normalizedParameters].sort(([leftName], [rightName]) => leftName.localeCompare(rightName))
+            : normalizedParameters;
         const identity = new URL(url.pathname, url.origin);
-        parameters.forEach(([name, value]) => identity.searchParams.append(name, value));
+        identityParameters.forEach(([name, value]) => identity.searchParams.append(name, value));
         return identity.href;
     };
     const managedEntry = (state) => {
@@ -544,9 +584,8 @@
                 return false;
             }
 
-            const receivedUrl = responseUrl(response.url);
             const contentType = response.headers.get('Content-Type') || '';
-            if (!response.ok || response.redirected || receivedUrl?.href !== operation.target.href || !contentType.toLowerCase().startsWith('application/json')) {
+            if (!response.ok || response.redirected || !validFragmentResponseUrl(response.url, requestUrl) || !contentType.toLowerCase().startsWith('application/json')) {
                 throw new Error('unexpected-fragment-response');
             }
 
@@ -618,7 +657,7 @@
             : { entryId: createEntryId(), url: target };
         const identity = pageIdentity(target);
         let cachedPage = null;
-        if (activePage.key === identity) {
+        if (activePage.key === identity && !pageExpired(activePage)) {
             metrics.cacheHits += 1;
             cachedPage = activePage;
             syncMetrics();
