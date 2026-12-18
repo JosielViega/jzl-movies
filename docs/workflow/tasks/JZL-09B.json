@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "task_id": "JZL-09B",
+  "branch": "feat/jzl-09b-page-cache",
+  "base_commit": "d4c0885952aa8b94da5d724bc74a7f2954e2eae8",
+  "allowed_paths": [
+    "public/assets/js/prototype-navigation.js",
+    "public/assets/js/prototype-page-cache.js",
+    "public/assets/js/prototype.js",
+    "resources/views/layouts/prototype.php",
+    "tests/PrototypeAppShellTest.php",
+    "tests/PrototypePageCacheTest.php",
+    "docs/design/PAGE_CACHE.md",
+    "docs/design/APP_SHELL.md",
+    "docs/design/NAVIGATION.md",
+    "docs/design/PERFORMANCE_STRATEGY.md",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md",
+    "docs/project/CODEBASE_MAP.md",
+    "docs/project/DECISIONS.md",
+    "docs/workflow/tasks/JZL-09B.json",
+    "CHANGELOG.md"
+  ],
+  "required_changes": [
+    "public/assets/js/prototype-navigation.js",
+    "resources/views/layouts/prototype.php",
+    "tests/PrototypeAppShellTest.php",
+    "docs/design/PAGE_CACHE.md",
+    "docs/design/APP_SHELL.md",
+    "docs/design/PERFORMANCE_STRATEGY.md",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md",
+    "docs/workflow/tasks/JZL-09B.json",
+    "CHANGELOG.md"
+  ],
+  "required_files": [
+    "docs/workflow/tasks/JZL-09B.json",
+    "docs/design/PAGE_CACHE.md",
+    "public/assets/js/prototype-navigation.js",
+    "tests/PrototypeAppShellTest.php"
+  ],
+  "required_production_files": [
+    "public/assets/js/prototype-navigation.js",
+    "resources/views/layouts/prototype.php"
+  ],
+  "checks": {
+    "documentation": true,
+    "deploy_audit": true,
+    "deploy_verify": true
+  }
+}

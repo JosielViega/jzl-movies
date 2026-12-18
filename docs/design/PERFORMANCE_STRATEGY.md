@@ -1,6 +1,6 @@
 # Estratégia de desempenho
 
-Este documento registra a direção arquitetural definida na JZL-08A e detalhada na JZL-08B. A JZL-09A implementa a primeira fundação: App Shell progressivo e navegação dinâmica sobre as rotas PHP tradicionais. Cache de páginas, prefetch, renderização por viewport e dados compartilhados continuam planejados.
+Este documento registra a direção arquitetural definida na JZL-08A e detalhada na JZL-08B. A JZL-09A implementa o App Shell progressivo e a JZL-09B acrescenta cache limitado das páginas visitadas. Prefetch, renderização por viewport e dados compartilhados continuam planejados.
 
 ## Princípios
 
@@ -16,9 +16,9 @@ Este documento registra a direção arquitetural definida na JZL-08A e detalhada
 
 O App Shell mantém identificação, cabeçalho, navegações, feedback, CSS e scripts, substituindo somente a região de conteúdo por uma resposta parcial validada. URLs individuais, voltar, avançar, posição de rolagem, foco e fallback tradicional são preservados. Requisições obsoletas são canceladas e respostas tardias não podem sobrescrever a navegação atual. O contrato e as evidências estão em `APP_SHELL.md`.
 
-A JZL-09A.1 deduplica somente a operação pendente idêntica; isso não constitui cache. O estado de rolagem é limitado por entrada de histórico e não mantém páginas ou carrosséis ocultos. A percepção de espera usa limiar de 200 ms sem atraso mínimo: respostas rápidas não mostram indicador e respostas lentas preservam o conteúdo com sua aparência normal.
+A JZL-09A.1 deduplica a operação pendente idêntica e estabiliza concorrência. A percepção de espera usa limiar de 200 ms sem atraso mínimo: respostas rápidas não mostram indicador e respostas lentas preservam o conteúdo com sua aparência normal.
 
-Não existe cache de páginas nesta etapa. Uma navegação dinâmica sempre consulta a rota PHP; páginas previamente visitadas não são mantidas ocultas nem reaproveitadas como documento.
+Na JZL-09B, a página inicial e fragmentos validados já aplicados podem ser reaproveitados como os mesmos nós DOM. Somente a página ativa permanece no documento; até seis inativas ficam desacopladas, expiram após cinco minutos e usam LRU. Hits não consultam PHP nem mostram carregamento. Misses mantêm o fluxo anterior e respostas inválidas ou canceladas não são armazenadas. Limites, identidade e métricas estão documentados em `PAGE_CACHE.md`.
 
 ## Carregamento inicial e progressivo
 
@@ -40,8 +40,8 @@ A integração real com TMDB deve ocorrer somente após a validação da fundaç
 
 ## Restrições
 
-Permanecem PHP, MySQL e JavaScript puro, compatibilidade com HostGator e ausência de framework frontend obrigatório. Redis não é requisito inicial. IndexedDB e Service Worker dependem de avaliação posterior. A JZL-09A não implementa cache de páginas, prefetch, Service Worker, renderização progressiva por área visível ou infraestrutura especulativa.
+Permanecem PHP, MySQL e JavaScript puro, compatibilidade com HostGator e ausência de framework frontend obrigatório. Redis não é requisito inicial. IndexedDB e Service Worker dependem de avaliação posterior. A JZL-09B não implementa prefetch, Service Worker, persistência do cache, renderização progressiva por área visível ou infraestrutura especulativa.
 
 ## Transição para a fundação de desempenho
 
-Com a homologação visual JZL-08C e a integração pelo PR #8, a JZL-09A estabelece o transporte parcial e o ciclo de navegação. As demais etapas continuam sujeitas a escopo e critérios próprios. As medições locais da JZL-09A são diagnósticas e não garantem desempenho de produção. A JZL-09A.1 foi aprovada tecnicamente e homologada pelo usuário em 2026-12-18. A JZL-09B deverá também limitar a frequência de gravação no histórico durante a rolagem, preservando a identidade por entrada e a restauração da posição.
+Com a homologação visual JZL-08C, o PR #8 e a integração da JZL-09A/JZL-09A.1 pelo PR #9, o transporte parcial e o ciclo de navegação formam a base do cache da JZL-09B. A escrita de rolagem no histórico passa a ser limitada, preservando identidade por entrada e restauração de posições. Métricas locais de hit e miss são diagnósticas, não calculam percentual de ganho e não garantem desempenho de produção. As etapas seguintes continuam sujeitas a contratos próprios.

@@ -43,7 +43,8 @@ final class PrototypeAppShellTest extends TestCase
         self::assertStringStartsWith('<!doctype html>', $body);
         self::assertStringContainsString('<title>' . $title . '</title>', $body);
         self::assertStringContainsString('data-prototype-page-region', $body);
-        self::assertStringContainsString('/assets/js/prototype-navigation.js?v=jzl09a1', $body);
+        self::assertStringContainsString('/assets/js/prototype-navigation.js?v=jzl09b', $body);
+        self::assertStringContainsString('data-prototype-initial-scenario="ativo"', $body);
         self::assertSame(1, substr_count($body, 'data-prototype-feedback'));
         self::assertSame(1, substr_count($body, '<h1'));
         self::assertStringContainsString($contentOwnsHeading ? '<p>' . $heading . '</p>' : '<h1>' . $heading . '</h1>', $body);
@@ -182,8 +183,17 @@ final class PrototypeAppShellTest extends TestCase
             'window.location.assign',
             'showFailure',
             'scrollEntryLimit = 40',
+            'historyScrollWriteInterval = 250',
+            'pageCacheInactiveLimit = 6',
+            'pageCacheTtl = 5 * 60 * 1000',
             'loadingIndicatorDelay = 200',
             'deduplicatedRequests',
+            'cacheHits',
+            'cacheMisses',
+            'expiredCacheEntries',
+            'capacityEvictions',
+            'releasedNodeReferences',
+            'region.replaceChildren(...page.nodes)',
             'selectedEntryMatchesRendered',
             'returned-to-rendered-entry',
             "lifecycle('navigation-announcement'",
@@ -191,6 +201,10 @@ final class PrototypeAppShellTest extends TestCase
             self::assertStringContainsString($required, $navigation);
         }
         self::assertStringNotContainsString('eval(', $navigation . $interactions);
+        self::assertStringNotContainsString('localStorage', $navigation);
+        self::assertStringNotContainsString('indexedDB', $navigation);
+        self::assertStringNotContainsString('serviceWorker', $navigation);
+        self::assertStringNotContainsString('prefetch', strtolower($navigation));
         self::assertStringNotContainsString('document.body.innerHTML', $navigation);
         self::assertStringNotContainsString('document.documentElement.innerHTML', $navigation);
         self::assertStringNotContainsString("lifecycle('announce'", $navigation);
@@ -247,6 +261,9 @@ class FakeElement extends EventHub {
         this.textContent = '';
         this.href = '';
         this.content = null;
+        this.childNodes = [];
+        this.html = '';
+        this.localState = 0;
         this.focusCount = 0;
     }
     setAttribute(name, value) { this.attributes.set(name, String(value)); }
@@ -255,7 +272,11 @@ class FakeElement extends EventHub {
     removeAttribute(name) { this.attributes.delete(name); }
     closest(selector) { return selector === 'a[href]' && this.tagName === 'A' ? this : null; }
     querySelector() { return null; }
-    replaceChildren(...children) { this.content = children; this.textContent = ''; }
+    replaceChildren(...children) {
+        this.childNodes = children;
+        this.content = children.map((child) => child.html || '').join('');
+        this.textContent = '';
+    }
     replaceWith(replacement) { this.replacement = replacement; }
     focus() { this.focusCount += 1; }
 }
@@ -278,8 +299,10 @@ function createEnvironment() {
     const documentElement = new FakeElement('html');
     const body = new FakeElement('body');
     const region = new FakeElement('div');
+    const homeNode = new FakeElement('section');
+    homeNode.html = 'HOME';
+    region.childNodes = [homeNode];
     region.content = 'HOME';
-    region.replaceChildren = (content) => { region.content = content.html; };
     const main = new FakeElement('main');
     const header = new FakeElement('header');
     const heading = new FakeElement('h1');
@@ -298,6 +321,15 @@ function createEnvironment() {
         const second = new FakeElement('a');
         first.dataset.prototypeNavigationKey = key;
         second.dataset.prototypeNavigationKey = key;
+        const path = key === 'home' ? '/prototipo' : `/prototipo/${key === 'library' ? 'minha-lista' : key === 'releases' ? 'lancamentos' : key === 'profile' ? 'perfil' : 'explorar'}`;
+        first.href = `http://127.0.0.1:8015${path}`;
+        second.href = first.href;
+        if (key === 'home') {
+            first.classList.add('is-active');
+            second.classList.add('is-active');
+            first.setAttribute('aria-current', 'page');
+            second.setAttribute('aria-current', 'page');
+        }
         return [first, second];
     });
 
@@ -324,9 +356,14 @@ function createEnvironment() {
             : selector === '[data-prototype-brand]' ? brands : [],
         createElement: (tagName) => {
             if (tagName === 'template') {
-                const template = { content: { html: '', querySelector: () => null } };
+                const template = { content: { html: '', childNodes: [], querySelector: () => null } };
                 Object.defineProperty(template, 'innerHTML', {
-                    set(value) { template.content.html = value; },
+                    set(value) {
+                        template.content.html = value;
+                        const node = new FakeElement('section');
+                        node.html = value;
+                        template.content.childNodes = [node];
+                    },
                 });
                 return template;
             }
@@ -346,8 +383,10 @@ function createEnvironment() {
         stack: [{ url: location.href, state: { foreign: 'preserved' } }],
         index: 0,
         scrollRestoration: 'auto',
+        replaceCount: 0,
         get state() { return this.stack[this.index].state; },
         replaceState(state, unused, url) {
+            this.replaceCount += 1;
             this.stack[this.index] = { state, url: new URL(url, location.href).href };
             location.href = this.stack[this.index].url;
         },
@@ -395,6 +434,9 @@ function createEnvironment() {
         clearTimeout(id) { timers.delete(id); },
         scrollTo(x, y) { this.scrollY = y; },
     });
+    body.dataset.prototypeInitialHeading = 'Início';
+    body.dataset.prototypeInitialContentOwnsHeading = 'false';
+    body.dataset.prototypeInitialScenario = 'ativo';
     const CustomEvent = class {
         constructor(type, options = {}) { this.type = type; this.detail = options.detail; }
     };
@@ -487,7 +529,7 @@ function createEnvironment() {
         window.dispatchEvent({ type: 'scroll' });
         await flush();
     };
-    return { window, document, history, location, region, main, feedback, body, requests, click, payload, response, resolveRequest, flush, advance, metrics, scroll };
+    return { window, document, history, location, region, homeNode, main, feedback, body, requests, click, payload, response, resolveRequest, flush, advance, metrics, scroll };
 }
 
 async function complete(env, request, name, overrides = {}) {
@@ -544,6 +586,7 @@ async function scenario(name, callback) {
     await scenario('popstate cancels a pending push', async (env) => {
         env.click('/prototipo/explorar');
         await complete(env, env.requests[0], 'Explorar', { active: 'explore' });
+        await env.advance(300001);
         env.click('/prototipo/perfil');
         const pendingProfile = env.requests[1];
         env.history.back();
@@ -557,6 +600,7 @@ async function scenario(name, callback) {
     await scenario('new push supersedes a pending popstate', async (env) => {
         env.click('/prototipo/explorar');
         await complete(env, env.requests[0], 'Explorar', { active: 'explore' });
+        await env.advance(300001);
         env.history.back();
         const pendingHome = env.requests[1];
         env.click('/prototipo/perfil');
@@ -569,6 +613,7 @@ async function scenario(name, callback) {
     await scenario('failed push during popstate recovers traditionally', async (env) => {
         env.click('/prototipo/explorar');
         await complete(env, env.requests[0], 'Explorar', { active: 'explore' });
+        await env.advance(300001);
         env.history.back();
         env.click('/prototipo/perfil');
         env.requests[2].pending.reject(new Error('network'));
@@ -582,19 +627,19 @@ async function scenario(name, callback) {
         env.click('/prototipo/explorar');
         await complete(env, env.requests.at(-1), 'Explorar', { active: 'explore' });
         env.click('/prototipo');
-        await complete(env, env.requests.at(-1), 'Início', { active: 'home' });
+        await env.flush();
         const secondHomeId = env.history.state.jzl.entryId;
         assert.notEqual(firstHomeId, secondHomeId);
         await env.scroll(1200);
         env.click('/prototipo/perfil');
         await complete(env, env.requests.at(-1), 'Perfil', { active: 'profile' });
         env.history.back();
-        await complete(env, env.requests.at(-1), 'Início', { active: 'home' });
+        await env.flush();
         assert.equal(env.window.scrollY, 1200);
         env.history.back();
-        await complete(env, env.requests.at(-1), 'Explorar', { active: 'explore' });
+        await env.flush();
         env.history.back();
-        await complete(env, env.requests.at(-1), 'Início', { active: 'home' });
+        await env.flush();
         assert.equal(env.window.scrollY, 500);
     });
 
@@ -610,6 +655,7 @@ async function scenario(name, callback) {
     await scenario('popstate failure uses traditional recovery', async (env) => {
         env.click('/prototipo/explorar');
         await complete(env, env.requests[0], 'Explorar', { active: 'explore' });
+        await env.advance(300001);
         env.history.back();
         env.requests[1].pending.reject(new Error('network'));
         await env.flush();
@@ -661,6 +707,169 @@ async function scenario(name, callback) {
         assert.equal(env.metrics().permanentNodesPreserved, true);
     });
 
+    await scenario('initial page is reused without another request', async (env) => {
+        const initialNode = env.homeNode;
+        env.click('/prototipo/explorar');
+        await env.advance(40);
+        await complete(env, env.requests[0], 'Explorar', { active: 'explore' });
+        assert.equal(env.metrics().cacheMisses, 1);
+        assert.equal(env.metrics().fragmentRequests, 1);
+        assert.equal(env.metrics().lastCacheMissDurationMs, 40);
+        env.click('/prototipo');
+        await env.flush();
+        assert.equal(env.requests.length, 1);
+        assert.equal(env.region.childNodes[0], initialNode);
+        assert.equal(env.metrics().cacheHits, 1);
+        assert.equal(env.metrics().lastCacheHitDurationMs, 0);
+        assert.equal(env.metrics().loadingIndicatorsShown, 0);
+    });
+
+    await scenario('cache hit cancels a pending miss', async (env) => {
+        env.click('/prototipo/perfil');
+        await complete(env, env.requests[0], 'Perfil', { active: 'profile' });
+        const profileNode = env.region.childNodes[0];
+        env.click('/prototipo');
+        await env.flush();
+        env.click('/prototipo/explorar');
+        const pendingExplore = env.requests[1];
+        env.click('/prototipo/perfil');
+        await env.flush();
+        assert.equal(pendingExplore.aborted, true);
+        assert.equal(env.requests.length, 2);
+        assert.equal(env.region.childNodes[0], profileNode);
+        assert.equal(env.body.classList.contains('is-navigating'), false);
+        assert.equal(env.metrics().failedNavigations, 0);
+    });
+
+    await scenario('DOM identity local state and listeners survive cache reuse', async (env) => {
+        env.click('/prototipo/explorar');
+        await complete(env, env.requests[0], 'Explorar', { active: 'explore' });
+        const exploreNode = env.region.childNodes[0];
+        exploreNode.localState = 17;
+        env.click('/prototipo');
+        await env.flush();
+        env.click('/prototipo/explorar');
+        await env.flush();
+        assert.equal(env.region.childNodes[0], exploreNode);
+        assert.equal(env.region.childNodes[0].localState, 17);
+        assert.equal(env.document.dispatched.filter((type) => type === 'jzl:initialize').length, 1);
+        assert.equal(env.requests.length, 1);
+    });
+
+    await scenario('filters scenarios and canonical query identity stay isolated', async (env) => {
+        env.click('/prototipo/explorar?cenario=ativo&q=sinal');
+        await complete(env, env.requests[0], 'Explorar ativo', { active: 'explore' });
+        const activeSearchNode = env.region.childNodes[0];
+        env.click('/prototipo');
+        await env.flush();
+        env.click('/prototipo/explorar?cenario=novo&q=sinal');
+        await complete(env, env.requests[1], 'Explorar novo', { active: 'explore' });
+        const newScenarioNode = env.region.childNodes[0];
+        assert.notEqual(newScenarioNode, activeSearchNode);
+        env.click('/prototipo');
+        await env.flush();
+        env.click('/prototipo/explorar?q=sinal&cenario=ativo');
+        await env.flush();
+        assert.equal(env.requests.length, 2);
+        assert.equal(env.region.childNodes[0], activeSearchNode);
+        assert.equal(env.metrics().cacheMisses, 2);
+        env.click('/prototipo');
+        await env.flush();
+        env.click('/prototipo/explorar?tipo=filmes&tipo=series');
+        await complete(env, env.requests[2], 'Tipos um', { active: 'explore' });
+        env.click('/prototipo');
+        await env.flush();
+        env.click('/prototipo/explorar?tipo=series&tipo=filmes');
+        assert.equal(env.requests.length, 4);
+        assert.equal(env.metrics().cacheMisses, 4);
+    });
+
+    await scenario('expired entry is discarded and fetched again', async (env) => {
+        env.click('/prototipo/explorar');
+        await complete(env, env.requests[0], 'Explorar', { active: 'explore' });
+        const firstExploreNode = env.region.childNodes[0];
+        env.click('/prototipo');
+        await env.flush();
+        await env.advance(300001);
+        env.click('/prototipo/explorar');
+        assert.equal(env.requests.length, 2);
+        await complete(env, env.requests[1], 'Explorar atualizada', { active: 'explore' });
+        assert.notEqual(env.region.childNodes[0], firstExploreNode);
+        assert.equal(env.metrics().expiredCacheEntries >= 1, true);
+        assert.equal(env.metrics().releasedNodeReferences >= 1, true);
+    });
+
+    await scenario('LRU keeps six inactive pages and releases the oldest', async (env) => {
+        const paths = [
+            ['/prototipo/explorar', 'Explorar', 'explore'],
+            ['/prototipo/minha-lista', 'Lista', 'library'],
+            ['/prototipo/lancamentos', 'Lançamentos', 'releases'],
+            ['/prototipo/perfil', 'Perfil', 'profile'],
+            ['/prototipo/perfil/historico', 'Histórico', 'profile'],
+            ['/prototipo/titulo/um', 'Título um', 'home'],
+            ['/prototipo/titulo/dois', 'Título dois', 'home'],
+        ];
+        for (const [path, name, active] of paths) {
+            env.click(path);
+            await complete(env, env.requests.at(-1), name, { active });
+        }
+        assert.equal(env.metrics().cachedPages, 6);
+        assert.equal(env.metrics().capacityEvictions, 1);
+        assert.equal(env.metrics().releasedNodeReferences >= 1, true);
+        env.click('/prototipo');
+        assert.equal(env.requests.length, 8);
+        assert.equal(env.metrics().cacheMisses, 8);
+    });
+
+    await scenario('back and forward reuse visited pages', async (env) => {
+        env.click('/prototipo/explorar');
+        await complete(env, env.requests[0], 'Explorar', { active: 'explore' });
+        env.click('/prototipo/perfil');
+        await complete(env, env.requests[1], 'Perfil', { active: 'profile' });
+        env.history.back();
+        await env.flush();
+        assert.match(env.region.content, /Explorar/);
+        env.history.back();
+        await env.flush();
+        assert.equal(env.region.content, 'HOME');
+        env.history.forward();
+        await env.flush();
+        assert.match(env.region.content, /Explorar/);
+        env.history.forward();
+        await env.flush();
+        assert.match(env.region.content, /Perfil/);
+        assert.equal(env.requests.length, 2);
+    });
+
+    await scenario('network failures and invalid responses are never cached', async (env) => {
+        env.click('/prototipo/explorar');
+        env.requests[0].pending.resolve(env.response(env.requests[0], '{'));
+        await env.flush();
+        env.click('/prototipo/explorar');
+        env.requests[1].pending.reject(new Error('network'));
+        await env.flush();
+        env.click('/prototipo/explorar');
+        assert.equal(env.requests.length, 3);
+        assert.equal(env.metrics().cacheHits, 0);
+        assert.equal(env.metrics().cacheMisses, 3);
+    });
+
+    await scenario('scroll writes are throttled and consolidated before transition', async (env) => {
+        assert.equal(env.history.replaceCount, 1);
+        for (let y = 10; y <= 200; y += 10) {
+            await env.scroll(y);
+        }
+        assert.equal(env.history.replaceCount, 1);
+        await env.advance(249);
+        assert.equal(env.history.replaceCount, 1);
+        await env.advance(1);
+        assert.equal(env.history.replaceCount, 2);
+        env.click('/prototipo/explorar');
+        assert.equal(env.history.replaceCount, 3);
+        assert.equal(env.history.state.jzl.scrollY, 200);
+        assert.equal(env.metrics().historyStateWrites, 3);
+    });
+
     process.stdout.write(JSON.stringify(completed));
 })().catch((error) => {
     console.error(error.stack || error);
@@ -695,10 +904,12 @@ JS;
 
         self::assertSame(0, $exitCode, $stderr);
         $scenarios = json_decode($stdout, true, 512, JSON_THROW_ON_ERROR);
-        self::assertCount(14, $scenarios);
+        self::assertCount(23, $scenarios);
         self::assertContains('A-B-A cancels the pending request', $scenarios);
         self::assertContains('same URL entries keep independent scroll positions', $scenarios);
         self::assertContains('slow response shows and then removes the discrete indicator', $scenarios);
+        self::assertContains('LRU keeps six inactive pages and releases the oldest', $scenarios);
+        self::assertContains('scroll writes are throttled and consolidated before transition', $scenarios);
     }
 
     /** @param array<string, mixed> $query */

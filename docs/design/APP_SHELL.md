@@ -2,7 +2,7 @@
 
 A JZL-09A adiciona navegação dinâmica ao protótipo sem substituir as rotas PHP tradicionais. Cada URL continua entregando um documento HTML completo quando aberta diretamente, recarregada ou usada sem JavaScript. Quando o cliente está habilitado e o destino é elegível, o mesmo Controller pode entregar uma resposta parcial em JSON, e o navegador substitui somente a região da página.
 
-Não há framework frontend, cache de páginas, prefetch, Service Worker, renderização por viewport ou estado de domínio persistente nesta etapa.
+Não há framework frontend, prefetch, Service Worker, renderização por viewport ou estado de domínio persistente. Desde a JZL-09B, páginas efetivamente visitadas podem ser reaproveitadas pelo cache limitado descrito em `PAGE_CACHE.md`.
 
 ## Limites do shell
 
@@ -37,7 +37,7 @@ Navegações iniciadas pelo usuário usam `pushState`; voltar e avançar reutili
 
 Desde a JZL-09A.1, cada entrada gerenciada recebe um identificador estável dentro de `history.state.jzl`. O estado separa a entrada renderizada, a URL selecionada pelo navegador e o destino pendente. Propriedades de `history.state` que não pertencem ao JZL são preservadas ao atualizar a entrada selecionada. A posição vertical é associada ao identificador, permitindo duas visitas à mesma URL com rolagens independentes; um mapa limitado às 40 entradas mais recentes evita crescimento ilimitado e o próprio estado mantém o fallback da posição.
 
-`replaceState` só registra a rolagem quando URL, identificador selecionado e conteúdo renderizado correspondem. Durante `popstate`, a rolagem da página abandonada pode ser lembrada em memória, mas os dados dela nunca sobrescrevem a entrada que o navegador acabou de selecionar. Fragmentos de âncora legítimos permanecem na URL e navegações exclusivamente por âncora continuam nativas, incluindo o skip link.
+`replaceState` só registra a rolagem quando URL, identificador selecionado e conteúdo renderizado correspondem. Na JZL-09B, a posição é atualizada em memória durante a rolagem, mas a gravação no histórico é limitada a uma janela de 250 ms e consolidada nas transições e em `pagehide`. Durante `popstate`, os dados da página abandonada nunca sobrescrevem a entrada que o navegador acabou de selecionar. Fragmentos de âncora legítimos permanecem na URL e navegações exclusivamente por âncora continuam nativas, incluindo o skip link.
 
 ## Concorrência e recuperação
 
@@ -49,7 +49,9 @@ Em falha de rede, timeout, JSON inválido ou contrato incompatível durante uma 
 
 ## Ciclo de vida e acessibilidade
 
-`prototype.js` expõe inicialização repetível por meio do evento `jzl:initialize`. `WeakSet` impede listeners duplicados para imagens, ações da Home e detalhes. Após cada troca, imagens, filtros e interações demonstrativas do conteúdo novo são inicializados novamente; o estado local em memória continua limitado à página renderizada.
+`prototype.js` expõe inicialização repetível por meio do evento `jzl:initialize`. `WeakSet` impede listeners duplicados para imagens, ações da Home e detalhes. Conteúdo novo é inicializado após a troca; hits da JZL-09B recolocam os mesmos nós DOM sem nova inicialização, preservando listeners e estados locais da página visitada.
+
+O cache inclui a página HTML inicial sem requisição extra, mantém somente a página ativa no documento e guarda até seis páginas inativas como DOM desacoplado por cinco minutos. Identidade considera caminho e parâmetros GET canônicos; expiração e LRU removem referências descartadas. Hits não usam `fetch`, `aria-busy` ou indicador visual. Misses preservam o fluxo de rede, contrato e recuperação descritos acima.
 
 O shell preserva um único `h1`: páginas comuns usam o cabeçalho permanente, enquanto detalhes mantêm o título dentro do conteúdo. Após a navegação, o foco vai para a área principal, o destino atual é atualizado nas duas navegações e mensagens usam a região `aria-live`. A preferência por movimento reduzido também elimina a animação de carregamento.
 
@@ -81,4 +83,4 @@ Roteiro de homologação manual apresentado ao usuário: em 375 ou 422 px, usar 
 
 ## Evolução delimitada
 
-A JZL-09B poderá avaliar cache limitado de páginas sobre este contrato. Prefetch, carregamento por viewport, dados compartilhados e atualizações otimistas continuam em etapas posteriores e exigem contratos próprios. Esta implementação não guarda documentos ocultos nem antecipa essas decisões.
+A JZL-09B implementa cache limitado de páginas sobre este contrato sem guardar documentos ocultos: páginas inativas permanecem desacopladas do documento e sujeitas a TTL/LRU. Prefetch, carregamento por viewport, dados compartilhados e atualizações otimistas continuam em etapas posteriores e exigem contratos próprios.

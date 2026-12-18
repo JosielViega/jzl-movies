@@ -10,6 +10,10 @@
     const requestTimeout = 12000;
     const loadingIndicatorDelay = 200;
     const scrollEntryLimit = 40;
+    const historyScrollWriteInterval = 250;
+    const pageCacheInactiveLimit = 6;
+    const pageCacheTtl = 5 * 60 * 1000;
+    const timingSampleLimit = 20;
 
     if (!region || !main || !header || !window.fetch || !window.AbortController || !window.history?.pushState) {
         return;
@@ -23,6 +27,19 @@
         cancelledRequests: 0,
         deduplicatedRequests: 0,
         loadingIndicatorsShown: 0,
+        cacheHits: 0,
+        cacheMisses: 0,
+        expiredCacheEntries: 0,
+        capacityEvictions: 0,
+        cachedPages: 0,
+        releasedNodeReferences: 0,
+        cacheHitDurationsMs: [],
+        cacheMissDurationsMs: [],
+        lastCacheHitDurationMs: null,
+        lastCacheMissDurationMs: null,
+        cacheInactiveLimit: pageCacheInactiveLimit,
+        cacheTtlMs: pageCacheTtl,
+        historyStateWrites: 0,
         lastDurationMs: null,
         lastResponseBytes: null,
         lastRequestedScrollY: null,
@@ -94,6 +111,18 @@
 
     const publicUrl = (input) => normalizedUrl(input, false);
     const responseUrl = (input) => normalizedUrl(input, true);
+    const pageIdentity = (input) => {
+        const url = publicUrl(input);
+        if (!url) {
+            return null;
+        }
+
+        const parameters = [...url.searchParams.entries()]
+            .sort(([leftName], [rightName]) => leftName.localeCompare(rightName));
+        const identity = new URL(url.pathname, url.origin);
+        parameters.forEach(([name, value]) => identity.searchParams.append(name, value));
+        return identity.href;
+    };
     const managedEntry = (state) => {
         const candidate = state && typeof state === 'object' ? state.jzl : null;
         const url = candidate && typeof candidate.url === 'string' ? publicUrl(candidate.url) : null;
@@ -138,6 +167,7 @@
     };
     rememberScroll(renderedEntry.entryId, window.scrollY);
     history.replaceState(stateWithEntry(history.state, renderedEntry, window.scrollY), '', window.location.href);
+    metrics.historyStateWrites += 1;
     metrics.renderedUrl = renderedEntry.url.href;
     metrics.renderedEntryId = renderedEntry.entryId;
     syncMetrics();
@@ -145,6 +175,8 @@
     let requestSequence = 0;
     let activeOperation = null;
     let scrollFrame = null;
+    let scrollPersistTimer = null;
+    let lastScrollHistoryWriteAt = performance.now();
 
     const selectedEntryMatchesRendered = () => {
         const selected = managedEntry(history.state);
@@ -153,10 +185,23 @@
             && selected.url.href === renderedEntry.url.href
             && browserUrl?.href === renderedEntry.url.href;
     };
-    const saveRenderedScroll = () => {
+    const persistRenderedScroll = () => {
+        if (scrollPersistTimer !== null) {
+            window.clearTimeout(scrollPersistTimer);
+            scrollPersistTimer = null;
+        }
+        if (!selectedEntryMatchesRendered()) {
+            return;
+        }
+        history.replaceState(stateWithEntry(history.state, renderedEntry, window.scrollY), '', window.location.href);
+        metrics.historyStateWrites += 1;
+        lastScrollHistoryWriteAt = performance.now();
+        syncMetrics();
+    };
+    const saveRenderedScroll = ({ persist = false } = {}) => {
         rememberScroll(renderedEntry.entryId, window.scrollY);
-        if (selectedEntryMatchesRendered()) {
-            history.replaceState(stateWithEntry(history.state, renderedEntry, window.scrollY), '', window.location.href);
+        if (persist) {
+            persistRenderedScroll();
         }
     };
 
@@ -295,19 +340,190 @@
         });
     };
 
-    const applyPayload = ({ payload, content }) => {
+    const navigationSnapshot = () => navigationKeys.map((key) => {
+        const link = [...document.querySelectorAll('[data-prototype-navigation-key]')]
+            .find((candidate) => candidate.dataset.prototypeNavigationKey === key);
+        return {
+            key,
+            href: link?.href || initialUrl.href,
+            active: Boolean(link?.classList.contains('is-active')),
+            current: Boolean(link?.hasAttribute('aria-current')),
+        };
+    });
+    const initialHeading = header.querySelector('.prototype-topbar__meta > h1, .prototype-topbar__meta > p');
+    const initialMetadata = {
+        title: document.title,
+        heading: document.body.dataset.prototypeInitialHeading || initialHeading?.textContent?.trim() || '',
+        contentOwnsHeading: document.body.dataset.prototypeInitialContentOwnsHeading === 'true' || initialHeading?.tagName === 'P',
+        scenario: document.body.dataset.prototypeInitialScenario || 'ativo',
+        navigation: navigationSnapshot(),
+    };
+    const metadataFromPayload = (payload) => ({
+        title: payload.title,
+        heading: payload.heading,
+        contentOwnsHeading: payload.contentOwnsHeading,
+        scenario: payload.scenario,
+        navigation: payload.navigation.map((item) => ({ ...item })),
+    });
+    const inactivePages = new Map();
+    let activePage = {
+        key: pageIdentity(initialUrl),
+        url: initialUrl,
+        nodes: [...region.childNodes],
+        metadata: initialMetadata,
+        obtainedAt: performance.now(),
+    };
+
+    const updateCachedPageCount = () => {
+        metrics.cachedPages = inactivePages.size;
+    };
+    const recordTiming = (source, duration) => {
+        const rounded = Math.round(duration * 10) / 10;
+        const samples = source === 'cache' ? metrics.cacheHitDurationsMs : metrics.cacheMissDurationsMs;
+        samples.push(rounded);
+        while (samples.length > timingSampleLimit) {
+            samples.shift();
+        }
+        if (source === 'cache') {
+            metrics.lastCacheHitDurationMs = rounded;
+        } else {
+            metrics.lastCacheMissDurationMs = rounded;
+        }
+        return rounded;
+    };
+    const discardPage = (page, reason) => {
+        metrics.releasedNodeReferences += page.nodes.length;
+        page.nodes.length = 0;
+        page.metadata = null;
+        page.url = null;
+        if (reason === 'expired') {
+            metrics.expiredCacheEntries += 1;
+        } else if (reason === 'capacity') {
+            metrics.capacityEvictions += 1;
+        }
+    };
+    const pageExpired = (page) => performance.now() - page.obtainedAt >= pageCacheTtl;
+    const removeExpiredPages = () => {
+        inactivePages.forEach((page, key) => {
+            if (!pageExpired(page)) {
+                return;
+            }
+            inactivePages.delete(key);
+            discardPage(page, 'expired');
+        });
+        updateCachedPageCount();
+    };
+    const storeInactivePage = (page) => {
+        if (!page?.metadata || !page.key) {
+            return;
+        }
+        if (pageExpired(page)) {
+            discardPage(page, 'expired');
+            updateCachedPageCount();
+            return;
+        }
+
+        const replaced = inactivePages.get(page.key);
+        if (replaced && replaced !== page) {
+            inactivePages.delete(page.key);
+            discardPage(replaced, 'replaced');
+        }
+        inactivePages.set(page.key, page);
+        while (inactivePages.size > pageCacheInactiveLimit) {
+            const oldestKey = inactivePages.keys().next().value;
+            const oldestPage = inactivePages.get(oldestKey);
+            inactivePages.delete(oldestKey);
+            discardPage(oldestPage, 'capacity');
+        }
+        updateCachedPageCount();
+    };
+    const takeCachedPage = (key) => {
+        removeExpiredPages();
+        const page = inactivePages.get(key);
+        if (!page) {
+            metrics.cacheMisses += 1;
+            syncMetrics();
+            return null;
+        }
+        inactivePages.delete(key);
+        metrics.cacheHits += 1;
+        updateCachedPageCount();
+        syncMetrics();
+        return page;
+    };
+    const applyMetadata = (metadata) => {
+        document.title = metadata.title;
+        updateHeader(metadata.heading, metadata.contentOwnsHeading);
+        updatePermanentNavigation(metadata.navigation);
+    };
+    const operationIsCurrent = (operation, source) => operation.sequence === requestSequence
+        && (source === 'cache' || activeOperation === operation)
+        && renderedEntry.entryId === operation.targetEntry.entryId;
+    const activatePage = async (page, operation, { source, initialize = false, responseBytes = null } = {}) => {
+        const startedAt = operation.startedAt ?? performance.now();
         lifecycle('clear-feedback');
-        region.replaceChildren(content);
-        document.title = payload.title;
-        updateHeader(payload.heading, payload.contentOwnsHeading);
-        updatePermanentNavigation(payload.navigation);
-        lifecycle('initialize', { root: region });
+        if (page !== activePage) {
+            storeInactivePage(activePage);
+            region.replaceChildren(...page.nodes);
+            activePage = page;
+        }
+        activePage.url = operation.target;
+        applyMetadata(activePage.metadata);
+        if (initialize) {
+            lifecycle('initialize', { root: region });
+        }
+
+        if (operation.historyMode === 'push') {
+            history.pushState(stateWithEntry(null, operation.targetEntry, 0), '', operation.target.href);
+        } else {
+            const selectedUrl = publicUrl(window.location.href);
+            if (selectedUrl?.href !== operation.target.href) {
+                return false;
+            }
+            history.replaceState(
+                stateWithEntry(history.state, operation.targetEntry, operation.restoreScroll),
+                '',
+                window.location.href,
+            );
+            metrics.historyStateWrites += 1;
+        }
+        renderedEntry = operation.targetEntry;
+        metrics.renderedUrl = renderedEntry.url.href;
+        metrics.renderedEntryId = renderedEntry.entryId;
+        main.focus({ preventScroll: true });
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        if (!operationIsCurrent(operation, source)) {
+            return false;
+        }
+
+        const targetScroll = operation.historyMode === 'pop' ? Math.max(0, operation.restoreScroll) : 0;
+        window.scrollTo(0, targetScroll);
+        rememberScroll(renderedEntry.entryId, targetScroll);
+        persistRenderedScroll();
+
+        metrics.fragmentNavigations += 1;
+        metrics.lastDurationMs = recordTiming(source, performance.now() - startedAt);
+        metrics.lastResponseBytes = responseBytes;
+        metrics.lastRequestedScrollY = targetScroll;
+        metrics.lastAppliedScrollY = window.scrollY;
+        verifyPermanentNodes();
+        syncMetrics();
+        lifecycle('navigation-announcement', { message: `${activePage.metadata.heading} carregado.` });
+        window.dispatchEvent(new CustomEvent('jzl:navigation-complete', {
+            detail: {
+                url: operation.target.href,
+                entryId: operation.targetEntry.entryId,
+                durationMs: metrics.lastDurationMs,
+                responseBytes,
+                cacheHit: source === 'cache',
+            },
+        }));
+        return true;
     };
 
     const performNavigation = async (operation) => {
         const requestUrl = new URL(operation.target.href);
         requestUrl.searchParams.set(fragmentParameter, '1');
-        const startedAt = performance.now();
         let timedOut = false;
         operation.timeoutTimer = window.setTimeout(() => {
             timedOut = true;
@@ -340,53 +556,18 @@
                 return false;
             }
 
-            applyPayload(prepared);
-            if (operation.historyMode === 'push') {
-                history.pushState(stateWithEntry(null, operation.targetEntry, 0), '', operation.target.href);
-            } else {
-                const selectedUrl = publicUrl(window.location.href);
-                if (selectedUrl?.href !== operation.target.href) {
-                    return false;
-                }
-                history.replaceState(
-                    stateWithEntry(history.state, operation.targetEntry, operation.restoreScroll),
-                    '',
-                    window.location.href,
-                );
-            }
-            renderedEntry = operation.targetEntry;
-            metrics.renderedUrl = renderedEntry.url.href;
-            metrics.renderedEntryId = renderedEntry.entryId;
-            main.focus({ preventScroll: true });
-            await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-            if (activeOperation !== operation || operation.sequence !== requestSequence) {
-                return false;
-            }
-
-            const targetScroll = operation.historyMode === 'pop' ? Math.max(0, operation.restoreScroll) : 0;
-            window.scrollTo(0, targetScroll);
-            rememberScroll(renderedEntry.entryId, targetScroll);
-            if (selectedEntryMatchesRendered()) {
-                history.replaceState(stateWithEntry(history.state, renderedEntry, targetScroll), '', window.location.href);
-            }
-
-            metrics.fragmentNavigations += 1;
-            metrics.lastDurationMs = Math.round((performance.now() - startedAt) * 10) / 10;
-            metrics.lastResponseBytes = new TextEncoder().encode(raw).byteLength;
-            metrics.lastRequestedScrollY = targetScroll;
-            metrics.lastAppliedScrollY = window.scrollY;
-            verifyPermanentNodes();
-            syncMetrics();
-            lifecycle('navigation-announcement', { message: `${prepared.payload.heading} carregado.` });
-            window.dispatchEvent(new CustomEvent('jzl:navigation-complete', {
-                detail: {
-                    url: operation.target.href,
-                    entryId: operation.targetEntry.entryId,
-                    durationMs: metrics.lastDurationMs,
-                    responseBytes: metrics.lastResponseBytes,
-                },
-            }));
-            return true;
+            const page = {
+                key: pageIdentity(operation.target),
+                url: operation.target,
+                nodes: [...prepared.content.childNodes],
+                metadata: metadataFromPayload(prepared.payload),
+                obtainedAt: performance.now(),
+            };
+            return await activatePage(page, operation, {
+                source: 'network',
+                initialize: true,
+                responseBytes: new TextEncoder().encode(raw).byteLength,
+            });
         } catch (error) {
             if (operation.cancelled || activeOperation !== operation || operation.sequence !== requestSequence) {
                 return false;
@@ -430,11 +611,35 @@
         }
 
         cancelActiveOperation('superseded');
-        saveRenderedScroll();
+        saveRenderedScroll({ persist: true });
         const browserWasCoherent = selectedEntryMatchesRendered();
         const resolvedEntry = historyMode === 'pop' && targetEntry
             ? { entryId: targetEntry.entryId, url: target }
             : { entryId: createEntryId(), url: target };
+        const identity = pageIdentity(target);
+        let cachedPage = null;
+        if (activePage.key === identity) {
+            metrics.cacheHits += 1;
+            cachedPage = activePage;
+            syncMetrics();
+        } else {
+            cachedPage = takeCachedPage(identity);
+        }
+        if (cachedPage) {
+            const cachedOperation = {
+                key: operationKey,
+                sequence: ++requestSequence,
+                target,
+                targetEntry: resolvedEntry,
+                historyMode,
+                restoreScroll: Math.max(0, Number(restoreScroll) || 0),
+                startedAt: performance.now(),
+            };
+            metrics.pendingTarget = null;
+            syncMetrics();
+            return activatePage(cachedPage, cachedOperation, { source: 'cache' });
+        }
+
         const operation = {
             key: operationKey,
             sequence: ++requestSequence,
@@ -443,6 +648,7 @@
             historyMode,
             restoreScroll: Math.max(0, Number(restoreScroll) || 0),
             browserWasCoherent,
+            startedAt: performance.now(),
             controller: new AbortController(),
             timeoutTimer: null,
             indicatorTimer: null,
@@ -511,7 +717,7 @@
     });
 
     window.addEventListener('popstate', (event) => {
-        saveRenderedScroll();
+        saveRenderedScroll({ persist: true });
         const target = publicUrl(window.location.href);
         if (!target) {
             window.location.reload();
@@ -542,8 +748,19 @@
         scrollFrame = requestAnimationFrame(() => {
             scrollFrame = null;
             saveRenderedScroll();
+            const elapsed = performance.now() - lastScrollHistoryWriteAt;
+            if (elapsed >= historyScrollWriteInterval) {
+                persistRenderedScroll();
+                return;
+            }
+            if (scrollPersistTimer === null) {
+                scrollPersistTimer = window.setTimeout(() => {
+                    scrollPersistTimer = null;
+                    saveRenderedScroll({ persist: true });
+                }, historyScrollWriteInterval - elapsed);
+            }
         });
     }, { passive: true });
-    window.addEventListener('pagehide', saveRenderedScroll);
+    window.addEventListener('pagehide', () => saveRenderedScroll({ persist: true }));
     history.scrollRestoration = 'manual';
 })();

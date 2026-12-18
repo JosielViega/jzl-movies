@@ -6,6 +6,8 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Added
 
+- JZL-09B: cache em memória das páginas visitadas, com reaproveitamento dos nós DOM, página inicial incluída, limite de seis inativas, TTL de cinco minutos e remoção LRU.
+- Métricas locais de hit/miss, expiração, capacidade, requisições e tempos de navegação, sem telemetria externa ou percentuais sem baseline.
 - JZL-09A: App Shell progressivo sobre as rotas PHP, com contrato JSON versionado, região de página compartilhada e fallback de documento completo.
 - Navegação dinâmica com cancelamento, validação antes da troca, History API, restauração de rolagem, foco, recuperação nativa e métricas diagnósticas locais.
 - Ciclo de vida JavaScript idempotente para imagens, Home e detalhes inseridos dinamicamente.
@@ -36,6 +38,8 @@ Todas as mudanças relevantes do JZL Movies serão documentadas aqui.
 
 ### Changed
 
+- Rolagem do App Shell passa a manter posições em memória e limitar gravações em `history.replaceState` a 250 ms, consolidando o estado nas transições.
+- Voltar, avançar e revisitar URLs válidas podem restaurar imediatamente a página desacoplada, preservando foco, histórico, listeners e estado local sem novo GET de fragmento.
 - JZL-09A.1: concorrência e histórico da navegação dinâmica estabilizados com deduplicação de destino pendente, cancelamento ao retornar ao conteúdo visível, identidade por entrada e rolagens independentes para URLs repetidas.
 - Indicador de navegação adiado por 200 ms, sem redução de opacidade ou sucesso visual automático; âncoras nativas, feedback de ações e recuperação de falhas permanecem preservados.
 - As cinco áreas, Histórico e detalhes preservam o shell visual durante navegações elegíveis, sem introduzir cache, prefetch ou persistência.

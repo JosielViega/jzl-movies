@@ -3,12 +3,11 @@
 ## Estado estruturado
 
 <!-- project-state:start -->
-current_stage=JZL-09A.1
-status=APPROVED
+current_stage=JZL-09B
+status=IMPLEMENTED
 base_branch=main
-work_branch=feat/jzl-09a-app-shell
-last_reviewed_implementation_sha=1e8f665bcad0d992815bfe5042283d3abba5e001
-manual_validation=APPROVED_BY_USER
+work_branch=feat/jzl-09b-page-cache
+manual_validation=PENDING
 <!-- project-state:end -->
 
 - JZL-00 aprovada; JZL-01 e JZL-01.1 integradas pelo PR #1; JZL-02 homologada e integrada pelo PR #2 no SHA `8d3f18253c24bda2e4dc2cfcd92c749a2f818f9a`, com CI pós-merge 49339529381 aprovada.
@@ -53,5 +52,9 @@ manual_validation=APPROVED_BY_USER
 - JZL-09A.1 aprovada tecnicamente pelo Host no SHA `1e8f665bcad0d992815bfe5042283d3abba5e001`: 11 arquivos no delta e 27 arquivos acumulados no escopo, contrato JZL-09A inalterado, teste comportamental Node com 14 cenários e revisão do código de concorrência e histórico.
 - CI [50135776261](https://github.com/JosielViega/jzl-movies/actions/runs/50135776261) aprovada em PHP 8.2 Windows/Linux: 282 testes, 1886/1893 assertions e 3/0 skips respectivamente; 76 arquivos da aplicação, 95 de vendor, mirror íntegro de 171 arquivos, zero não classificados/conflitos/ausentes/modificados/inesperados.
 - Usuário confirmou homologação manual em 2026-12-18. O Host revisou código e logs da CI, sem reexecutar testes locais; a revisão automatizada no navegador da JZL-09A.1 ficou limitada a 1265 px, sem throttling/offline. A aprovação manual foi informada pelo usuário sem evidências adicionais detalhadas. As medições locais são diagnósticas, sem garantia de produção.
-- Refinamento não bloqueante para JZL-09B: limitar gravações no histórico durante a rolagem. JZL-09B e etapas seguintes ainda não iniciadas.
+- JZL-09A e JZL-09A.1 foram integradas pelo PR #9 no SHA-base `d4c0885952aa8b94da5d724bc74a7f2954e2eae8`; CI pós-merge 50289037148 concluída com sucesso em Windows/Linux antes da JZL-09B.
+- JZL-09B implementa cache em memória das páginas visitadas, incluindo a página HTML inicial, com seis entradas inativas, TTL de cinco minutos, LRU, identidade por rota e parâmetros GET, métricas locais e reaproveitamento dos mesmos nós DOM. Não há prefetch, persistência ou sincronização de domínio.
+- A gravação de rolagem no histórico foi limitada a 250 ms e consolidada nas transições, mantendo o mapa de 40 entradas e posições distintas para visitas repetidas. Os testes comportamentais executam o JavaScript real e preservam os 14 cenários da JZL-09A.1, acrescentando cobertura de cache, expiração, capacidade, identidade e frequência de escrita.
+- Gates locais da JZL-09B concluídos: 282 testes, 1.908 assertions e 3 skips esperados; 76 arquivos da aplicação e 95 de vendor no mirror íntegro de 171 arquivos, sem ausentes, modificados ou inesperados. O QA em 375, 422 e 1200 px confirmou assets, responsividade, filtros, detalhes, Perfil/Histórico, estado local, voltar/avançar e rolagem, sem overflow ou erros no console.
+- Homologação manual da JZL-09B permanece PENDING. JZL-09C e etapas posteriores não foram iniciadas.
 - Nome comercial, marca definitiva, estados funcionais da coleção, MVP detalhado e arquitetura de domínio continuam pendentes. Contratos HD-* são referências históricas inativas.

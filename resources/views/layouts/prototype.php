@@ -16,9 +16,14 @@ declare(strict_types=1);
     <title><?= e($title ?? 'JZL Movies') ?></title>
     <link rel="stylesheet" href="/assets/css/prototype.css?v=jzl09a1">
     <script src="/assets/js/prototype.js?v=jzl09a1" defer></script>
-    <script src="/assets/js/prototype-navigation.js?v=jzl09a1" defer></script>
+    <script src="/assets/js/prototype-navigation.js?v=jzl09b" defer></script>
 </head>
-<body class="prototype-body">
+<body
+    class="prototype-body"
+    data-prototype-initial-heading="<?= e($pageHeading) ?>"
+    data-prototype-initial-content-owns-heading="<?= ($contentOwnsHeading ?? false) ? 'true' : 'false' ?>"
+    data-prototype-initial-scenario="<?= e($scenario ?? 'ativo') ?>"
+>
     <a class="prototype-skip-link" href="#conteudo-prototipo">Ir para o conteúdo</a>
     <?php require __DIR__ . '/../components/prototype/icon-sprite.php'; ?>
     <div class="prototype-app">

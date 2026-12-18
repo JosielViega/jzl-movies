@@ -32,6 +32,10 @@ Planejar a evolução mobile-first como App Shell progressivo sobre rotas PHP tr
 
 Manter cada rota do protótipo como documento PHP completo e adicionar um contrato parcial versionado somente para navegações elegíveis. O cliente preserva shell, URL, histórico, foco e rolagem, valida integralmente a resposta antes da troca e oferece recuperação por carregamento nativo. Inicializações JavaScript devem ser repetíveis e sem listeners duplicados. Cache, prefetch, Service Worker e dados compartilhados não fazem parte desta decisão e dependem de contratos posteriores. A JZL-ADR-005 permanece como fundamento do fallback e da renderização no servidor; sua exclusão de AJAX descreve a fase JZL-03, superada apenas pelo aprimoramento progressivo delimitado aqui.
 
+## JZL-ADR-009 — Cache limitado de páginas visitadas
+
+Reaproveitar os mesmos nós DOM de páginas efetivamente visitadas, mantendo somente a ativa no documento. O cache da sessão do documento usa `Map`, limite experimental de seis inativas, TTL de cinco minutos e remoção LRU; a página inicial entra sem nova requisição. A identidade inclui rota e parâmetros GET canônicos, sem âncora ou `__jzl_fragment`. Hits preservam estado local e não exibem carregamento; misses continuam sob o contrato e a recuperação da JZL-ADR-008. Não há prefetch, persistência ou sincronização de domínio, e uma futura identidade autenticada exigirá isolamento e invalidação explícitos.
+
 ## Decisões pendentes
 
 - Nome comercial definitivo.
