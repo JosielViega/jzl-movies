@@ -26,4 +26,3 @@ declare(strict_types=1);
     </form>
     <p class="prototype-demo-footnote">Dados fictícios em memória · referência temporal <time datetime="<?= e($referenceDate) ?>"><?= e($referenceDateLabel) ?></time> · ações temporárias, sem persistência.</p>
 </footer>
-<div class="prototype-feedback" role="status" aria-live="polite" aria-atomic="true" data-prototype-feedback></div>

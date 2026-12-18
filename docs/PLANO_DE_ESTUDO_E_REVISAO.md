@@ -486,9 +486,11 @@ Não invente autenticação/autorização. Use “não aplicável” ou “não 
 - **Validação:** `PrototypeController` aceita por allowlist estrita somente `ativo`, `novo` e `em-dia`; ausência, array ou valor inválido usa `ativo` sem refletir a entrada.
 - **Orquestração:** métodos explícitos de `PrototypeController` selecionam uma página conhecida e compartilham projeções locais. `HistoryFixtures` deriva atividade de `MediaDetailsFixtures`; `ProfileFixtures` deriva estatísticas desse histórico e reutiliza a classificação de `LibraryFixtures`. Não há resolução de view a partir da URL.
 - **Persistência/integração:** nenhuma; imagens, CSS, JavaScript e dados são locais. O banco permanece lazy e não é acessado.
-- **Saída:** experiência multipágina responsiva com Home contextual, descoberta, coleção, agenda, perfil, histórico demonstrativo, navegação adaptativa, fallback de imagem e painéis nativos compartilhados de pesquisa/filtros.
-- **Estado no cliente:** marcação de episódio somente em memória; reload restaura o estado inicial.
-- **Cobertura:** testes de Controller e navegação percorrem rotas, destinos ativos, preservação do cenário, estados vazios, assets e 404. Testes específicos de histórico, perfil e refinamento mobile verificam derivação, filtros recolhíveis sem JavaScript, resumos validados, ordenação, datas, durações, totais e apresentação estrutural. Qualidade visual permanece manual.
+- **Saída:** cada rota entrega documento completo; com `__jzl_fragment=1` escalar, o Controller entrega contrato JSON versionado para a região de página. O marcador é interno e não integra a URL pública.
+- **Estado no cliente:** `prototype-navigation.js` mantém o shell, valida fragmentos, cancela requisições obsoletas, sincroniza History API/foco/rolagem e oferece fallback nativo. `prototype.js` reinicializa interações por evento e `WeakSet`; marcações continuam somente em memória e uma nova renderização restaura o estado do servidor.
+- **Cobertura:** testes de Controller e navegação percorrem documentos, fragmentos, destinos ativos, cenário, filtros, assets, contrato, 404 e estrutura de concorrência/recuperação. Testes específicos verificam as projeções e a apresentação. Qualidade visual, JavaScript desabilitado e falhas de rede impostas continuam exigindo roteiro manual quando o ambiente automatizado não oferecer essas capacidades.
+
+**Exercício de App Shell:** compare a mesma URL como documento e fragmento; identifique os nós permanentes, os campos do contrato, o ponto de troca atômica e os ramos de cancelamento, resposta tardia, `popstate` e recuperação nativa. Confirme que cache e prefetch não existem na JZL-09A.
 
 ### Fallback 404
 

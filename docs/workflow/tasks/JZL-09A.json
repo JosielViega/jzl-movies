@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "task_id": "JZL-09A",
+  "branch": "feat/jzl-09a-app-shell",
+  "base_commit": "854bc792277ba36c26930020b533e51882009666",
+  "allowed_paths": [
+    "app/Controllers/PrototypeController.php",
+    "resources/views/layouts/prototype.php",
+    "resources/views/layouts/prototype-fragment.php",
+    "resources/views/components/prototype/",
+    "public/assets/css/prototype.css",
+    "public/assets/js/prototype.js",
+    "public/assets/js/prototype-navigation.js",
+    "tests/PrototypeControllerTest.php",
+    "tests/PrototypeNavigationTest.php",
+    "tests/PrototypeMediaDetailsTest.php",
+    "tests/PrototypeMobileRefinementTest.php",
+    "tests/PrototypeAppShellTest.php",
+    "docs/design/APP_SHELL.md",
+    "docs/design/PERFORMANCE_STRATEGY.md",
+    "docs/design/NAVIGATION.md",
+    "docs/design/VISUAL_FOUNDATION.md",
+    "docs/design/HOME.md",
+    "docs/design/MEDIA_DETAILS.md",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md",
+    "docs/project/CODEBASE_MAP.md",
+    "docs/project/DECISIONS.md",
+    "docs/PLANO_DE_ESTUDO_E_REVISAO.md",
+    "docs/workflow/tasks/JZL-09A.json",
+    "CHANGELOG.md"
+  ],
+  "required_changes": [
+    "app/Controllers/PrototypeController.php",
+    "resources/views/layouts/prototype.php",
+    "public/assets/js/prototype.js",
+    "docs/project/PROJECT_STATE.md",
+    "docs/project/ROADMAP.md"
+  ],
+  "required_files": [
+    "docs/workflow/tasks/JZL-09A.json",
+    "docs/design/APP_SHELL.md",
+    "resources/views/layouts/prototype-fragment.php",
+    "public/assets/js/prototype-navigation.js",
+    "tests/PrototypeAppShellTest.php"
+  ],
+  "required_production_files": [
+    "app/Controllers/PrototypeController.php",
+    "resources/views/layouts/prototype.php",
+    "resources/views/layouts/prototype-fragment.php",
+    "public/assets/js/prototype.js",
+    "public/assets/js/prototype-navigation.js"
+  ],
+  "checks": {
+    "documentation": true,
+    "deploy_audit": true,
+    "deploy_verify": true
+  }
+}
